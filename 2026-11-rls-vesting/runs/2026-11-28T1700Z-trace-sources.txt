@@ -1,0 +1,48 @@
+
+0x3a0ca566e98cd70b8bf9b6812e7c6171cfdf7563 [EOA ] inflows: 90 transfers, 764.6M
+   0xa9d1e08c7793af67e9d92fe308d5697fb81d3e43     764.63M first 2025-12-01  [contract HotWallet]
+
+0x5fc87171ac805f099aa0a196be83458309d9f0a5 [EOA ] inflows: 1500 transfers, 2,059.1M (truncated)
+   0x2927774cb3b33432ff1790c0c0ffd0e4df291add     464.96M first 2026-02-02  [EOA ]
+   0x58e1885adc33d07b1afc16f11463163a1a28cced     424.03M first 2026-03-02  [EOA ]
+   0x18a3a7fbee2c00d29eb80ebc536b0c4e0714a50f     386.59M first 2026-03-02  [EOA ]
+   0xeb9ca8fdfac0652a97c0e1a48c1178d32d3a6b8f     280.14M first 2026-04-06  [EOA ]
+   0x7f5d2dc55140d460b7fca6ccc1c63790d2690955     115.91M first 2026-02-03  [EOA ]
+   0x7dafba1d69f6c01ae7567ffd7b046ca03b706f83      69.10M first 2026-02-25  [EOA ]
+
+0x15da7556d5ed888306839bed06f868aeaedcb0d7 [EOA ] inflows: 289 transfers, 1,130.1M
+   0xa9d1e08c7793af67e9d92fe308d5697fb81d3e43     789.88M first 2026-07-08  [contract HotWallet]
+   0x5fc87171ac805f099aa0a196be83458309d9f0a5     340.13M first 2026-09-24  [EOA ]
+   0x9b0c45d46d386cedd98873168c36efd0dcba8d46       0.12M first 2026-08-31  [EOA ]
+
+0xed9ab5bc05a0152b9dc2f7902e8369af7bc18771 [EOA ] inflows: 561 transfers, 1,040.2M
+   0xeeff03b99725f511a660ea8bc408f7fafa4957ee     379.58M first 2026-10-21  [EOA ]
+   0x5950baf9a858e3ea17fd6e753d3ac6f3e9152387     155.16M first 2026-10-10  [EOA ]
+   0x9598911dc215be7037e880b607660d95be8f0204     146.34M first 2026-11-01  [EOA ]
+   0x566b30470d7ad97419a48900dc869bd7148736b8     111.63M first 2026-10-11  [EOA ]
+   0x22bfa9ba6c775d9d9dd8bb2953a6a0c8930ee7fc      67.00M first 2026-10-03  [EOA ]
+   0x4cad1efbfd5f0848e0c3c14fab23f92b2fa81f17      64.52M first 2026-10-13  [EOA ]
+
+0x60f0e09e51704ea6e472f877f849269eede76309 [contract GnosisSafeProxy] inflows: 9 transfers, 10,243.5M
+   0x0000000000000000000000000000000000000000  10,000.00M first 2024-10-04  [EOA ]
+   0xb40eeb32d29af1b27f229700317d5fd79e54220e     122.00M first 2025-11-26  [EOA ]
+   0x014208d28588b961328796b104b43bb3c06b716f     100.00M first 2026-03-02  [EOA ]
+   0x5b9089a93dd0f48fd74ab80d6b9dccfac64d9989      21.48M first 2026-03-11  [EOA ]
+   0x98733289d202782d3f748048722bd4402aee5495       0.00M first 2025-12-08  [contract SafeProxy]
+   0x1c4f4e3cfde45a96f43f0d6ab96847ad976f49bd       0.00M first 2024-10-25  [EOA ]
+
+0x0e3bf48fe4f0b3fdbb4fc25164ede5e87fa697c4 [EOA ] inflows: 19 transfers, 140.1M
+   0xcd531ae9efcce479654c4926dec5f6209531ca7b     140.09M first 2026-11-04  [EOA ]
+
+0xf84cf6dfc260b37e58936fc5bd38a55ad00b851a [EOA ] inflows: 398 transfers, 826.7M
+   0xa9d1e08c7793af67e9d92fe308d5697fb81d3e43     440.59M first 2026-04-15  [contract HotWallet]
+   0x1ab4973a48dc892cd9971ece8e01dcc7688f8f23     202.93M first 2026-03-26  [EOA ]
+   0xed9ab5bc05a0152b9dc2f7902e8369af7bc18771     109.17M first 2026-10-21  [EOA ]
+   0x0d0707963952f2fba59dd06f2b425ace40b492fe      52.97M first 2026-04-15  [EOA ]
+   0x5fc87171ac805f099aa0a196be83458309d9f0a5      14.75M first 2026-04-28  [EOA ]
+   0x77134cbc06cb00b66f4c7e623d5fdbf6777635ec       6.33M first 2026-04-28  [EOA ]
+
+0x32a1b1e7ba6f981d5577bb18961f954e34adcbb3 [EOA ] inflows: 2 transfers, 35.0M
+   0x7cb325d864eaa3012b9f6bc7c0fd8ac4074bc72c      35.00M first 2026-10-27  [contract GnosisSafeProxy]
+
+[exited with code 0]
