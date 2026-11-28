@@ -13,8 +13,8 @@ MIN = 5_000_000
 SINCE = int(datetime(2026, 11, 8, tzinfo=timezone.utc).timestamp())
 TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
 CHAINS = [
-    ("ethereum", ["https://ethereum-rpc.publicnode.com", "https://eth.llamarpc.com"], "0xb5f7b021a78f470d31d762c1dda05ea549904fbd", 4000),
-    ("bsc", ["https://bsc-rpc.publicnode.com", "https://bsc-dataseed.bnbchain.org"], "0x17ea10b6ae4fde59fdbf471bd28ab9710f508816", 4000),
+    ("ethereum", ["https://mainnet.gateway.tenderly.co", "https://eth.drpc.org", "https://1rpc.io/eth", "https://ethereum-rpc.publicnode.com"], "0xb5f7b021a78f470d31d762c1dda05ea549904fbd", 4000),
+    ("bsc", ["https://bsc-dataseed.bnbchain.org", "https://bsc.drpc.org", "https://1rpc.io/bnb", "https://bsc-rpc.publicnode.com"], "0x17ea10b6ae4fde59fdbf471bd28ab9710f508816", 4000),
 ]
 LOG = []
 
@@ -57,7 +57,9 @@ def main():
     rows = []
     for name, urls, token, step in CHAINS:
         head = int(rpc(urls, "eth_blockNumber", []), 16)
-        start = block_at(urls, SINCE, head)
+        now = int(rpc(urls, "eth_getBlockByNumber", [hex(head), False])["timestamp"], 16)
+        old = int(rpc(urls, "eth_getBlockByNumber", [hex(head - 10000), False])["timestamp"], 16)
+        start = max(1, head - int((now - SINCE) / ((now - old) / 10000) * 1.02))
         log(f"{name}: blocks {start}..{head}")
         b, times = start, {}
         while b <= head:
