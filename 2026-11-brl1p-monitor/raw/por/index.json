@@ -1,5 +1,5 @@
 {
- "fetched_utc": "2026-11-28T08:20:38Z",
+ "fetched_utc": "2026-11-28T20:39:27Z",
  "pages": [
   {
    "url": "https://brl1.io/en",
@@ -31,7 +31,7 @@
    "status": 200,
    "file": "docs_fact_finance_features_por_.html",
    "bytes": 48632,
-   "sha256": "0f8dc015232e783a86098509b8d170308e88363bb6dd551ea53ccd7c79037fa0"
+   "sha256": "a00ec6f205171480bdde2c80d351dc7f5ed26c3dcf7a4c4db37ffe0a8e9d5a49"
   },
   {
    "url": "https://docs.fact.finance/cases/stablecoins/",
@@ -39,7 +39,7 @@
    "status": 200,
    "file": "docs_fact_finance_cases_stablecoins_.html",
    "bytes": 44174,
-   "sha256": "ef1dd3cbb097597a92de4d264287247e3818287cecf1630c78060d76f7994446"
+   "sha256": "bdb9fd70c09014d47c3bd4f46a2ff91625c7aadf5767d7ee4593dd0de8d7d02e"
   }
  ],
  "links": {
@@ -55,8 +55,8 @@
    "status": 200,
    "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://drive.usercontent.google.com/download?id%3D139WCYEqBpr",
    "file": "drive_139WCYEqBprr83aPoYN5YlePpYpF50hrT.html",
-   "bytes": 947299,
-   "sha256": "0e50932bad617706c19dd69ee1b0f2862b12ab71f65e58b5e54ab51e5ebd4cb0"
+   "bytes": 946854,
+   "sha256": "6f628c8255fbc0b6756af1268285af59b496eac3cf827e835e3e2a66aae66fd1"
   },
   "1BuRUC6u3UTzf17kOChhKby_L9hE5IU73": {
    "status": 200,
