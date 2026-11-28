@@ -58,11 +58,37 @@ TOP = """0xe2fF350EeB6EF5B9B9E274c6C2b012013E292F5A 0x3077e6D294C6A152C34aaf3a5F
 0xE2Ebd114D510b25024AC6A3737B27b59EB16f8Cb 0xde2d72A94396Eb979c6A7c696750707868D8996D 0xb1D4Fc0043d2f20C37D487A2C5e31a60c1D8811A
 0xa96e9b7A2e297D3FFB8ed1F680470A0232B75878""".lower().split()
 LOG = []
+OUTF = os.path.join(HERE, "runs", time.strftime("%Y-%m-%dT%H%MZ", time.gmtime()) + "-who-sells.txt")
+os.makedirs(os.path.dirname(OUTF), exist_ok=True)
 
 
 def log(s=""):
     LOG.append(s)
     print(s, flush=True)
+    open(OUTF, "a").write(s + "\n")
+
+
+def bs(path):
+    """Blockscout public REST (eth.blockscout.com), all pages."""
+    items, q = [], ""
+    for _ in range(40):
+        req = urllib.request.Request("https://eth.blockscout.com/api/v2" + path + q, headers={"User-Agent": "rayls-verify"})
+        for i in range(4):
+            try:
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    j = json.load(r)
+                break
+            except Exception:
+                time.sleep(3 * (i + 1))
+        else:
+            raise RuntimeError("blockscout failed " + path)
+        items += j.get("items", [])
+        n = j.get("next_page_params")
+        if not n:
+            break
+        q = ("&" if "?" in path else "?") + "&".join(f"{k}={v}" for k, v in n.items())
+        time.sleep(0.5)
+    return items
 
 
 def rpc(urls, method, params, tries=3):
@@ -219,32 +245,41 @@ def main():
     oft = "0x3ea6bac7d4138bcc126d0f17ae10122b3620aba6"
     log(f"\nBridge (OFT adapter) since 15 Oct: in {fm(inn[oft])} (bridged out of Ethereum), out {fm(out[oft])} (bridged in)")
 
-    # where did the Nov ~50M wallets get their RLS (since TGE)
-    tge, _ = start_block(ETH, int(datetime(2025, 11, 25, tzinfo=timezone.utc).timestamp()))
-    for w in ["0x7cb325d864eaa3012b9f6bc7c0fd8ac4074bc72c", "0xe212109e67f46362bedf9e6490bc704a34473fae", "0x9598911dc215be7037e880b607660d95be8f0204"]:
-        t = "0x" + "0" * 24 + w[2:]
-        got = [parse(l) for l in get_logs(ETH, RLS_ETH, tge, head, 100000, [TOPIC, None, t])]
-        snt = [parse(l) for l in get_logs(ETH, RLS_ETH, tge, head, 100000, [TOPIC, t])]
-        src = defaultdict(float)
-        for r in got:
-            src[r["from"]] += r["v"]
-        dst = defaultdict(float)
-        for r in snt:
-            dst[r["to"]] += r["v"]
-        log(f"\n{w} ({name(w)}) since TGE: received {fm(sum(src.values()))}, sent {fm(sum(dst.values()))}")
-        for s in sorted(src, key=lambda s: -src[s])[:5]:
-            log(f"   from {s} {fm(src[s]):>10} {name(s)}")
-        for s in sorted(dst, key=lambda s: -dst[s])[:5]:
-            log(f"   to   {s} {fm(dst[s]):>10} {name(s)}")
-        if got:
-            log(f"   first in: {day(ETH, cache, min(r['block'] for r in got))}")
+    # where did the wallets behind the big moves get their RLS (whole history, Blockscout REST)
+    for w in ["0x7cb325d864eaa3012b9f6bc7c0fd8ac4074bc72c", "0xe212109e67f46362bedf9e6490bc704a34473fae", "0x9598911dc215be7037e880b607660d95be8f0204", "0x5001f0bfc446a6c9bd39bc4c6c8233b28969687e"]:
+        try:
+            it = bs(f"/addresses/{w}/token-transfers?type=ERC-20&token={RLS_ETH}")
+        except Exception as e:
+            log(f"\n{w}: blockscout error {e}"); continue
+        src, dst = defaultdict(float), defaultdict(float)
+        for t in it:
+            v = int(t["total"]["value"]) / 1e18
+            f, to = t["from"]["hash"].lower(), t["to"]["hash"].lower()
+            if to == w:
+                src[f] += v
+            if f == w:
+                dst[to] += v
+        tags = {}
+        for t in it:
+            for side in ("from", "to"):
+                h = t[side]["hash"].lower()
+                md = (t[side].get("metadata") or {}).get("tags") or []
+                if md and h not in tags:
+                    tags[h] = md[0]["name"]
+        log(f"\n{w} ({name(w)}) all history: {len(it)} transfers, received {fm(sum(src.values()))}, sent {fm(sum(dst.values()))}")
+        for s2 in sorted(src, key=lambda x: -src[x])[:6]:
+            log(f"   from {s2} {fm(src[s2]):>10} {name(s2) or tags.get(s2, '')}")
+        for s2 in sorted(dst, key=lambda x: -dst[x])[:6]:
+            log(f"   to   {s2} {fm(dst[s2]):>10} {name(s2) or tags.get(s2, '')}")
+        if it:
+            log(f"   first: {it[-1]['timestamp'][:10]}  last: {it[0]['timestamp'][:10]}")
     res["eth_pools"] = list(pools)
 
-    # ---------------- BSC, last 4 days
+    # ---------------- BSC, last 2 days
     try:
-        a, head = start_block(BSC, int(time.time()) - 4 * 86400)
+        a, head = start_block(BSC, int(time.time()) - 2 * 86400)
         brows = [parse(l) for l in get_logs(BSC, RLS_BSC, a, head, 5000, [TOPIC])]
-        log(f"\nBSC RLS transfers in the last 4 days: {len(brows)}")
+        log(f"\nBSC RLS transfers in the last 2 days: {len(brows)}")
         flows(BSC, RLS_BSC, brows, "BSC")
     except Exception as e:
         log(f"\nBSC skipped: {e}")
@@ -252,7 +287,6 @@ def main():
     os.makedirs(os.path.join(HERE, "runs"), exist_ok=True)
     os.makedirs(os.path.join(HERE, "data"), exist_ok=True)
     json.dump(res, open(os.path.join(HERE, "data", "who_sells.json"), "w"), indent=1)
-    open(os.path.join(HERE, "runs", time.strftime("%Y-%m-%dT%H%MZ", time.gmtime()) + "-who-sells.txt"), "w").write("\n".join(LOG) + "\n")
 
 
 if __name__ == "__main__":
