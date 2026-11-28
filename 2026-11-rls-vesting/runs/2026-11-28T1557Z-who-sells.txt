@@ -1,0 +1,178 @@
+Ethereum RLS transfers since 2026-10-15: 9955 (blocks 26190879..26514774)
+
+Top-50 holders: RLS sent since 15 Oct / since 1 Nov (0 = did not move)
+  #3  0x98733289d202782d3f748048722bd4402aee5495 sent 72.92M since 15 Oct, 72.92M since 1 Nov, 1 txs Foundation linear-release Safe
+       11-03    72.92M -> 0x3c9d7bb7f8a73d8839f880cac9d2d214d4d6b1e4 Foundation monthly-release Safe
+  #8  0x3a0ca566e98cd70b8bf9b6812e7c6171cfdf7563 sent 61.23M since 15 Oct, 61.23M since 1 Nov, 1 txs top holder #8
+       11-24    61.23M -> 0xa9d1e08c7793af67e9d92fe308d5697fb81d3e43 Coinbase hot wallet
+  #14 0x5fc87171ac805f099aa0a196be83458309d9f0a5 sent 554.80M since 15 Oct, 290.22M since 1 Nov, 362 txs top holder #14
+       11-26    12.36M -> 0x485ca09ba5bde91ebcad9ff2393ee96401ee0285 
+       11-17    12.25M -> 0xb80aeb2c56d061111157d510cf1cf3e4c42d32ec 
+       11-11     9.42M -> 0x7dafba1d69f6c01ae7567ffd7b046ca03b706f83 Kraken 245
+       11-18     8.26M -> 0x7dafba1d69f6c01ae7567ffd7b046ca03b706f83 Kraken 245
+  #19 0xed9ab5bc05a0152b9dc2f7902e8369af7bc18771 sent 900.78M since 15 Oct, 307.25M since 1 Nov, 400 txs top holder #19
+       10-25    21.01M -> 0x0051cc1d8bbf0b3373b02e22ea5a2fe483266cea 
+       10-25    20.18M -> 0x4cad1efbfd5f0848e0c3c14fab23f92b2fa81f17 top holder #22
+       10-26    19.69M -> 0x4cad1efbfd5f0848e0c3c14fab23f92b2fa81f17 top holder #22
+       11-05    15.00M -> 0x634d31064a13bf68471e3f18196e16177538fe66 
+  #20 0x15da7556d5ed888306839bed06f868aeaedcb0d7 sent 425.10M since 15 Oct, 310.24M since 1 Nov, 73 txs top holder #20
+       10-25    12.26M -> 0x51c3419543d4e04ed4fe4c1dc4d811e25365d7b5 
+       10-25    11.20M -> 0xeb1b281f672baae455718ef3b208303211c6e6fe 
+       11-14    11.10M -> 0xd3e908dbf36cccb3440690912c467f7eb7144cdf 
+       11-11    11.06M -> 0xc40433ea7feed4034fd61423a7cd3f76510af9c4 
+  #22 0x4cad1efbfd5f0848e0c3c14fab23f92b2fa81f17 sent 54.52M since 15 Oct, 0.00M since 1 Nov, 2 txs top holder #22
+       10-26    32.47M -> 0xed9ab5bc05a0152b9dc2f7902e8369af7bc18771 top holder #19
+       10-25    22.05M -> 0xed9ab5bc05a0152b9dc2f7902e8369af7bc18771 top holder #19
+  #24 0x2e0480117ac2d52ddbd1c4c142089298f4a3be50 sent 9.34M since 15 Oct, 0.00M since 1 Nov, 6 txs top holder #24
+       10-25     7.20M -> 0xf3cb0fb44e100adb2fbe8bbbc405fb651bae171b 
+       10-23     0.47M -> 0xf3cb0fb44e100adb2fbe8bbbc405fb651bae171b 
+       10-25     0.45M -> 0xf3cb0fb44e100adb2fbe8bbbc405fb651bae171b 
+       10-25     0.45M -> 0xf3cb0fb44e100adb2fbe8bbbc405fb651bae171b 
+  #29 0xc3c03f9af815bc3c4211334e309498fbed21579e sent 53.57M since 15 Oct, 37.92M since 1 Nov, 8 txs top holder #29
+       11-21    37.68M -> 0x2e0480117ac2d52ddbd1c4c142089298f4a3be50 top holder #24
+       10-21     9.35M -> 0x2e0480117ac2d52ddbd1c4c142089298f4a3be50 top holder #24
+       10-29     6.22M -> 0x2ff3fea78f4ea81dd9c7bda3b24a077f4bdec207 
+       11-10     0.14M -> 0x2ff3fea78f4ea81dd9c7bda3b24a077f4bdec207 
+  did not send any RLS since 15 Oct: #1, #2, #4, #5, #6, #7, #9, #10, #11, #12, #13, #15, #16, #17, #18, #21, #23, #25, #26, #27, #28, #30, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #41, #42, #43
+
+Deposits into labelled exchanges since 15 Oct (direct or through 235 deposit addresses), by depositor:
+  Coinbase hot wallet: 632.06M from 15 addresses
+     0x15da7556d5ed888306839bed06f868aeaedcb0d7    271.30M top holder #20
+     0xed9ab5bc05a0152b9dc2f7902e8369af7bc18771    160.49M top holder #19
+     0xf84cf6dfc260b37e58936fc5bd38a55ad00b851a    112.34M 
+     0x5fc87171ac805f099aa0a196be83458309d9f0a5     38.96M top holder #14
+     0xfab311ac34fade7feb05e76adfd318ea02cfa397     19.86M 
+     0x2e0480117ac2d52ddbd1c4c142089298f4a3be50      9.34M top holder #24
+     0x447a03c131c0a97a8b8d548e3cd81aec4ce05d73      4.03M 
+     0x6252caff0a4c74e220b04acd0eb3e54863592c44      3.74M 
+  Gate.io: 438.31M from 39 addresses
+     0xed9ab5bc05a0152b9dc2f7902e8369af7bc18771    254.32M top holder #19
+     0x0e3bf48fe4f0b3fdbb4fc25164ede5e87fa697c4     62.18M 
+     0x5fc87171ac805f099aa0a196be83458309d9f0a5     48.61M top holder #14
+     0x32a1b1e7ba6f981d5577bb18961f954e34adcbb3     19.23M 
+     0xe212109e67f46362bedf9e6490bc704a34473fae      9.76M Oct 2x50M recipient
+     0x5a8a6275a3b4985e3de7c444411a36f120ef6516      7.92M 
+     0xee459c9e50f5e2cb58d4d76f0b68f75c66a86650      7.40M 
+     0xc6a5d9d90112b07b707f5e7ff11ff7c53ca0acad      5.00M 
+  Coinbase Prime 1: 265.46M from 2 addresses
+     0x7cb325d864eaa3012b9f6bc7c0fd8ac4074bc72c    199.46M Safe behind Nov ~50M steps
+     0x3c9d7bb7f8a73d8839f880cac9d2d214d4d6b1e4     66.00M Foundation monthly-release Safe
+  MEXC 21: 126.19M from 31 addresses
+     0xe212109e67f46362bedf9e6490bc704a34473fae     51.88M Oct 2x50M recipient
+     0xed9ab5bc05a0152b9dc2f7902e8369af7bc18771     28.81M top holder #19
+     0x0e3bf48fe4f0b3fdbb4fc25164ede5e87fa697c4     16.47M 
+     0x32a1b1e7ba6f981d5577bb18961f954e34adcbb3     15.03M 
+     0x5fc87171ac805f099aa0a196be83458309d9f0a5      3.16M top holder #14
+     0x000000000004444c5dc75cb358380d2e3de08a90      2.16M 
+     0xdaf9a5464df8b90a4a04c2dc0978dfaa982bb8af      2.09M 
+     0xb8f937b7bcfe9da01ad616544f149324a9a40a5f      1.56M 
+  Kraken 245: 30.18M from 1 addresses
+     0x5fc87171ac805f099aa0a196be83458309d9f0a5     30.18M top holder #14
+  Kraken 246: 14.59M from 1 addresses
+     0x5fc87171ac805f099aa0a196be83458309d9f0a5     14.59M top holder #14
+  by day: 10-14 5.53M, 10-15 7.31M, 10-16 16.58M, 10-17 3.57M, 10-18 6.49M, 10-19 11.29M, 10-20 5.84M, 10-21 39.37M, 10-22 23.64M, 10-23 25.93M, 10-24 40.41M, 10-25 167.49M, 10-26 113.60M, 10-27 36.17M, 10-28 33.15M, 10-29 8.94M, 10-30 20.17M, 10-31 18.62M, 11-01 5.20M, 11-02 33.28M, 11-03 25.98M, 11-04 65.83M, 11-05 35.84M, 11-06 15.10M, 11-07 7.33M, 11-08 1.39M, 11-09 63.99M, 11-10 13.08M, 11-11 91.04M, 11-12 41.24M, 11-13 21.22M, 11-14 30.41M, 11-15 2.00M, 11-16 81.54M, 11-17 32.05M, 11-18 22.75M, 11-19 32.25M, 11-20 13.10M, 11-21 21.07M, 11-22 15.70M, 11-23 66.68M, 11-24 32.13M, 11-25 16.63M, 11-26 45.16M, 11-27 71.85M, 11-28 18.85M
+  labelled exchange wallets, in / out since 15 Oct: Coinbase hot wallet 862.73M / 767.24M; Coinbase Prime 1 315.20M / 283.87M; Gate.io 669.10M / 649.61M; Kraken 245 30.18M / 29.16M; Kraken 246 14.59M / 8.52M; MEXC 21 155.34M / 151.05M
+
+[Ethereum] DEX pools among the 25 busiest addresses: none
+[Ethereum] largest net sellers into DEX pools (sent to pool minus received from pool):
+[Ethereum] largest net senders overall (out minus in):
+  0x7cb325d864eaa3012b9f6bc7c0fd8ac4074bc72c out    240.00M in      0.00M net   -240.00M Safe behind Nov ~50M steps
+  0x98733289d202782d3f748048722bd4402aee5495 out     72.92M in      0.00M net    -72.92M Foundation linear-release Safe
+  0x3a0ca566e98cd70b8bf9b6812e7c6171cfdf7563 out     61.23M in      0.00M net    -61.23M top holder #8
+  0xc3c03f9af815bc3c4211334e309498fbed21579e out     53.57M in      0.00M net    -53.57M top holder #29
+  0x3c9d7bb7f8a73d8839f880cac9d2d214d4d6b1e4 out    123.29M in     72.92M net    -50.37M Foundation monthly-release Safe
+  0xb40eeb32d29af1b27f229700317d5fd79e54220e out     39.55M in      0.00M net    -39.55M 
+  0xfab311ac34fade7feb05e76adfd318ea02cfa397 out     19.86M in      0.00M net    -19.86M 
+  0x77134cbc06cb00b66f4c7e623d5fdbf6777635ec out     34.82M in     16.25M net    -18.57M 
+  0x89f989cfa0c44250a33dc79bfed5066880771acf out     20.04M in      5.01M net    -15.02M 
+  0x5cc7787778b4d20a947dcc53b41f593cfd27d548 out     12.54M in      0.12M net    -12.42M 
+  0xe212109e67f46362bedf9e6490bc704a34473fae out     61.64M in     52.44M net     -9.20M Oct 2x50M recipient
+  0x99ef92d46b9c99a74cc5a5b5192cfc6e0347e4f4 out      7.79M in      0.00M net     -7.79M 
+  0xbbd0b35294fff3981a7aeb2adb14f23f93bf9662 out     12.79M in      7.79M net     -5.00M 
+  0xc6a5d9d90112b07b707f5e7ff11ff7c53ca0acad out      5.00M in      0.00M net     -5.00M 
+  0x2d610e4eceac64e46226b70613b6d7f81e719bc2 out      3.00M in      0.00M net     -3.00M 
+  0x80787af194c33b74a811f5e5c549316269d7ee1a out      4.49M in      1.99M net     -2.50M 
+  0x60f0e09e51704ea6e472f877f849269eede76309 out      2.44M in      0.00M net     -2.44M 
+  0xdfb5ab629e29afdd1cd2604fb6926d0ce5013f41 out      2.18M in      0.00M net     -2.18M 
+  0x7005b45de07e1b70dcd38ee3a708cfd88a6c7f8e out      3.78M in      1.94M net     -1.84M 
+  0x199155dd29d5d427bfbd7bade62a0f3c6805056c out      3.69M in      1.85M net     -1.84M 
+
+Bridge (OFT adapter) since 15 Oct: in 111.46M (bridged out of Ethereum), out 8.37M (bridged in)
+
+0x7cb325d864eaa3012b9f6bc7c0fd8ac4074bc72c (Safe behind Nov ~50M steps) all history: 10 transfers, received 300.00M, sent 300.00M
+   from 0x60f0e09e51704ea6e472f877f849269eede76309    300.00M 
+   to   0x5001f0bfc446a6c9bd39bc4c6c8233b28969687e    199.46M relay to Coinbase Prime 1
+   to   0xe212109e67f46362bedf9e6490bc704a34473fae     60.00M Oct 2x50M recipient
+   to   0x32a1b1e7ba6f981d5577bb18961f954e34adcbb3     35.00M 
+   to   0x8c377e6d86285b195ca55d165305156024b246c2      5.54M 
+   first: 2025-03-25  last: 2026-11-27
+
+0xe212109e67f46362bedf9e6490bc704a34473fae (Oct 2x50M recipient) all history: 136 transfers, received 1,004.90M, sent 1,004.90M
+   from 0x3c9d7bb7f8a73d8839f880cac9d2d214d4d6b1e4    621.67M Foundation monthly-release Safe
+   from 0xfb19085ac3951cb0af7b5a6126f4bff8e2d1f8ee    125.00M 
+   from 0x28cb4d2d248d57c1c14954fa103814e19d009f4c     75.00M 
+   from 0x7cb325d864eaa3012b9f6bc7c0fd8ac4074bc72c     60.00M Safe behind Nov ~50M steps
+   from 0x60f0e09e51704ea6e472f877f849269eede76309     52.44M 
+   from 0x39d4f7b6b15133dade5e33489b2261a8c2b4b232     40.79M 
+   to   0x0870c638c0240de377075b26fd97e234284eeedd    270.00M 
+   to   0xd5dd0f427f7cd2412860e4ce43354e998bb28883    250.00M 
+   to   0x1f7a0284992fd387977bf288c130054cd75660fb    139.08M 
+   to   0x0e301beef8daad28f8e38d9fce09112b78fe3161    124.96M 
+   to   0xf5b2b1ae0b94b96513a17a3118df1a3167549ba4    118.30M 
+   to   0x9e6538212ca6afccb03e05d929fe415e6621cc28     30.00M 
+   first: 2026-03-18  last: 2026-10-27
+
+0x9598911dc215be7037e880b607660d95be8f0204 (daily ~10M from Coinbase Prime 1) all history: 45 transfers, received 146.34M, sent 146.34M
+   from 0xcd531ae9efcce479654c4926dec5f6209531ca7b     78.21M Coinbase Prime 1
+   from 0x0e3bf48fe4f0b3fdbb4fc25164ede5e87fa697c4     61.44M 
+   from 0x9642b23ed1e01df1092b92641051881a322f5d4e      6.69M MEXC 21
+   to   0xed9ab5bc05a0152b9dc2f7902e8369af7bc18771    146.34M top holder #19
+   first: 2026-11-01  last: 2026-11-28
+
+0x5001f0bfc446a6c9bd39bc4c6c8233b28969687e (relay to Coinbase Prime 1) all history: 67 transfers, received 421.24M, sent 421.24M
+   from 0x7cb325d864eaa3012b9f6bc7c0fd8ac4074bc72c    199.46M Safe behind Nov ~50M steps
+   from 0xf5b2b1ae0b94b96513a17a3118df1a3167549ba4    108.30M 
+   from 0x3c9d7bb7f8a73d8839f880cac9d2d214d4d6b1e4     66.00M Foundation monthly-release Safe
+   from 0xe915174c74b7714e6238728ab75603a498f21fea     47.48M 
+   to   0xcd531ae9efcce479654c4926dec5f6209531ca7b    421.24M Coinbase Prime 1
+   first: 2026-05-27  last: 2026-11-27
+
+BSC RLS transfers in the last 2 days: 119
+
+[BSC] DEX pools among the 25 busiest addresses: 0x3fef3eb43fbd63c19e949d29128b3c810c744bd3, 0xdf0a8c72d74904bced599232014c84a45d040dba
+  pool 0x3fef3eb43fbd63c19e949d29128b3c810c744bd3: RLS in (sells) 0.68M, RLS out (buys) 0.26M, net into pool 0.42M
+  pool 0xdf0a8c72d74904bced599232014c84a45d040dba: RLS in (sells) 0.00M, RLS out (buys) 0.00M, net into pool 0.00M
+[BSC] largest net sellers into DEX pools (sent to pool minus received from pool):
+  0xe1b8a05d65d0417424724d7dc8b3e47652468d7a      0.18M 
+  0xf86aabe61b1df0f33dd09f3b7bf8232f3d01a904      0.18M 
+  0xe477118adaa0c14ac84f4ae6b241730c1e2bcd05      0.18M 
+  0x3873beceb5ea6ee25c68da20975ba9017bac2470      0.06M 
+  0x4ede629216256eace56b32c620261da2360313d9      0.03M 
+  0xf975e7e240c59146e67971e2aa5497f0f22441ff      0.01M 
+  0x789f0cd9ea6fd81c9bdc10b4c5cad643189cc23c      0.01M 
+  0x13643189a39e3d6b2c6cab20bb705a11ccb76af9      0.01M 
+  0x111116056ad60f0f4fb52d60852f9acd2fafca11      0.00M 
+  0x238a358808379702088667322f80ac48bad5e6c4      0.00M 
+  0x06ed562558653200ef38a2d5a513dce14552b237      0.00M 
+  0x3fef3eb43fbd63c19e949d29128b3c810c744bd3      0.00M 
+[BSC] largest net senders overall (out minus in):
+  0xe477118adaa0c14ac84f4ae6b241730c1e2bcd05 out      0.36M in      0.00M net     -0.36M 
+  0xf86aabe61b1df0f33dd09f3b7bf8232f3d01a904 out      0.18M in      0.00M net     -0.18M 
+  0x73d8bd54f7cf5fab43fe4ef40a62d390644946db out      0.33M in      0.26M net     -0.07M 
+  0xf975e7e240c59146e67971e2aa5497f0f22441ff out      0.01M in      0.00M net     -0.01M 
+  0x789f0cd9ea6fd81c9bdc10b4c5cad643189cc23c out      0.02M in      0.01M net     -0.01M 
+  0xb754e001604508f841d768e64d38b7c98c859c05 out      0.00M in      0.00M net     -0.00M 
+  0xc38dc08ca2aa11988eb13596d213bde3193c74a5 out      0.00M in      0.00M net     -0.00M 
+  0x4ede629216256eace56b32c620261da2360313d9 out      0.05M in      0.05M net     -0.00M 
+  0xd95a0c75267ebbdbc3ff5ff68b081f99fe46c56a out      0.08M in      0.08M net     -0.00M 
+  0xb300000b72deaeb607a12d5f54773d1c19c7028d out      0.51M in      0.51M net     -0.00M 
+  0x6aba0315493b7e6989041c91181337b662fb1b90 out      0.51M in      0.51M net     -0.00M 
+  0x111116056ad60f0f4fb52d60852f9acd2fafca11 out      0.04M in      0.04M net     -0.00M 
+  0xd9c500dff816a1da21a48a732d3498bf09dc9aeb out      0.01M in      0.01M net      0.00M 
+  0x9999b0cdd35d7f3b281ba02efc0d228486940515 out      0.00M in      0.00M net      0.00M 
+  0x457d56fa065caa21c89670359f2b1edce6bb3b2a out      0.01M in      0.01M net      0.00M 
+  0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae out      0.00M in      0.00M net      0.00M 
+  0x0000000000000000000000000000000000000000 out      0.06M in      0.06M net      0.00M mint/burn
+  0x41ebafa6d8f58c9e8f2789ad1b3a6d4fd430700f out      0.08M in      0.08M net      0.00M 
+  0xb4acbc082b5e7ded571c98ee4257778a9d784b36 out      0.00M in      0.00M net      0.00M 
+  0xb585639ff3d61de1187d960cc18924d033f2768f out      0.04M in      0.04M net      0.00M 
