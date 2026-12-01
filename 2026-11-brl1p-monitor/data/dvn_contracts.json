@@ -163,15 +163,14 @@
   "address": "0xd01ae6905d48315f7be10c7330aecf8360ef5b12",
   "registry_name_now": "Canary (id canary)",
   "quorum": 1,
-  "signer_size": 2,
+  "signer_size": 1,
   "vid": 415,
   "paused": 0,
   "signers": [
-   "0x6d695bdb416274d37fb877f5f46a3f20c9343d80",
    "0x6a2fd45c6d6070ed25e5cd7d7142b9a54afeba5a"
   ],
   "event_counts": {
-   "UpdateSigner": 1,
+   "UpdateSigner": 2,
    "Withdraw": 3,
    "SetDstConfig": 465,
    "SetWorkerLib": 1,
@@ -231,6 +230,14 @@
     "time": "2026-11-26T17:34:12Z",
     "signer": "0x6a2fd45c6d6070ed25e5cd7d7142b9a54afeba5a",
     "active": true
+   },
+   {
+    "event": "UpdateSigner",
+    "tx": "0xd6533fce28bbee0666d40efa6887c97b43441c582212ddf492dadbcd6269fbf6",
+    "block": 15530295,
+    "time": "2026-11-30T21:19:27Z",
+    "signer": "0x6d695bdb416274d37fb877f5f46a3f20c9343d80",
+    "active": false
    }
   ]
  },
@@ -239,18 +246,17 @@
   "address": "0x13feb7234ff60a97af04477d6421415766753ba3",
   "registry_name_now": "Canary (id canary)",
   "quorum": 1,
-  "signer_size": 2,
+  "signer_size": 1,
   "vid": 109,
   "paused": 0,
   "signers": [
-   "0x6d695bdb416274d37fb877f5f46a3f20c9343d80",
    "0x6a2fd45c6d6070ed25e5cd7d7142b9a54afeba5a"
   ],
   "event_counts": {
    "SetDstConfig": 327,
    "Withdraw": 18,
    "0xd6d90193": 2,
-   "UpdateSigner": 1
+   "UpdateSigner": 2
   },
   "admin_events": [
    {
@@ -260,6 +266,14 @@
     "time": "2026-11-26T17:34:12Z",
     "signer": "0x6a2fd45c6d6070ed25e5cd7d7142b9a54afeba5a",
     "active": true
+   },
+   {
+    "event": "UpdateSigner",
+    "tx": "0xb3290f40c0471ff8e33a6a0e64b553dc7a4debf6c772e943d904cdf37722190c",
+    "block": 98245389,
+    "time": "2026-11-30T21:19:27Z",
+    "signer": "0x6d695bdb416274d37fb877f5f46a3f20c9343d80",
+    "active": false
    }
   ]
  },
@@ -298,7 +312,7 @@
   "paused": 0,
   "signers": "error {'code': 3, 'message': 'execution reverted', 'data': '0x'}",
   "event_counts": {
-   "0x87e46b0a": 1017,
+   "0x87e46b0a": 1030,
    "SetDstConfig": 7,
    "Withdraw": 1,
    "UpdateSigner": 3,
