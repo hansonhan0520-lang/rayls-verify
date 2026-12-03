@@ -19,7 +19,7 @@ from eth_utils import keccak, to_checksum_address
 from web3 import Web3
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-NET = json.load(open(os.path.join(HERE, "work", "network.json")))
+NET = json.load(open(os.path.join(HERE, "work", "network.json"))) if os.path.exists(os.path.join(HERE, "work", "network.json")) else {"nodes": {}}
 ART = json.load(open(os.path.join(HERE, "contracts", "DepositToken.json")))
 STAMP = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H%MZ")
 TRANSFER_TOPIC = "0x" + keccak(text="Transfer(address,address,uint256)").hex()
@@ -121,36 +121,34 @@ def observe(node, pay, token=None):
     return o
 
 
+# Control case: a fixed, already-public Rayls testnet transaction (an unshield of 0.01 test USDr, used in the
+# 2026-11-private-payments check), read with no account and no login. Fixed rather than "latest" so the
+# control is the same in every run and never picks up an arbitrary wallet. Addresses are shortened in the
+# output; the explorer link shows them in full.
+CONTROL_TX = "0x74ea2ef5269beb130229d087b91a2f517815e2b0dd97d0bcf3901da377d12338"
+
+
+def short(a):
+    return a[:6] + "…" + a[-4:]
+
+
 def t0_public():
     log("T0 control: Rayls public testnet, no account, no login")
     try:
-        head = int(rpc(RAYLS_TESTNET_RPC, "eth_blockNumber"), 16)
-        found, b = None, head
-        while found is None and b > head - 20000:
-            lo = max(b - 2000, 0)
-            logs = rpc(RAYLS_TESTNET_RPC, "eth_getLogs", [{"fromBlock": hex(lo), "toBlock": hex(b), "topics": [TRANSFER_TOPIC]}]) or []
-            logs = [l for l in logs if len(l["topics"]) == 3 and l["data"] not in ("0x", "0x0")]
-            if logs:
-                found = logs[-1]
-            b = lo - 1
-        if not found:
-            return {"error": "no ERC-20 transfer in the last 20,000 blocks"}
-        sym = rpc(RAYLS_TESTNET_RPC, "eth_call", [{"to": found["address"], "data": "0x95d89b41"}, "latest"])
-        dec = rpc(RAYLS_TESTNET_RPC, "eth_call", [{"to": found["address"], "data": "0x313ce567"}, "latest"])
-        try:
-            sym_s = bytes.fromhex(sym[2:])[64:].rstrip(b"\0").decode()
-        except Exception:
-            sym_s = None
-        d = int(dec, 16) if dec and dec != "0x" else None
-        r = {"rpc": RAYLS_TESTNET_RPC, "head": head, "block": int(found["blockNumber"], 16), "tx": found["transactionHash"],
-             "token": found["address"], "symbol": sym_s, "decimals": d,
-             "from": to_checksum_address("0x" + found["topics"][1][-40:]), "to": to_checksum_address("0x" + found["topics"][2][-40:]),
-             "amount_raw": int(found["data"], 16), "credentials_used": "none",
+        tx = rpc(RAYLS_TESTNET_RPC, "eth_getTransactionByHash", [CONTROL_TX])
+        # the public RPC no longer serves receipts this old, so the transfer itself is read from the public explorer API
+        req = urllib.request.Request(f"https://testnet-explorer.rayls.com/api/v2/transactions/{CONTROL_TX}/token-transfers",
+                                     headers={"User-Agent": "rayls-verify/private-evm"})
+        t = json.load(urllib.request.urlopen(req, timeout=30))["items"][-1]
+        r = {"rpc": RAYLS_TESTNET_RPC, "tx": CONTROL_TX, "explorer": f"https://testnet-explorer.rayls.com/tx/{CONTROL_TX}",
+             "block": int(tx["blockNumber"], 16), "tx_sender": short(to_checksum_address(tx["from"])), "token": t["token"]["address_hash"] if "address_hash" in t["token"] else t["token"].get("address"),
+             "symbol": t["token"]["symbol"], "transfer_from": short(to_checksum_address(t["from"]["hash"])), "transfer_to": short(to_checksum_address(t["to"]["hash"])),
+             "amount": int(t["total"]["value"]) / 10 ** int(t["total"]["decimals"]), "credentials_used": "none",
              "sees": {"payment_exists": True, "sender": True, "recipient": True, "amount": True}}
-        log(f"  latest transfer at block {r['block']}: {r['symbol']} from {r['from']} to {r['to']}, raw amount {r['amount_raw']}: readable by anyone")
+        log(f"  fixed control tx in block {r['block']}: {r['amount']} {r['symbol']} from {r['transfer_from']} to {r['transfer_to']}, read with no login (full addresses on the explorer)")
         return r
     except Exception as e:
-        log(f"  could not reach the Rayls testnet RPC: {e}")
+        log(f"  could not read the Rayls testnet control tx: {e}")
         return {"error": str(e)}
 
 
