@@ -1,0 +1,58 @@
+operator-1  | Setting logging level to INFO
+operator-1  | 2026-12-03 03:37:08.293+0000 | main | INFO  | Besu | Starting Besu
+operator-1  | 2026-12-03 03:37:09.288+0000 | main | WARN  | Besu | --rpc-ws-host has been ignored because --rpc-ws-enabled was not defined on the command line.
+operator-1  | 2026-12-03 03:37:09.301+0000 | main | WARN  | Besu | --graphql-http-host has been ignored because --graphql-http-enabled was not defined on the command line.
+operator-1  | 2026-12-03 03:37:12.140+0000 | main | WARN  | Besu | --discovery-mode=BOTH but no ENR (enr:) bootnodes provided; DiscV5 will start with no bootstrap peers. Add ENR bootnodes for DiscV5 peer discovery.
+operator-1  | 2026-12-03 03:37:12.149+0000 | main | INFO  | Besu | RPC HTTP JSON-RPC config: JsonRpcConfiguration{enabled=true, port=8544, host=0.0.0.0, corsAllowedDomains=[], hostsAllowlist=[*], rpcApis=[ETH, NET, WEB3, ADMIN, QBFT, TXPOOL, PERM], authenticationEnabled=false, authenticationCredentialsFile=null, authenticationPublicKeyFile=null, tlsConfiguration=Optional.empty, httpTimeoutSec=30, maxActiveConnections=80, maxBatchSize=1024}
+operator-1  | 2026-12-03 03:37:12.203+0000 | main | INFO  | Besu | Bonsai cross-block cache enabled for BAL prefetch reading
+operator-1  | 2026-12-03 03:37:12.214+0000 | main | WARN  | Besu | Forcing --bonsai-limit-trie-logs-enabled=false, since it cannot be enabled with --sync-mode=FULL and --data-storage-format=BONSAI.
+operator-1  | 2026-12-03 03:37:12.222+0000 | main | WARN  | TomlConfigFileParser | Write access denied for file at: /work/shared/permissions_config.toml. Configuration modification operations will not be permitted.
+operator-1  | 2026-12-03 03:37:12.284+0000 | main | WARN  | TomlConfigFileParser | Write access denied for file at: /work/shared/permissions_config.toml. Configuration modification operations will not be permitted.
+operator-1  | 2026-12-03 03:37:12.312+0000 | main | INFO  | Besu | Connecting to 0 static nodes.
+operator-1  | 2026-12-03 03:37:12.419+0000 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since we are on a zero basefee network
+operator-1  | 2026-12-03 03:37:12.430+0000 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since min-gas-price is set to 0
+operator-1  | 2026-12-03 03:37:12.450+0000 | main | WARN  | Besu | Forcing tx-pool-min-gas-price=0, since it cannot be greater than the value of min-gas-price
+operator-1  | 2026-12-03 03:37:12.858+0000 | main | INFO  | Besu | 
+operator-1  | ####################################################################################################
+operator-1  | #                                                                                                  #
+operator-1  | # Besu version 26.11.3                                                                             #
+operator-1  | #                                                                                                  #
+operator-1  | # Configuration:                                                                                   #
+operator-1  | # Network: Custom genesis file                                                                     #
+operator-1  | # /work/shared/genesis.json                                                                        #
+operator-1  | # Network Id: 7001                                                                                 #
+operator-1  | # Data storage: Bonsai                                                                             #
+operator-1  | # RocksDB max open files: 6070 (derived from available resources)                                  #
+operator-1  | # Sync mode: Full                                                                                  #
+operator-1  | # Sync min peers: 5                                                                                #
+operator-1  | # RPC HTTP APIs: ETH,NET,WEB3,ADMIN,QBFT,TXPOOL,PERM                                               #
+operator-1  | # RPC HTTP port: 8544                                                                              #
+operator-1  | # Using LAYERED transaction pool implementation                                                    #
+operator-1  | # Using STACKED worldstate update mode                                                             #
+operator-1  | # Opcode optimizations enabled                                                                     #
+operator-1  | # Parallel transaction processing enabled                                                          #
+operator-1  | # Mempool prewarming disabled                                                                      #
+operator-1  | # BAL pruning enabled (retained BALs: 457568)                                                      #
+operator-1  | #                                                                                                  #
+operator-1  | # Host:                                                                                            #
+operator-1  | # Java: openjdk-java-25                                                                            #
+operator-1  | # Maximum heap size: 3.83 GB                                                                       #
+operator-1  | # OS: linux-x86_64                                                                                 #
+operator-1  | # glibc: 2.39                                                                                      #
+operator-1  | # jemalloc: 5.3.0-0-g54eaed1d8b56b1aa528be3bdd1877e59c56fa90c                                      #
+operator-1  | # Total memory: 15.33 GB                                                                           #
+operator-1  | # CPU cores: 4                                                                                     #
+operator-1  | #                                                                                                  #
+operator-1  | # Plugin Registration Summary:                                                                     #
+operator-1  | # No plugins have been registered.                                                                 #
+operator-1  | # TOTAL = 0 of 0 plugins successfully registered.                                                  #
+operator-1  | #                                                                                                  #
+operator-1  | ####################################################################################################
+operator-1  | 2026-12-03 03:37:12.859+0000 | main | INFO  | Besu | Security Module: localfile
+operator-1  | 2026-12-03 03:37:12.863+0000 | main | INFO  | VersionMetadata | Lookup version metadata file in data directory: /work/data/operator
+operator-1  | 2026-12-03 03:37:12.864+0000 | main | INFO  | VersionMetadata | Data directory /work/data/operator does not exist - creating it
+operator-1  | 2026-12-03 03:37:12.865+0000 | main | ERROR | Besu | Failed to start Besu: Failed to create data directory: /work/data/operator
+operator-1  | Failed to create data directory: /work/data/operator
+operator-1  | 
+operator-1  | To display full help:
+operator-1  | besu [COMMAND] --help

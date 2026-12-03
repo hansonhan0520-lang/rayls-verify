@@ -1,0 +1,58 @@
+bank-a-ledger-1  | Setting logging level to INFO
+bank-a-ledger-1  | 2026-12-03 03:37:08.734+0000 | main | INFO  | Besu | Starting Besu
+bank-a-ledger-1  | 2026-12-03 03:37:09.689+0000 | main | WARN  | TomlConfigFileParser | Write access denied for file at: /work/ledger-a/auth.toml. Configuration modification operations will not be permitted.
+bank-a-ledger-1  | 2026-12-03 03:37:09.809+0000 | main | WARN  | Besu | --rpc-ws-host has been ignored because --rpc-ws-enabled was not defined on the command line.
+bank-a-ledger-1  | 2026-12-03 03:37:09.839+0000 | main | WARN  | Besu | --graphql-http-host has been ignored because --graphql-http-enabled was not defined on the command line.
+bank-a-ledger-1  | 2026-12-03 03:37:12.491+0000 | main | INFO  | Besu | RPC HTTP JSON-RPC config: JsonRpcConfiguration{enabled=true, port=8551, host=0.0.0.0, corsAllowedDomains=[], hostsAllowlist=[*], rpcApis=[ETH, NET, WEB3, ADMIN, QBFT, TXPOOL], authenticationEnabled=true, authenticationCredentialsFile=/work/ledger-a/auth.toml, authenticationPublicKeyFile=null, tlsConfiguration=Optional.empty, httpTimeoutSec=30, maxActiveConnections=80, maxBatchSize=1024}
+bank-a-ledger-1  | 2026-12-03 03:37:12.542+0000 | main | INFO  | Besu | Bonsai cross-block cache enabled for BAL prefetch reading
+bank-a-ledger-1  | 2026-12-03 03:37:12.553+0000 | main | WARN  | Besu | Forcing --bonsai-limit-trie-logs-enabled=false, since it cannot be enabled with --sync-mode=FULL and --data-storage-format=BONSAI.
+bank-a-ledger-1  | 2026-12-03 03:37:12.566+0000 | main | WARN  | TomlConfigFileParser | Write access denied for file at: /work/ledger-a/permissions_config.toml. Configuration modification operations will not be permitted.
+bank-a-ledger-1  | 2026-12-03 03:37:12.581+0000 | main | INFO  | Besu | Connecting to 0 static nodes.
+bank-a-ledger-1  | 2026-12-03 03:37:12.671+0000 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since we are on a zero basefee network
+bank-a-ledger-1  | 2026-12-03 03:37:12.681+0000 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since min-gas-price is set to 0
+bank-a-ledger-1  | 2026-12-03 03:37:12.688+0000 | main | WARN  | Besu | Forcing tx-pool-min-gas-price=0, since it cannot be greater than the value of min-gas-price
+bank-a-ledger-1  | 2026-12-03 03:37:13.123+0000 | main | INFO  | Besu | 
+bank-a-ledger-1  | ####################################################################################################
+bank-a-ledger-1  | #                                                                                                  #
+bank-a-ledger-1  | # Besu version 26.11.3                                                                             #
+bank-a-ledger-1  | #                                                                                                  #
+bank-a-ledger-1  | # Configuration:                                                                                   #
+bank-a-ledger-1  | # Network: Custom genesis file                                                                     #
+bank-a-ledger-1  | # /work/ledger-a/genesis.json                                                                      #
+bank-a-ledger-1  | # Network Id: 7101                                                                                 #
+bank-a-ledger-1  | # Data storage: Bonsai                                                                             #
+bank-a-ledger-1  | # RocksDB max open files: 6047 (derived from available resources)                                  #
+bank-a-ledger-1  | # Sync mode: Full                                                                                  #
+bank-a-ledger-1  | # Sync min peers: 5                                                                                #
+bank-a-ledger-1  | # P2P Discovery: disabled                                                                          #
+bank-a-ledger-1  | # RPC HTTP APIs: ETH,NET,WEB3,ADMIN,QBFT,TXPOOL                                                    #
+bank-a-ledger-1  | # RPC HTTP port: 8551                                                                              #
+bank-a-ledger-1  | # Using LAYERED transaction pool implementation                                                    #
+bank-a-ledger-1  | # Using STACKED worldstate update mode                                                             #
+bank-a-ledger-1  | # Opcode optimizations enabled                                                                     #
+bank-a-ledger-1  | # Parallel transaction processing enabled                                                          #
+bank-a-ledger-1  | # Mempool prewarming disabled                                                                      #
+bank-a-ledger-1  | # BAL pruning enabled (retained BALs: 457568)                                                      #
+bank-a-ledger-1  | #                                                                                                  #
+bank-a-ledger-1  | # Host:                                                                                            #
+bank-a-ledger-1  | # Java: openjdk-java-25                                                                            #
+bank-a-ledger-1  | # Maximum heap size: 3.83 GB                                                                       #
+bank-a-ledger-1  | # OS: linux-x86_64                                                                                 #
+bank-a-ledger-1  | # glibc: 2.39                                                                                      #
+bank-a-ledger-1  | # jemalloc: 5.3.0-0-g54eaed1d8b56b1aa528be3bdd1877e59c56fa90c                                      #
+bank-a-ledger-1  | # Total memory: 15.33 GB                                                                           #
+bank-a-ledger-1  | # CPU cores: 4                                                                                     #
+bank-a-ledger-1  | #                                                                                                  #
+bank-a-ledger-1  | # Plugin Registration Summary:                                                                     #
+bank-a-ledger-1  | # No plugins have been registered.                                                                 #
+bank-a-ledger-1  | # TOTAL = 0 of 0 plugins successfully registered.                                                  #
+bank-a-ledger-1  | #                                                                                                  #
+bank-a-ledger-1  | ####################################################################################################
+bank-a-ledger-1  | 2026-12-03 03:37:13.124+0000 | main | INFO  | Besu | Security Module: localfile
+bank-a-ledger-1  | 2026-12-03 03:37:13.125+0000 | main | INFO  | VersionMetadata | Lookup version metadata file in data directory: /work/data/bank-a-ledger
+bank-a-ledger-1  | 2026-12-03 03:37:13.141+0000 | main | INFO  | VersionMetadata | Data directory /work/data/bank-a-ledger does not exist - creating it
+bank-a-ledger-1  | 2026-12-03 03:37:13.141+0000 | main | ERROR | Besu | Failed to start Besu: Failed to create data directory: /work/data/bank-a-ledger
+bank-a-ledger-1  | Failed to create data directory: /work/data/bank-a-ledger
+bank-a-ledger-1  | 
+bank-a-ledger-1  | To display full help:
+bank-a-ledger-1  | besu [COMMAND] --help
