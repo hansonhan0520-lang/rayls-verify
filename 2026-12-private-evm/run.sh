@@ -9,7 +9,7 @@ cd "$(dirname "$0")"
 MODE=${MODE:-docker}
 BESU_VERSION=${BESU_VERSION:-26.11.3}
 export BESU_IMAGE="hyperledger/besu:${BESU_VERSION}"
-NODES="bank-a bank-b bank-c operator bank-a-ledger bank-b-ledger outsider"
+NODES="bank-a bank-b bank-c operator bank-a-ledger bank-b-ledger outsider observer"
 
 if [ "$MODE" = docker ]; then
   docker pull -q "$BESU_IMAGE" >/dev/null
@@ -46,7 +46,7 @@ keep_logs() {  # last 200 lines of every node log go next to the run's data, as 
   for n in $NODES; do [ -f "work/logs/$n.log" ] && tail -n 200 "work/logs/$n.log" | sed 's/\x1b\[[0-9;]*m//g' > "runs/$stamp-nodes/$n.log" || true; done
 }
 
-# the four consortium nodes and the two single-bank ledgers first; the outsider joins later (see experiment.py)
+# the four consortium nodes and the two single-bank ledgers first; the outsider and the observer join later (see experiment.py)
 start bank-a bank-b bank-c operator bank-a-ledger bank-b-ledger
-python3 experiment.py --start-outsider "$( [ "$MODE" = docker ] && echo 'docker compose up -d outsider' || echo "cd work && { nohup $BESU_HOME/bin/besu --config-file=outsider.toml > logs/outsider.log 2>&1 & echo \$! > logs/outsider.pid; }" )"
+python3 experiment.py --start-late "$( [ "$MODE" = docker ] && echo 'docker compose up -d outsider observer' || echo "cd work && for n in outsider observer; do { nohup $BESU_HOME/bin/besu --config-file=\$n.toml > logs/\$n.log 2>&1 & echo \$! > logs/\$n.pid; }; done" )"
 stop; trap - EXIT; keep_logs

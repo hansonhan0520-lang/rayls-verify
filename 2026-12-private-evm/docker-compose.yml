@@ -14,3 +14,4 @@ services:
   bank-a-ledger: { <<: *besu, command: ["--config-file=/work/bank-a-ledger.toml"] }
   bank-b-ledger: { <<: *besu, command: ["--config-file=/work/bank-b-ledger.toml"] }
   outsider:      { <<: *besu, command: ["--config-file=/work/outsider.toml"] }
+  observer:      { <<: *besu, command: ["--config-file=/work/observer.toml"] }

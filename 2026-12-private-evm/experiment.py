@@ -7,7 +7,8 @@ API); the values each call returned are kept in the data file, so each cell of t
   T0 control   Rayls public testnet: read the latest ERC-20 transfer with no account and no login.
   T1 shared    Bank A pays its client 1,250.00 on a 4-validator consortium chain; what do bank B,
                bank C and the operator see from their own nodes?
-  T2 outsider  A fifth node with the same genesis but not on the node allowlist tries to join.
+  T2 late      Two nodes join the shared chain after the payment, configured the same way except that the
+               observer is on the members' node allowlist and the outsider is not (positive control).
   T3 account   A funded account that is not on the account allowlist tries to send a transaction.
   T4 separate  The same payment on a ledger run by bank A alone (login required); what can bank B,
                running its own ledger, see?
@@ -154,7 +155,7 @@ def t0_public():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--start-outsider", required=True)
+    ap.add_argument("--start-late", required=True)
     a = ap.parse_args()
     shared = ["bank-a", "bank-b", "bank-c", "operator"]
     OUT["env"] = {"python": platform.python_version(), "machine": platform.machine(), "system": platform.platform(),
@@ -186,9 +187,9 @@ def main():
     log(f"  same block hash on all four nodes: {len(hashes) == 1}")
     OUT["tests"]["T1_shared"] = {"payment": pay, "observers": obs, "identical_block_hash": len(hashes) == 1}
 
-    log("T2 outsider node: shared genesis, not on the node allowlist")
-    subprocess.run(a.start_outsider, shell=True, cwd=HERE, check=True)
-    wait(lambda: rpc("outsider", "net_peerCount") is not None, "outsider RPC", 120)
+    log("T2 two late nodes, same genesis and config; only the observer is on the members' node allowlist")
+    subprocess.run(a.start_late, shell=True, cwd=HERE, check=True)
+    wait(lambda: rpc("outsider", "net_peerCount") is not None and rpc("observer", "net_peerCount") is not None, "late nodes' RPC", 120)
     time.sleep(45)
     allow = rpc("bank-a", "perm_getNodesAllowlist")
     out_enode = NET["nodes"]["outsider"]["enode"]
@@ -202,6 +203,15 @@ def main():
     log(f"  after 45 s: outsider peers={t2['outsider_peer_count']}, outsider block={t2['outsider_block']} (consortium at {t2['consortium_block_at_check']}), "
         f"sees payment={t2['outsider_sees_payment']}, allowlist has {t2['allowlist_size']} nodes, outsider on it={t2['outsider_on_allowlist']}")
     OUT["tests"]["T2_outsider_node"] = t2
+    ob = observe("observer", pay)
+    obs_enode = NET["nodes"]["observer"]["enode"]
+    t2b = {"observer_peer_count": int(rpc("observer", "net_peerCount"), 16), "observer_block": int(rpc("observer", "eth_blockNumber"), 16),
+           "consortium_block_at_check": int(rpc("bank-a", "eth_blockNumber"), 16), "observer_on_allowlist": obs_enode in (allow or []),
+           "payment_block": pay["pay_block"], "view": ob, "sees": ob["sees"], "waited_s": 45}
+    log(f"  after 45 s: observer peers={t2b['observer_peer_count']}, observer block={t2b['observer_block']} (consortium at {t2b['consortium_block_at_check']}), "
+        f"on allowlist={t2b['observer_on_allowlist']}; it found the payment from block {pay['pay_block']}={ob['tx_found']} amount={ob.get('amount_from_input')} "
+        f"client balance={ob.get('client_balance_call')}")
+    OUT["tests"]["T2b_allowlisted_late_joiner"] = t2b
 
     log("T3 account allowlist: a funded account that is not on the list tries to send")
     t3 = {}
@@ -238,7 +248,8 @@ def main():
 
     # result table: observer -> what it can read about the 1,250.00 payment
     m = {"Anyone, Rayls public testnet (control)": OUT["tests"]["T0_public_control"].get("sees"),
-         "Outsider node, consortium chain": t2["sees"]}
+         "Outsider node, consortium chain": t2["sees"],
+         "Allowlisted late joiner, consortium chain": t2b["sees"]}
     for n in ("bank-b", "bank-c", "operator"):
         m[f"{n}, consortium chain"] = obs[n]["sees"]
     m["bank-b, separate ledgers (own node)"] = other["sees"]
