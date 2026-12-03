@@ -6,11 +6,14 @@ on:
       besu_version:
         description: Hyperledger Besu image tag
         default: "26.11.3"
+      runner:
+        description: Runner (ubuntu-24.04 = x64, ubuntu-24.04-arm = ARM64)
+        default: ubuntu-24.04
 permissions:
   contents: write
 jobs:
   run:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ inputs.runner || 'ubuntu-24.04' }}
     timeout-minutes: 30
     defaults:
       run:
