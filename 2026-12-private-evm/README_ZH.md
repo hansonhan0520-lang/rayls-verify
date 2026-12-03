@@ -1,6 +1,6 @@
 # 什么是私有 EVM 区块链，谁在提供？
 
-[English](README.md)
+[English](README.md) · [币安广场版](https://www.binance.com/zh-CN/square/post/394796709084775) · [X 速览](https://x.com/Hanson0520/status/2128367860657631391)
 
 私有 EVM 区块链是一种兼容以太坊的账本：只有获准的机构才能运行节点、发送交易和读取数据，所以 Solidity 合约和常用工具照样能用，但公众什么也看不到。Hyperledger Besu、Avalanche L1、ZKsync Prividium 和 Rayls Sovereign 都提供这类链，它们的差别在于一个大多数对比都没讲的问题：链上的其他成员能不能读到你的付款。
 

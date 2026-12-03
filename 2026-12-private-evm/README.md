@@ -1,6 +1,6 @@
 # What is a private EVM blockchain, and who offers one?
 
-[中文版](README_ZH.md)
+[中文版](README_ZH.md) · [Binance Square copy (Chinese)](https://www.binance.com/zh-CN/square/post/394796709084775) · [Quick Take on X](https://x.com/Hanson0520/status/2128367860657631391)
 
 A private EVM blockchain is an Ethereum-compatible ledger where only approved organisations can run nodes, send transactions and read data, so Solidity contracts and standard tools work but the public sees nothing. Hyperledger Besu, Avalanche L1s, ZKsync Prividium and Rayls Sovereign all offer one, and they differ on a question most comparisons skip: whether the other members of the network can read your payments.
 
