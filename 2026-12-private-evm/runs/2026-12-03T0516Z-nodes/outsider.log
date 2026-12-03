@@ -1,0 +1,111 @@
+outsider-1  | Setting logging level to INFO
+outsider-1  | 2026-12-03 05:17:30.606+0000 | main | INFO  | Besu | Starting Besu
+outsider-1  | 2026-12-03 05:17:30.906+0000 | main | WARN  | Besu | --rpc-ws-host has been ignored because --rpc-ws-enabled was not defined on the command line.
+outsider-1  | 2026-12-03 05:17:30.922+0000 | main | WARN  | Besu | --graphql-http-host has been ignored because --graphql-http-enabled was not defined on the command line.
+outsider-1  | 2026-12-03 05:17:31.661+0000 | main | WARN  | Besu | --discovery-mode=BOTH but no ENR (enr:) bootnodes provided; DiscV5 will start with no bootstrap peers. Add ENR bootnodes for DiscV5 peer discovery.
+outsider-1  | 2026-12-03 05:17:31.662+0000 | main | INFO  | Besu | RPC HTTP JSON-RPC config: JsonRpcConfiguration{enabled=true, port=8560, host=0.0.0.0, corsAllowedDomains=[], hostsAllowlist=[*], rpcApis=[ETH, NET, WEB3, ADMIN, QBFT, TXPOOL], authenticationEnabled=false, authenticationCredentialsFile=null, authenticationPublicKeyFile=null, tlsConfiguration=Optional.empty, httpTimeoutSec=30, maxActiveConnections=80, maxBatchSize=1024}
+outsider-1  | 2026-12-03 05:17:31.673+0000 | main | INFO  | Besu | Bonsai cross-block cache enabled for BAL prefetch reading
+outsider-1  | 2026-12-03 05:17:31.676+0000 | main | WARN  | Besu | Forcing --bonsai-limit-trie-logs-enabled=false, since it cannot be enabled with --sync-mode=FULL and --data-storage-format=BONSAI.
+outsider-1  | 2026-12-03 05:17:31.677+0000 | main | INFO  | Besu | Connecting to 0 static nodes.
+outsider-1  | 2026-12-03 05:17:31.695+0000 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since we are on a zero basefee network
+outsider-1  | 2026-12-03 05:17:31.696+0000 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since min-gas-price is set to 0
+outsider-1  | 2026-12-03 05:17:31.697+0000 | main | WARN  | Besu | Forcing tx-pool-min-gas-price=0, since it cannot be greater than the value of min-gas-price
+outsider-1  | 2026-12-03 05:17:31.772+0000 | main | INFO  | Besu | 
+outsider-1  | ####################################################################################################
+outsider-1  | #                                                                                                  #
+outsider-1  | # Besu version 26.11.3                                                                             #
+outsider-1  | #                                                                                                  #
+outsider-1  | # Configuration:                                                                                   #
+outsider-1  | # Network: Custom genesis file                                                                     #
+outsider-1  | # /work/shared/genesis.json                                                                        #
+outsider-1  | # Network Id: 7001                                                                                 #
+outsider-1  | # Data storage: Bonsai                                                                             #
+outsider-1  | # RocksDB max open files: 5529 (derived from available resources)                                  #
+outsider-1  | # Sync mode: Full                                                                                  #
+outsider-1  | # Sync min peers: 5                                                                                #
+outsider-1  | # RPC HTTP APIs: ETH,NET,WEB3,ADMIN,QBFT,TXPOOL                                                    #
+outsider-1  | # RPC HTTP port: 8560                                                                              #
+outsider-1  | # Using LAYERED transaction pool implementation                                                    #
+outsider-1  | # Using STACKED worldstate update mode                                                             #
+outsider-1  | # Opcode optimizations enabled                                                                     #
+outsider-1  | # Parallel transaction processing enabled                                                          #
+outsider-1  | # Mempool prewarming disabled                                                                      #
+outsider-1  | # BAL pruning enabled (retained BALs: 457568)                                                      #
+outsider-1  | #                                                                                                  #
+outsider-1  | # Host:                                                                                            #
+outsider-1  | # Java: openjdk-java-25                                                                            #
+outsider-1  | # Maximum heap size: 3.90 GB                                                                       #
+outsider-1  | # OS: linux-x86_64                                                                                 #
+outsider-1  | # glibc: 2.39                                                                                      #
+outsider-1  | # jemalloc: 5.3.0-0-g54eaed1d8b56b1aa528be3bdd1877e59c56fa90c                                      #
+outsider-1  | # Total memory: 15.61 GB                                                                           #
+outsider-1  | # CPU cores: 4                                                                                     #
+outsider-1  | #                                                                                                  #
+outsider-1  | # Plugin Registration Summary:                                                                     #
+outsider-1  | # No plugins have been registered.                                                                 #
+outsider-1  | # TOTAL = 0 of 0 plugins successfully registered.                                                  #
+outsider-1  | #                                                                                                  #
+outsider-1  | ####################################################################################################
+outsider-1  | 2026-12-03 05:17:31.773+0000 | main | INFO  | Besu | Security Module: localfile
+outsider-1  | 2026-12-03 05:17:31.773+0000 | main | INFO  | VersionMetadata | Lookup version metadata file in data directory: /work/data/outsider
+outsider-1  | 2026-12-03 05:17:31.774+0000 | main | INFO  | VersionMetadata | Data directory /work/data/outsider does not exist - creating it
+outsider-1  | 2026-12-03 05:17:31.774+0000 | main | INFO  | VersionMetadata | No version data detected. Writing Besu version 26.11.3 to metadata file
+outsider-1  | 2026-12-03 05:17:31.818+0000 | main | INFO  | Besu | Using the native implementation of alt bn128
+outsider-1  | 2026-12-03 05:17:31.819+0000 | main | INFO  | Besu | Using the Java implementation of modexp
+outsider-1  | 2026-12-03 05:17:31.819+0000 | main | INFO  | Besu | Using the native implementation of the signature algorithm
+outsider-1  | 2026-12-03 05:17:31.821+0000 | main | INFO  | Besu | Using the native implementation of the blake2bf algorithm
+outsider-1  | 2026-12-03 05:17:31.955+0000 | main | INFO  | Besu | Using the native BoringSSL implementation of p256verify
+outsider-1  | 2026-12-03 05:17:32.229+0000 | main | WARN  | Besu | --discovery-mode=BOTH but no ENR (enr:) bootnodes provided; DiscV5 will start with no bootstrap peers. Add ENR bootnodes for DiscV5 peer discovery.
+outsider-1  | 2026-12-03 05:17:32.250+0000 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since we are on a zero basefee network
+outsider-1  | 2026-12-03 05:17:32.251+0000 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since min-gas-price is set to 0
+outsider-1  | 2026-12-03 05:17:32.252+0000 | main | WARN  | Besu | Forcing tx-pool-min-gas-price=0, since it cannot be greater than the value of min-gas-price
+outsider-1  | 2026-12-03 05:17:32.255+0000 | main | INFO  | KeyPairUtil | Attempting to load public key from /work/outsider/key
+outsider-1  | 2026-12-03 05:17:32.282+0000 | main | INFO  | KeyPairUtil | Loaded public key 0x87403bc786f4723f6bf0f6feb4cb44aae211822b7df0178940e5b5267d0ca3ae1a62ec32cf70bc37345769096aa425d94d35030bef021491caede34a06efd726 from /work/outsider/key
+outsider-1  | 2026-12-03 05:17:32.448+0000 | main | INFO  | ProtocolScheduleBuilder | Protocol schedule created with milestones: [Shanghai:0]
+outsider-1  | 2026-12-03 05:17:32.452+0000 | main | INFO  | RocksDBKeyValueStorageFactory | No existing database at /work/data/outsider. Using default metadata for new db versionedStorageFormat=BaseVersionedStorageFormat{format=BONSAI, version=4}
+outsider-1  | 2026-12-03 05:17:32.637+0000 | main | INFO  | VersionedFlatDbCacheManager | Cache maintenance will trigger asynchronously after 1000 pending tasks
+outsider-1  | 2026-12-03 05:17:32.643+0000 | main | INFO  | FlatDbStrategyProvider | Flat db mode found FULL
+outsider-1  | 2026-12-03 05:17:32.645+0000 | main | INFO  | FlatDbStrategyProvider | DB mode with code stored using code hash enabled = true
+outsider-1  | 2026-12-03 05:17:32.657+0000 | main | INFO  | FlatDbStrategyProvider | Flat db mode found FULL
+outsider-1  | 2026-12-03 05:17:32.658+0000 | main | INFO  | FlatDbStrategyProvider | DB mode with code stored using code hash enabled = true
+outsider-1  | 2026-12-03 05:17:32.780+0000 | main | INFO  | BesuControllerBuilder | Adding ChainDataPruner to observe block added events
+outsider-1  | 2026-12-03 05:17:32.783+0000 | main | INFO  | BesuControllerBuilder | BAL pruning enabled | BALs retained: 457568 | Frequency: 256
+outsider-1  | 2026-12-03 05:17:32.807+0000 | main | INFO  | TransactionPoolFactory | Enabling transaction pool
+outsider-1  | 2026-12-03 05:17:32.828+0000 | main | INFO  | BesuControllerBuilder | QBFT is configured, creating initial sync for BFT
+outsider-1  | 2026-12-03 05:17:32.829+0000 | main | INFO  | BFTPivotSelectorFromPeers | Creating pivot block selector for BFT node
+outsider-1  | 2026-12-03 05:17:32.863+0000 | main | INFO  | RunnerBuilder | Resolved 4 bootnodes.
+outsider-1  | 2026-12-03 05:17:32.870+0000 | main | INFO  | RunnerBuilder | Detecting NAT service.
+outsider-1  | 2026-12-03 05:17:32.894+0000 | main | INFO  | CompositePeerDiscoveryAgentFactory | Peer discovery mode: BOTH (requested=BOTH, V4=true, V5=true)
+outsider-1  | 2026-12-03 05:17:33.086+0000 | main | INFO  | Runner | Starting external services ... 
+outsider-1  | 2026-12-03 05:17:33.087+0000 | main | INFO  | JsonRpcHttpService | Starting JSON-RPC service on 0.0.0.0:8560
+outsider-1  | 2026-12-03 05:17:33.191+0000 | vert.x-eventloop-thread-1 | INFO  | JsonRpcHttpService | JSON-RPC service started and listening on 0.0.0.0:8560
+outsider-1  | 2026-12-03 05:17:33.196+0000 | main | INFO  | AutoTransactionLogBloomCachingService | Starting auto transaction log bloom caching service.
+outsider-1  | 2026-12-03 05:17:33.197+0000 | main | INFO  | LogBloomCacheMetadata | Lookup cache metadata file in data directory: /work/data/outsider/caches
+outsider-1  | 2026-12-03 05:17:33.209+0000 | main | INFO  | Runner | Starting Ethereum main loop ... 
+outsider-1  | 2026-12-03 05:17:33.210+0000 | main | INFO  | NatService | No NAT environment detected so no service could be started
+outsider-1  | 2026-12-03 05:17:33.210+0000 | main | INFO  | NetworkRunner | Starting Network.
+outsider-1  | 2026-12-03 05:17:33.226+0000 | nioEventLoopGroup-2-1 | INFO  | RlpxAgent | P2P RLPx agent started and listening on /[0:0:0:0:0:0:0:0]:30320.
+outsider-1  | 2026-12-03 05:17:33.227+0000 | main | INFO  | CompositePeerDiscoveryAgent | Starting discovery on shared UDP socket (V4 + V5)
+outsider-1  | 2026-12-03 05:17:33.247+0000 | disc-shared-eventloop | INFO  | PeerDiscoveryAgentV4 | Starting peer discovery agent on host=0.0.0.0, port=30320. IPv6 available.
+outsider-1  | 2026-12-03 05:17:33.284+0000 | disc-shared-eventloop | INFO  | NodeRecordManager | Writing node record to disk. NodeRecord{seq=1, publicKey=0x0287403bc786f4723f6bf0f6feb4cb44aae211822b7df0178940e5b5267d0ca3ae, udpAddress=Optional[/127.0.0.1:30320], tcpAddress=Optional[/127.0.0.1:30320], quicAddress=Optional.empty, udp6Address=Optional.empty, tcp6Address=Optional.empty, quic6Address=Optional.empty, asBase64=-Je4QFbcJMvh9xYOUsF5J5Tfyyy_o4todSrHmNZ3f7DR4ni-LltY40dfhRKj5ixgDSni28Ddf6sCeF9B3QXqvvG3GRABg2V0aMfGhCxyXQaAgmlkgnY0gmlwhH8AAAGJc2VjcDI1NmsxoQKHQDvHhvRyP2vw9v60y0Sq4hGCK33wF4lA5bUmfQyjroN0Y3CCdnCDdWRwgnZw, nodeId=0x900f6eaf549d1fdd0806997bcdd68a026cfb31f576fce57292c7d004c38fb913, customFields={tcp=30320, udp=30320, eth=[[0x2c725d06, 0x]], id=V4, ip=0x7f000001, secp256k1=0x0287403bc786f4723f6bf0f6feb4cb44aae211822b7df0178940e5b5267d0ca3ae}}
+outsider-1  | 2026-12-03 05:17:33.304+0000 | disc-shared-eventloop | INFO  | PeerDiscoveryAgentV4 | P2P peer discovery agent started and listening on /0.0.0.0:30320
+outsider-1  | 2026-12-03 05:17:33.304+0000 | disc-shared-eventloop | INFO  | PeerDiscoveryAgentV5 | Starting DiscV5 peer discovery agent ...
+outsider-1  | 2026-12-03 05:17:33.377+0000 | disc-shared-eventloop | INFO  | NettyDiscoveryClientImpl | UDP discovery client started
+outsider-1  | 2026-12-03 05:17:33.382+0000 | disc-shared-eventloop | INFO  | PeerDiscoveryAgentV5 | P2P DiscV5 peer discovery agent started and listening on 30320
+outsider-1  | 2026-12-03 05:17:33.384+0000 | main | INFO  | DefaultP2PNetwork | Enode URL enode://87403bc786f4723f6bf0f6feb4cb44aae211822b7df0178940e5b5267d0ca3ae1a62ec32cf70bc37345769096aa425d94d35030bef021491caede34a06efd726@127.0.0.1:30320
+outsider-1  | 2026-12-03 05:17:33.385+0000 | main | INFO  | DefaultP2PNetwork | ENR URL enr:-Je4QFbcJMvh9xYOUsF5J5Tfyyy_o4todSrHmNZ3f7DR4ni-LltY40dfhRKj5ixgDSni28Ddf6sCeF9B3QXqvvG3GRABg2V0aMfGhCxyXQaAgmlkgnY0gmlwhH8AAAGJc2VjcDI1NmsxoQKHQDvHhvRyP2vw9v60y0Sq4hGCK33wF4lA5bUmfQyjroN0Y3CCdnCDdWRwgnZw
+outsider-1  | 2026-12-03 05:17:33.386+0000 | main | INFO  | DefaultP2PNetwork | Node address 0xcdd68a026cfb31f576fce57292c7d004c38fb913
+outsider-1  | 2026-12-03 05:17:33.394+0000 | main | INFO  | NetworkRunner | Supported capabilities: [eth/68, eth/69, eth/70, eth/71], [istanbul/100], [snap/1]
+outsider-1  | 2026-12-03 05:17:33.395+0000 | main | INFO  | DefaultSynchronizer | Starting synchronizer.
+outsider-1  | 2026-12-03 05:17:33.397+0000 | main | INFO  | TransactionPoolFactory | Enabling transaction handling following initial sync
+outsider-1  | 2026-12-03 05:17:33.414+0000 | main | INFO  | BftMiningCoordinator | Starting BFT mining coordinator following initial sync
+outsider-1  | 2026-12-03 05:17:33.419+0000 | main | INFO  | FullSyncDownloader | Starting full sync.
+outsider-1  | 2026-12-03 05:17:33.420+0000 | main | INFO  | FullSyncTargetManager | Unable to find sync target. Waiting for 5 peers minimum. Currently checking 0 peers for usefulness
+outsider-1  | 2026-12-03 05:17:33.424+0000 | main | INFO  | Runner | Ethereum main loop is up.
+outsider-1  | 2026-12-03 05:17:43.424+0000 | ForkJoinPool.commonPool-delayScheduler | INFO  | FullSyncTargetManager | Unable to find sync target. Waiting for 5 peers minimum. Currently checking 0 peers for usefulness
+outsider-1  | 2026-12-03 05:17:53.424+0000 | ForkJoinPool.commonPool-delayScheduler | INFO  | FullSyncTargetManager | Unable to find sync target. Waiting for 5 peers minimum. Currently checking 0 peers for usefulness
+outsider-1  | 2026-12-03 05:18:03.425+0000 | ForkJoinPool.commonPool-delayScheduler | INFO  | FullSyncTargetManager | Unable to find sync target. Waiting for 5 peers minimum. Currently checking 0 peers for usefulness
+outsider-1  | 2026-12-03 05:18:13.427+0000 | ForkJoinPool.commonPool-delayScheduler | INFO  | FullSyncTargetManager | Unable to find sync target. Waiting for 5 peers minimum. Currently checking 0 peers for usefulness
+outsider-1  | 2026-12-03 05:18:23.428+0000 | ForkJoinPool.commonPool-delayScheduler | INFO  | FullSyncTargetManager | Unable to find sync target. Waiting for 5 peers minimum. Currently checking 0 peers for usefulness
+outsider-1  | 2026-12-03 05:18:33.428+0000 | ForkJoinPool.commonPool-delayScheduler | INFO  | FullSyncTargetManager | Unable to find sync target. Waiting for 5 peers minimum. Currently checking 0 peers for usefulness
+outsider-1  | 2026-12-03 05:18:43.429+0000 | ForkJoinPool.commonPool-delayScheduler | INFO  | FullSyncTargetManager | Unable to find sync target. Waiting for 5 peers minimum. Currently checking 0 peers for usefulness

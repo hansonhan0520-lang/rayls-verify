@@ -1,0 +1,191 @@
+bank-b-1  | Setting logging level to INFO
+bank-b-1  | 2026-12-03 05:16:56.951+0000 | main | INFO  | Besu | Starting Besu
+bank-b-1  | 2026-12-03 05:16:58.681+0000 | main | WARN  | Besu | --rpc-ws-host has been ignored because --rpc-ws-enabled was not defined on the command line.
+bank-b-1  | 2026-12-03 05:16:58.809+0000 | main | WARN  | Besu | --graphql-http-host has been ignored because --graphql-http-enabled was not defined on the command line.
+bank-b-1  | 2026-12-03 05:17:02.200+0000 | main | WARN  | Besu | --discovery-mode=BOTH but no ENR (enr:) bootnodes provided; DiscV5 will start with no bootstrap peers. Add ENR bootnodes for DiscV5 peer discovery.
+bank-b-1  | 2026-12-03 05:17:02.209+0000 | main | INFO  | Besu | RPC HTTP JSON-RPC config: JsonRpcConfiguration{enabled=true, port=8542, host=0.0.0.0, corsAllowedDomains=[], hostsAllowlist=[*], rpcApis=[ETH, NET, WEB3, ADMIN, QBFT, TXPOOL, PERM], authenticationEnabled=false, authenticationCredentialsFile=null, authenticationPublicKeyFile=null, tlsConfiguration=Optional.empty, httpTimeoutSec=30, maxActiveConnections=80, maxBatchSize=1024}
+bank-b-1  | 2026-12-03 05:17:02.275+0000 | main | INFO  | Besu | Bonsai cross-block cache enabled for BAL prefetch reading
+bank-b-1  | 2026-12-03 05:17:02.300+0000 | main | WARN  | Besu | Forcing --bonsai-limit-trie-logs-enabled=false, since it cannot be enabled with --sync-mode=FULL and --data-storage-format=BONSAI.
+bank-b-1  | 2026-12-03 05:17:02.395+0000 | main | INFO  | Besu | Connecting to 0 static nodes.
+bank-b-1  | 2026-12-03 05:17:02.487+0000 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since we are on a zero basefee network
+bank-b-1  | 2026-12-03 05:17:02.498+0000 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since min-gas-price is set to 0
+bank-b-1  | 2026-12-03 05:17:02.504+0000 | main | WARN  | Besu | Forcing tx-pool-min-gas-price=0, since it cannot be greater than the value of min-gas-price
+bank-b-1  | 2026-12-03 05:17:02.793+0000 | main | INFO  | Besu | 
+bank-b-1  | ####################################################################################################
+bank-b-1  | #                                                                                                  #
+bank-b-1  | # Besu version 26.11.3                                                                             #
+bank-b-1  | #                                                                                                  #
+bank-b-1  | # Configuration:                                                                                   #
+bank-b-1  | # Network: Custom genesis file                                                                     #
+bank-b-1  | # /work/shared/genesis.json                                                                        #
+bank-b-1  | # Network Id: 7001                                                                                 #
+bank-b-1  | # Data storage: Bonsai                                                                             #
+bank-b-1  | # RocksDB max open files: 6132 (derived from available resources)                                  #
+bank-b-1  | # Sync mode: Full                                                                                  #
+bank-b-1  | # Sync min peers: 5                                                                                #
+bank-b-1  | # RPC HTTP APIs: ETH,NET,WEB3,ADMIN,QBFT,TXPOOL,PERM                                               #
+bank-b-1  | # RPC HTTP port: 8542                                                                              #
+bank-b-1  | # Using LAYERED transaction pool implementation                                                    #
+bank-b-1  | # Using STACKED worldstate update mode                                                             #
+bank-b-1  | # Opcode optimizations enabled                                                                     #
+bank-b-1  | # Parallel transaction processing enabled                                                          #
+bank-b-1  | # Mempool prewarming disabled                                                                      #
+bank-b-1  | # BAL pruning enabled (retained BALs: 457568)                                                      #
+bank-b-1  | #                                                                                                  #
+bank-b-1  | # Host:                                                                                            #
+bank-b-1  | # Java: openjdk-java-25                                                                            #
+bank-b-1  | # Maximum heap size: 3.90 GB                                                                       #
+bank-b-1  | # OS: linux-x86_64                                                                                 #
+bank-b-1  | # glibc: 2.39                                                                                      #
+bank-b-1  | # jemalloc: 5.3.0-0-g54eaed1d8b56b1aa528be3bdd1877e59c56fa90c                                      #
+bank-b-1  | # Total memory: 15.61 GB                                                                           #
+bank-b-1  | # CPU cores: 4                                                                                     #
+bank-b-1  | #                                                                                                  #
+bank-b-1  | # Plugin Registration Summary:                                                                     #
+bank-b-1  | # No plugins have been registered.                                                                 #
+bank-b-1  | # TOTAL = 0 of 0 plugins successfully registered.                                                  #
+bank-b-1  | #                                                                                                  #
+bank-b-1  | ####################################################################################################
+bank-b-1  | 2026-12-03 05:17:02.794+0000 | main | INFO  | Besu | Security Module: localfile
+bank-b-1  | 2026-12-03 05:17:02.798+0000 | main | INFO  | VersionMetadata | Lookup version metadata file in data directory: /work/data/bank-b
+bank-b-1  | 2026-12-03 05:17:02.798+0000 | main | INFO  | VersionMetadata | Data directory /work/data/bank-b does not exist - creating it
+bank-b-1  | 2026-12-03 05:17:02.799+0000 | main | INFO  | VersionMetadata | No version data detected. Writing Besu version 26.11.3 to metadata file
+bank-b-1  | 2026-12-03 05:17:03.111+0000 | main | INFO  | Besu | Using the native implementation of alt bn128
+bank-b-1  | 2026-12-03 05:17:03.119+0000 | main | INFO  | Besu | Using the Java implementation of modexp
+bank-b-1  | 2026-12-03 05:17:03.123+0000 | main | INFO  | Besu | Using the native implementation of the signature algorithm
+bank-b-1  | 2026-12-03 05:17:03.127+0000 | main | INFO  | Besu | Using the native implementation of the blake2bf algorithm
+bank-b-1  | 2026-12-03 05:17:03.460+0000 | main | INFO  | Besu | Using the native BoringSSL implementation of p256verify
+bank-b-1  | 2026-12-03 05:17:04.153+0000 | main | WARN  | Besu | --discovery-mode=BOTH but no ENR (enr:) bootnodes provided; DiscV5 will start with no bootstrap peers. Add ENR bootnodes for DiscV5 peer discovery.
+bank-b-1  | 2026-12-03 05:17:04.231+0000 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since we are on a zero basefee network
+bank-b-1  | 2026-12-03 05:17:04.234+0000 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since min-gas-price is set to 0
+bank-b-1  | 2026-12-03 05:17:04.241+0000 | main | WARN  | Besu | Forcing tx-pool-min-gas-price=0, since it cannot be greater than the value of min-gas-price
+bank-b-1  | 2026-12-03 05:17:04.256+0000 | main | INFO  | KeyPairUtil | Attempting to load public key from /work/shared/keys/0x94a198d85ece80a596dcb3a11df8f0e5f2239ecd/key
+bank-b-1  | 2026-12-03 05:17:04.389+0000 | main | INFO  | KeyPairUtil | Loaded public key 0x1d5acf61b5ab7604ada0da0e6baa326a229bc3c6047fd08d0e5e8e266710c7a0fc173192bc56b87b98084940150a7fa0bd833a8eedfc59741bf2fa9d8adc459f from /work/shared/keys/0x94a198d85ece80a596dcb3a11df8f0e5f2239ecd/key
+bank-b-1  | 2026-12-03 05:17:05.432+0000 | main | INFO  | ProtocolScheduleBuilder | Protocol schedule created with milestones: [Shanghai:0]
+bank-b-1  | 2026-12-03 05:17:05.443+0000 | main | INFO  | RocksDBKeyValueStorageFactory | No existing database at /work/data/bank-b. Using default metadata for new db versionedStorageFormat=BaseVersionedStorageFormat{format=BONSAI, version=4}
+bank-b-1  | 2026-12-03 05:17:06.024+0000 | main | INFO  | VersionedFlatDbCacheManager | Cache maintenance will trigger asynchronously after 1000 pending tasks
+bank-b-1  | 2026-12-03 05:17:06.043+0000 | main | INFO  | FlatDbStrategyProvider | Flat db mode found FULL
+bank-b-1  | 2026-12-03 05:17:06.052+0000 | main | INFO  | FlatDbStrategyProvider | DB mode with code stored using code hash enabled = true
+bank-b-1  | 2026-12-03 05:17:06.140+0000 | main | INFO  | FlatDbStrategyProvider | Flat db mode found FULL
+bank-b-1  | 2026-12-03 05:17:06.141+0000 | main | INFO  | FlatDbStrategyProvider | DB mode with code stored using code hash enabled = true
+bank-b-1  | 2026-12-03 05:17:06.799+0000 | main | INFO  | BesuControllerBuilder | Adding ChainDataPruner to observe block added events
+bank-b-1  | 2026-12-03 05:17:06.814+0000 | main | INFO  | BesuControllerBuilder | BAL pruning enabled | BALs retained: 457568 | Frequency: 256
+bank-b-1  | 2026-12-03 05:17:07.002+0000 | main | INFO  | TransactionPoolFactory | Enabling transaction pool
+bank-b-1  | 2026-12-03 05:17:07.086+0000 | main | INFO  | BesuControllerBuilder | QBFT is configured, creating initial sync for BFT
+bank-b-1  | 2026-12-03 05:17:07.092+0000 | main | INFO  | BFTPivotSelectorFromPeers | Creating pivot block selector for BFT node
+bank-b-1  | 2026-12-03 05:17:07.281+0000 | main | INFO  | RunnerBuilder | Resolved 3 bootnodes.
+bank-b-1  | 2026-12-03 05:17:07.378+0000 | main | INFO  | RunnerBuilder | Detecting NAT service.
+bank-b-1  | 2026-12-03 05:17:07.506+0000 | main | INFO  | CompositePeerDiscoveryAgentFactory | Peer discovery mode: BOTH (requested=BOTH, V4=true, V5=true)
+bank-b-1  | 2026-12-03 05:17:08.505+0000 | main | INFO  | Runner | Starting external services ... 
+bank-b-1  | 2026-12-03 05:17:08.505+0000 | main | INFO  | JsonRpcHttpService | Starting JSON-RPC service on 0.0.0.0:8542
+bank-b-1  | 2026-12-03 05:17:09.036+0000 | vert.x-eventloop-thread-1 | INFO  | JsonRpcHttpService | JSON-RPC service started and listening on 0.0.0.0:8542
+bank-b-1  | 2026-12-03 05:17:09.045+0000 | main | INFO  | AutoTransactionLogBloomCachingService | Starting auto transaction log bloom caching service.
+bank-b-1  | 2026-12-03 05:17:09.047+0000 | main | INFO  | LogBloomCacheMetadata | Lookup cache metadata file in data directory: /work/data/bank-b/caches
+bank-b-1  | 2026-12-03 05:17:09.099+0000 | main | INFO  | Runner | Starting Ethereum main loop ... 
+bank-b-1  | 2026-12-03 05:17:09.100+0000 | main | INFO  | NatService | No NAT environment detected so no service could be started
+bank-b-1  | 2026-12-03 05:17:09.100+0000 | main | INFO  | NetworkRunner | Starting Network.
+bank-b-1  | 2026-12-03 05:17:09.163+0000 | nioEventLoopGroup-2-1 | INFO  | RlpxAgent | P2P RLPx agent started and listening on /[0:0:0:0:0:0:0:0]:30302.
+bank-b-1  | 2026-12-03 05:17:09.166+0000 | main | INFO  | CompositePeerDiscoveryAgent | Starting discovery on shared UDP socket (V4 + V5)
+bank-b-1  | 2026-12-03 05:17:09.267+0000 | disc-shared-eventloop | INFO  | PeerDiscoveryAgentV4 | Starting peer discovery agent on host=0.0.0.0, port=30302. IPv6 available.
+bank-b-1  | 2026-12-03 05:17:09.447+0000 | disc-shared-eventloop | INFO  | NodeRecordManager | Writing node record to disk. NodeRecord{seq=1, publicKey=0x031d5acf61b5ab7604ada0da0e6baa326a229bc3c6047fd08d0e5e8e266710c7a0, udpAddress=Optional[/127.0.0.1:30302], tcpAddress=Optional[/127.0.0.1:30302], quicAddress=Optional.empty, udp6Address=Optional.empty, tcp6Address=Optional.empty, quic6Address=Optional.empty, asBase64=-Je4QF3ZzULDf4Uvgc2VLT_TsFgkgFU6_Rbq_Ld5qHXQ9FPjRZfqAC1K1WmE5ctLa4m85RPphtmmzjMDKO2UQ5QfavoBg2V0aMfGhCxyXQaAgmlkgnY0gmlwhH8AAAGJc2VjcDI1NmsxoQMdWs9htat2BK2g2g5rqjJqIpvDxgR_0I0OXo4mZxDHoIN0Y3CCdl6DdWRwgnZe, nodeId=0x13b5730db5f57e7f12a5180d94a198d85ece80a596dcb3a11df8f0e5f2239ecd, customFields={tcp=30302, udp=30302, eth=[[0x2c725d06, 0x]], id=V4, ip=0x7f000001, secp256k1=0x031d5acf61b5ab7604ada0da0e6baa326a229bc3c6047fd08d0e5e8e266710c7a0}}
+bank-b-1  | 2026-12-03 05:17:09.577+0000 | disc-shared-eventloop | INFO  | PeerDiscoveryAgentV4 | P2P peer discovery agent started and listening on /0.0.0.0:30302
+bank-b-1  | 2026-12-03 05:17:09.582+0000 | disc-shared-eventloop | INFO  | PeerDiscoveryAgentV5 | Starting DiscV5 peer discovery agent ...
+bank-b-1  | 2026-12-03 05:17:09.874+0000 | disc-shared-eventloop | INFO  | NettyDiscoveryClientImpl | UDP discovery client started
+bank-b-1  | 2026-12-03 05:17:09.898+0000 | disc-shared-eventloop | INFO  | PeerDiscoveryAgentV5 | P2P DiscV5 peer discovery agent started and listening on 30302
+bank-b-1  | 2026-12-03 05:17:09.920+0000 | main | INFO  | DefaultP2PNetwork | Enode URL enode://1d5acf61b5ab7604ada0da0e6baa326a229bc3c6047fd08d0e5e8e266710c7a0fc173192bc56b87b98084940150a7fa0bd833a8eedfc59741bf2fa9d8adc459f@127.0.0.1:30302
+bank-b-1  | 2026-12-03 05:17:09.923+0000 | main | INFO  | DefaultP2PNetwork | ENR URL enr:-Je4QF3ZzULDf4Uvgc2VLT_TsFgkgFU6_Rbq_Ld5qHXQ9FPjRZfqAC1K1WmE5ctLa4m85RPphtmmzjMDKO2UQ5QfavoBg2V0aMfGhCxyXQaAgmlkgnY0gmlwhH8AAAGJc2VjcDI1NmsxoQMdWs9htat2BK2g2g5rqjJqIpvDxgR_0I0OXo4mZxDHoIN0Y3CCdl6DdWRwgnZe
+bank-b-1  | 2026-12-03 05:17:09.924+0000 | main | INFO  | DefaultP2PNetwork | Node address 0x94a198d85ece80a596dcb3a11df8f0e5f2239ecd
+bank-b-1  | 2026-12-03 05:17:10.009+0000 | main | INFO  | NetworkRunner | Supported capabilities: [eth/68, eth/69, eth/70, eth/71], [istanbul/100], [snap/1]
+bank-b-1  | 2026-12-03 05:17:10.018+0000 | main | INFO  | DefaultSynchronizer | Starting synchronizer.
+bank-b-1  | 2026-12-03 05:17:10.044+0000 | main | INFO  | TransactionPoolFactory | Enabling transaction handling following initial sync
+bank-b-1  | 2026-12-03 05:17:10.139+0000 | main | INFO  | BftMiningCoordinator | Starting BFT mining coordinator following initial sync
+bank-b-1  | 2026-12-03 05:17:10.241+0000 | main | INFO  | FullSyncDownloader | Starting full sync.
+bank-b-1  | 2026-12-03 05:17:10.242+0000 | main | INFO  | FullSyncTargetManager | Unable to find sync target. Waiting for 5 peers minimum. Currently checking 0 peers for usefulness
+bank-b-1  | 2026-12-03 05:17:10.305+0000 | main | INFO  | Runner | Ethereum main loop is up.
+bank-b-1  | 2026-12-03 05:17:14.505+0000 | BftProcessorExecutor-QBFT-0 | INFO  | QbftRound | Importing proposed block to chain. round=ConsensusRoundIdentifier{Sequence=1, Round=1}, hash=0xeb9762aa9af3a55bc8a7cf031c171f1402774059341c898771a708a3fa215418
+bank-b-1  | 2026-12-03 05:17:14.610+0000 | EthScheduler-Workers-0 | INFO  | PersistBlockTask | Block 1 (0xeb9762aa9af3a55bc8a7cf031c171f1402774059341c898771a708a3fa215418) is already imported
+bank-b-1  | 2026-12-03 05:17:14.637+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Produced #1  (eb976.....15418)|    0 tx | 0 pending | 0 (0.0%) gas in 0.388s | Timing(started at 2026-12-03T05:17:14.246478217Z, duplicateWorldState=8ms, preTxsSelection=3ms, txsSelection=16ms, selectedTxsEvaluation=0ms, blockAssembled=9ms, blockImported=350ms)
+bank-b-1  | 2026-12-03 05:17:15.264+0000 | EthScheduler-Timer-0 | INFO  | FullSyncTargetManager | Unable to find sync target. Waiting for 5 peers minimum. Currently checking 3 peers for usefulness
+bank-b-1  | 2026-12-03 05:17:16.161+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported empty block #2 / 0 tx / 0 pending / 0 (0.0%) gas / (0xa1b207c98def0d6576a3bd19f1fa1883d5b2f605dac06dbc5b3b60732df5d57b)
+bank-b-1  | 2026-12-03 05:17:18.113+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported empty block #3 / 0 tx / 0 pending / 0 (0.0%) gas / (0xcf7fd87d32b0b8138f58c82c1064020e5bc08a44627534b9a4894c0d81f1c36a)
+bank-b-1  | 2026-12-03 05:17:20.144+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported empty block #4 / 0 tx / 0 pending / 0 (0.0%) gas / (0xaf53ccc93783a9a096fe70c2c9faf06b90f11367b4545f3f4fc579467d388eb9)
+bank-b-1  | 2026-12-03 05:17:22.294+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #5  (1404c.....1f076)|    1 tx | 0 pending | 371,788 (0.0%) gas in 0.292s | Timing(started at 2026-12-03T05:17:22.001862709Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=46ms, selectedTxsEvaluation=31ms, blockAssembled=9ms, trieLogSaved=1ms, blockImported=234ms)
+bank-b-1  | 2026-12-03 05:17:24.128+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported block       #6 / 1 tx / 0 pending / 70,035 (0.0%) gas / (0xe7a7cba09ce22d011e43652fc0d3c3c53f7ae8d84108313d45e1243875bde2d7)
+bank-b-1  | 2026-12-03 05:17:26.111+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported block       #7 / 1 tx / 0 pending / 50,913 (0.0%) gas / (0xaabf4e3e1e47daeb17dda57ac859724b675e4053a61d41d0eace7d2657d01fdc)
+bank-b-1  | 2026-12-03 05:17:28.098+0000 | EthScheduler-Workers-3 | INFO  | PersistBlockTask | Block 8 (0x6923825f75ecfe52afdf4380bd76ebd362d202a1a2e5fe076a0925c4c87c40eb) is already imported
+bank-b-1  | 2026-12-03 05:17:28.105+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported empty block #8 / 0 tx / 0 pending / 0 (0.0%) gas / (0x6923825f75ecfe52afdf4380bd76ebd362d202a1a2e5fe076a0925c4c87c40eb)
+bank-b-1  | 2026-12-03 05:17:30.097+0000 | EthScheduler-Workers-5 | INFO  | PersistBlockTask | Block 9 (0x66b05520a2a89b03ef85c4cff696457ee16b4108de260f842749f069ffc2831b) is already imported
+bank-b-1  | 2026-12-03 05:17:30.099+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #9  (66b05.....2831b)|    0 tx | 0 pending | 0 (0.0%) gas in 0.098s | Timing(started at 2026-12-03T05:17:30.001377052Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=2ms, selectedTxsEvaluation=0ms, blockAssembled=0ms, blockImported=95ms)
+bank-b-1  | 2026-12-03 05:17:32.089+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported empty block #10 / 0 tx / 0 pending / 0 (0.0%) gas / (0x86025d321a0af0d2e75d0d504d3455a2d5a5a9a1bb43aac23c06afa4ed401273)
+bank-b-1  | 2026-12-03 05:17:34.061+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported empty block #11 / 0 tx / 0 pending / 0 (0.0%) gas / (0x814952d95cbb3b58252be01a49bf5e1ff2e1126dd29d474d318bf20d8af92706)
+bank-b-1  | 2026-12-03 05:17:36.064+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported empty block #12 / 0 tx / 0 pending / 0 (0.0%) gas / (0x93c72bb8e844fa1b20bd0d647b0242e669898bdb9e01060a7fb291731594f78a)
+bank-b-1  | 2026-12-03 05:17:38.070+0000 | EthScheduler-Workers-6 | INFO  | PersistBlockTask | Imported empty block #13 / 0 tx / 0 om / 0 (0.0%) gas / (0x28ed36e6cf37cd2c961b8d2510f107a1ed8895c53d42d30b595df57443534b12) in 0.000s. Peers: 3
+bank-b-1  | 2026-12-03 05:17:38.074+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Produced #13  (28ed3.....34b12)|    0 tx | 0 pending | 0 (0.0%) gas in 0.070s | Timing(started at 2026-12-03T05:17:38.001425289Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=0ms, selectedTxsEvaluation=0ms, blockAssembled=0ms, blockImported=69ms)
+bank-b-1  | 2026-12-03 05:17:40.086+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported empty block #14 / 0 tx / 0 pending / 0 (0.0%) gas / (0xf5bbad27879d5486b30c2310275d8299961a132caeaf05f410a46b7e7b4db873)
+bank-b-1  | 2026-12-03 05:17:40.092+0000 | EthScheduler-Workers-1 | INFO  | PersistBlockTask | Imported empty block #14 / 0 tx / 0 om / 0 (0.0%) gas / (0xf5bbad27879d5486b30c2310275d8299961a132caeaf05f410a46b7e7b4db873) in 0.000s. Peers: 3
+bank-b-1  | 2026-12-03 05:17:42.055+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported empty block #15 / 0 tx / 0 pending / 0 (0.0%) gas / (0xcfa0f9dfcfbd6381a2cfb43a426f972d21441d9fd63549d778e217fd7e3ea6da)
+bank-b-1  | 2026-12-03 05:17:44.054+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported empty block #16 / 0 tx / 0 pending / 0 (0.0%) gas / (0xeade1747d8208f44e8085791c991fc88b3c42e9b675fc74e1962dab538216ca1)
+bank-b-1  | 2026-12-03 05:17:46.070+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #17  (b4f0e.....d626e)|    0 tx | 0 pending | 0 (0.0%) gas in 0.067s | Timing(started at 2026-12-03T05:17:46.002189162Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=0ms, selectedTxsEvaluation=0ms, blockAssembled=1ms, blockImported=64ms)
+bank-b-1  | 2026-12-03 05:17:48.054+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported empty block #18 / 0 tx / 0 pending / 0 (0.0%) gas / (0x6be91cb34918990ca79cb63e630f764cd07d96f981fc54babf972880240396e9)
+bank-b-1  | 2026-12-03 05:17:50.055+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported empty block #19 / 0 tx / 0 pending / 0 (0.0%) gas / (0xf82224c0532a17fc319b4d1890f7d5683c5d618a4d23477b41d5f057a6877679)
+bank-b-1  | 2026-12-03 05:17:52.058+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported empty block #20 / 0 tx / 0 pending / 0 (0.0%) gas / (0xdc905fd0a8f9f5ab0e92ee6f94c7fbcc663511099e5ffe335e2cc7d1ffa30c70)
+bank-b-1  | 2026-12-03 05:17:54.047+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Produced #21  (513c2.....1c771)|    0 tx | 0 pending | 0 (0.0%) gas in 0.042s | Timing(started at 2026-12-03T05:17:54.002627872Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=0ms, selectedTxsEvaluation=0ms, blockAssembled=0ms, blockImported=41ms)
+bank-b-1  | 2026-12-03 05:17:56.060+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported empty block #22 / 0 tx / 0 pending / 0 (0.0%) gas / (0x8bc6edb636ffc8df8d093e2b28e73aa411e46e3bdb37ac0056bdfbde0fbd92d5)
+bank-b-1  | 2026-12-03 05:17:58.052+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported empty block #23 / 0 tx / 0 pending / 0 (0.0%) gas / (0xced64ade0ca955881786c36238eb9c6b777ab95e3c73f5492c4cc5c36fa9b066)
+bank-b-1  | 2026-12-03 05:18:00.050+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported empty block #24 / 0 tx / 0 pending / 0 (0.0%) gas / (0xa322df518712e81b94ca94b533af730c4d04e471247d207a9a5424836fb0eb41)
+bank-b-1  | 2026-12-03 05:18:00.053+0000 | EthScheduler-Workers-4 | INFO  | PersistBlockTask | Block 24 (0xa322df518712e81b94ca94b533af730c4d04e471247d207a9a5424836fb0eb41) is already imported
+bank-b-1  | 2026-12-03 05:18:02.047+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #25  (00b9e.....d1d05)|    0 tx | 0 pending | 0 (0.0%) gas in 0.045s | Timing(started at 2026-12-03T05:18:02.000762135Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=1ms, selectedTxsEvaluation=0ms, blockAssembled=0ms, blockImported=43ms)
+bank-b-1  | 2026-12-03 05:18:04.040+0000 | EthScheduler-Services-2 | INFO  | QbftBesuControllerBuilder | Imported empty block #26 / 0 tx / 0 pending / 0 (0.0%) gas / (0xff12bdc3153e4af326a0f7b452d873b040de2319581b6cbce714220227705607)
+bank-b-1  | 2026-12-03 05:18:06.053+0000 | EthScheduler-Services-2 | INFO  | QbftBesuControllerBuilder | Imported empty block #27 / 0 tx / 0 pending / 0 (0.0%) gas / (0xf14c9f0dfe3671a68012ec8a6a501b68947e8d44821bd1124dc3fdd570979787)
+bank-b-1  | 2026-12-03 05:18:08.035+0000 | EthScheduler-Services-2 | INFO  | QbftBesuControllerBuilder | Imported empty block #28 / 0 tx / 0 pending / 0 (0.0%) gas / (0x18db5aa1781eb5e1a605809691e6bcf079e361f6a9217b5a63f62adba575ec8e)
+bank-b-1  | 2026-12-03 05:18:10.056+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Produced #29  (db878.....da9b9)|    0 tx | 0 pending | 0 (0.0%) gas in 0.051s | Timing(started at 2026-12-03T05:18:10.001158532Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=0ms, selectedTxsEvaluation=0ms, blockAssembled=0ms, blockImported=50ms)
+bank-b-1  | 2026-12-03 05:18:12.040+0000 | EthScheduler-Services-2 | INFO  | QbftBesuControllerBuilder | Imported empty block #30 / 0 tx / 0 pending / 0 (0.0%) gas / (0xb82fd82b0384ad5cad5d262cbf57bab8c3e013b85887f6e7b5ad350a1831f860)
+bank-b-1  | 2026-12-03 05:18:14.042+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported empty block #31 / 0 tx / 0 pending / 0 (0.0%) gas / (0x802e1384e98f58afa1503d74fb5dce6e488ec38633a05cb33251efbceca83a73)
+bank-b-1  | 2026-12-03 05:18:14.044+0000 | EthScheduler-Workers-5 | INFO  | PersistBlockTask | Block 31 (0x802e1384e98f58afa1503d74fb5dce6e488ec38633a05cb33251efbceca83a73) is already imported
+bank-b-1  | 2026-12-03 05:18:16.038+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported empty block #32 / 0 tx / 0 pending / 0 (0.0%) gas / (0x5e41335b0053aec3f472649fb8bf1577ef6ae992924720a907eea90b5a92b834)
+bank-b-1  | 2026-12-03 05:18:16.042+0000 | EthScheduler-Workers-2 | INFO  | PersistBlockTask | Imported empty block #32 / 0 tx / 0 om / 0 (0.0%) gas / (0x5e41335b0053aec3f472649fb8bf1577ef6ae992924720a907eea90b5a92b834) in 0.000s. Peers: 3
+bank-b-1  | 2026-12-03 05:18:18.042+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Produced #33  (2b703.....5a5f0)|    0 tx | 0 pending | 0 (0.0%) gas in 0.036s | Timing(started at 2026-12-03T05:18:18.000627106Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=1ms, selectedTxsEvaluation=0ms, blockAssembled=0ms, blockImported=34ms)
+bank-b-1  | 2026-12-03 05:18:20.047+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported empty block #34 / 0 tx / 0 pending / 0 (0.0%) gas / (0xfdc277fd8dceb79a8365801623b630226366c751a51622d2ff480f7fc9f01206)
+bank-b-1  | 2026-12-03 05:18:22.103+0000 | EthScheduler-Workers-4 | INFO  | PersistBlockTask | Imported block #35 / 1 tx / 0 om / 21,000 (0.0%) gas / (0x25c29ee76098ebfaf2cf3e19a1c0aecbf588a37cf36b6a51e19ee1a7d7b8e8d5) in 0.000s. Peers: 3
+bank-b-1  | 2026-12-03 05:18:22.104+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported block       #35 / 1 tx / 0 pending / 21,000 (0.0%) gas / (0x25c29ee76098ebfaf2cf3e19a1c0aecbf588a37cf36b6a51e19ee1a7d7b8e8d5)
+bank-b-1  | 2026-12-03 05:18:24.055+0000 | EthScheduler-Services-2 | INFO  | QbftBesuControllerBuilder | Imported empty block #36 / 0 tx / 0 pending / 0 (0.0%) gas / (0xb4cca9476d9824c0d075f5cf011f8e133a3245f1b74714d4d637d07fd8e0b38d)
+bank-b-1  | 2026-12-03 05:18:24.055+0000 | EthScheduler-Workers-5 | INFO  | PersistBlockTask | Block 36 (0xb4cca9476d9824c0d075f5cf011f8e133a3245f1b74714d4d637d07fd8e0b38d) is already imported
+bank-b-1  | 2026-12-03 05:18:26.056+0000 | EthScheduler-Services-2 | INFO  | QbftBesuControllerBuilder | Produced #37  (fa2d0.....b57c2)|    0 tx | 0 pending | 0 (0.0%) gas in 0.049s | Timing(started at 2026-12-03T05:18:26.002301733Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=0ms, selectedTxsEvaluation=0ms, blockAssembled=0ms, blockImported=48ms)
+bank-b-1  | 2026-12-03 05:18:28.042+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported empty block #38 / 0 tx / 0 pending / 0 (0.0%) gas / (0x3afdc77b40e4ba1ed7e8e3dc0c52f45cf31100c2c3c3df259c3cc3a316de47bf)
+bank-b-1  | 2026-12-03 05:18:30.044+0000 | EthScheduler-Services-2 | INFO  | QbftBesuControllerBuilder | Imported empty block #39 / 0 tx / 0 pending / 0 (0.0%) gas / (0x6b4e33992b56b40b43dc4afb4eb7291e1e31349331c48d05c6076a968b8ded6b)
+bank-b-1  | 2026-12-03 05:18:32.027+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported empty block #40 / 0 tx / 0 pending / 0 (0.0%) gas / (0x391bbdcf80a79358de729170d075fd80c4b2001848e6d97f1af1ab57c0bf2e11)
+bank-b-1  | 2026-12-03 05:18:34.035+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Produced #41  (9395d.....0fd18)|    0 tx | 0 pending | 0 (0.0%) gas in 0.032s | Timing(started at 2026-12-03T05:18:34.001452463Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=0ms, selectedTxsEvaluation=0ms, blockAssembled=0ms, blockImported=31ms)
+bank-b-1  | 2026-12-03 05:18:36.056+0000 | EthScheduler-Services-2 | INFO  | QbftBesuControllerBuilder | Imported empty block #42 / 0 tx / 0 pending / 0 (0.0%) gas / (0x00c00037f6357be6ef035ee1803fd1db9408f67a51a02e79024fb76673032eed)
+bank-b-1  | 2026-12-03 05:18:36.057+0000 | EthScheduler-Workers-2 | INFO  | PersistBlockTask | Block 42 (0x00c00037f6357be6ef035ee1803fd1db9408f67a51a02e79024fb76673032eed) is already imported
+bank-b-1  | 2026-12-03 05:18:38.044+0000 | EthScheduler-Workers-3 | INFO  | PersistBlockTask | Imported empty block #43 / 0 tx / 0 om / 0 (0.0%) gas / (0x175776faf305f8d7d9ab06881cce861f382e1051bb9810d282cc2e08dc7d1c5a) in 0.000s. Peers: 3
+bank-b-1  | 2026-12-03 05:18:38.042+0000 | BftProcessorExecutor-QBFT-0 | ERROR | EventMultiplexer | State machine threw exception while processing event \{org.hyperledger.besu.consensus.common.bft.events.BftReceivedMessageEvent@3bb539d0\}
+bank-b-1  | java.lang.IllegalStateException: Unable to get total difficulty from blockchain for mined block.
+bank-b-1  | 	at org.hyperledger.besu.ethereum.eth.manager.EthProtocolManager.lambda$blockMined$0(EthProtocolManager.java:496)
+bank-b-1  | 	at java.base/java.util.Optional.orElseThrow(Unknown Source)
+bank-b-1  | 	at org.hyperledger.besu.ethereum.eth.manager.EthProtocolManager.blockMined(EthProtocolManager.java:494)
+bank-b-1  | 	at org.hyperledger.besu.controller.QbftBesuControllerBuilder.lambda$createMiningCoordinator$0(QbftBesuControllerBuilder.java:287)
+bank-b-1  | 	at org.hyperledger.besu.consensus.qbft.core.statemachine.QbftRound.lambda$notifyNewBlockListeners$0(QbftRound.java:396)
+bank-b-1  | 	at org.hyperledger.besu.util.Subscribers.lambda$forEach$0(Subscribers.java:136)
+bank-b-1  | 	at java.base/java.lang.Iterable.forEach(Unknown Source)
+bank-b-1  | 	at org.hyperledger.besu.util.Subscribers.forEach(Subscribers.java:133)
+bank-b-1  | 	at org.hyperledger.besu.consensus.qbft.core.statemachine.QbftRound.notifyNewBlockListeners(QbftRound.java:396)
+bank-b-1  | 	at org.hyperledger.besu.consensus.qbft.core.statemachine.QbftRound.importBlockToChain(QbftRound.java:381)
+bank-b-1  | 	at org.hyperledger.besu.consensus.qbft.core.statemachine.QbftRound.peerIsCommitted(QbftRound.java:346)
+bank-b-1  | 	at org.hyperledger.besu.consensus.qbft.core.statemachine.QbftRound.handleCommitMessage(QbftRound.java:271)
+bank-b-1  | 	at org.hyperledger.besu.consensus.qbft.core.statemachine.QbftBlockHeightManager.actionOrBufferMessage(QbftBlockHeightManager.java:391)
+bank-b-1  | 	at org.hyperledger.besu.consensus.qbft.core.statemachine.QbftBlockHeightManager.handleCommitPayload(QbftBlockHeightManager.java:378)
+bank-b-1  | 	at org.hyperledger.besu.consensus.qbft.core.statemachine.QbftController.consumeMessage(QbftController.java:229)
+bank-b-1  | 	at org.hyperledger.besu.consensus.qbft.core.statemachine.QbftController.handleMessage(QbftController.java:122)
+bank-b-1  | 	at org.hyperledger.besu.consensus.qbft.core.statemachine.QbftController.handleMessageEvent(QbftController.java:206)
+bank-b-1  | 	at org.hyperledger.besu.consensus.qbft.adaptor.BftEventHandlerAdaptor.handleMessageEvent(BftEventHandlerAdaptor.java:52)
+bank-b-1  | 	at org.hyperledger.besu.consensus.common.bft.EventMultiplexer.handleBftEvent(EventMultiplexer.java:53)
+bank-b-1  | 	at java.base/java.util.Optional.ifPresent(Unknown Source)
+bank-b-1  | 	at org.hyperledger.besu.consensus.common.bft.BftProcessor.run(BftProcessor.java:105)
+bank-b-1  | 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+bank-b-1  | 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+bank-b-1  | 	at java.base/java.lang.Thread.run(Unknown Source)
+bank-b-1  | 2026-12-03 05:18:40.040+0000 | EthScheduler-Workers-7 | INFO  | PersistBlockTask | Block 44 (0xd76c27b5cdcc0efb7ef0ed90710b93d67d79edf218a57fc5ef6b8a384991fdd3) is already imported
+bank-b-1  | 2026-12-03 05:18:40.041+0000 | EthScheduler-Services-2 | INFO  | QbftBesuControllerBuilder | Imported empty block #44 / 0 tx / 0 pending / 0 (0.0%) gas / (0xd76c27b5cdcc0efb7ef0ed90710b93d67d79edf218a57fc5ef6b8a384991fdd3)
+bank-b-1  | 2026-12-03 05:18:42.032+0000 | EthScheduler-Services-2 | INFO  | QbftBesuControllerBuilder | Produced #45  (ab013.....8fd3e)|    0 tx | 0 pending | 0 (0.0%) gas in 0.029s | Timing(started at 2026-12-03T05:18:42.002099584Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=1ms, selectedTxsEvaluation=0ms, blockAssembled=0ms, blockImported=28ms)
+bank-b-1  | 2026-12-03 05:18:44.035+0000 | EthScheduler-Services-2 | INFO  | QbftBesuControllerBuilder | Imported empty block #46 / 0 tx / 0 pending / 0 (0.0%) gas / (0xa86bc41d1c5421246504a571d0b1ed409d3bce82707288c9f4630347c5eee358)
+bank-b-1  | 2026-12-03 05:18:46.041+0000 | EthScheduler-Services-2 | INFO  | QbftBesuControllerBuilder | Imported empty block #47 / 0 tx / 0 pending / 0 (0.0%) gas / (0xc314829b5fe64ebe6cfeab309598423055bdc181fdb33023342fe57408e2108d)

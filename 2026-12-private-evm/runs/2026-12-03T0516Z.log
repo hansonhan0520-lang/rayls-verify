@@ -1,0 +1,34 @@
+Private-EVM visibility experiment, 2026-12-03T0516Z
+consortium chain up: 4 validators, 3 peers each, blocks moving (35.9s)
+single-bank ledgers up; client besu/v26.11.3/linux-x86_64/openjdk-java-25
+T0 control: Rayls public testnet, no account, no login
+  fixed control tx in block 25304509: 0.01 USDr from 0x1Edb…5584 to 0x5386…E155, read with no login (full addresses on the explorer)
+T1 shared consortium chain: bank A pays its client; the other three node operators look
+  consortium chain 7001: token 0x4F7BCE2FC499c82b6B666B77bF691202dD571bcD deployed (block 5); paid 1,250.00 to bank A's client in tx 0xd3d62b83c107aafca94b25cd0a8948ba75bcc5521428ff932aac8c6ff09b4514 (block 7)
+  bank-a    found=True sender=0xa115D3CfCAF0E175f76B352508285710Ea40c085 recipient=0xaa8747d98e238d771C041c4ecf0d6686d27a2054 amount=125000 client balance via call=125000 via raw storage=125000
+  bank-b    found=True sender=0xa115D3CfCAF0E175f76B352508285710Ea40c085 recipient=0xaa8747d98e238d771C041c4ecf0d6686d27a2054 amount=125000 client balance via call=125000 via raw storage=125000
+  bank-c    found=True sender=0xa115D3CfCAF0E175f76B352508285710Ea40c085 recipient=0xaa8747d98e238d771C041c4ecf0d6686d27a2054 amount=125000 client balance via call=125000 via raw storage=125000
+  operator  found=True sender=0xa115D3CfCAF0E175f76B352508285710Ea40c085 recipient=0xaa8747d98e238d771C041c4ecf0d6686d27a2054 amount=125000 client balance via call=125000 via raw storage=125000
+  same block hash on all four nodes: True
+T2 outsider node: shared genesis, not on the node allowlist
+  after 45 s: outsider peers=0, outsider block=0 (consortium at 34), sees payment=False, allowlist has 4 nodes, outsider on it=False
+T3 account allowlist: a funded account that is not on the list tries to send
+  outsider_account@bank-a: allowlisted=False accepted=False error={'code': -32007, 'message': 'Sender account not authorized to send transactions'}
+  outsider_account@bank-b: allowlisted=False accepted=False error={'code': -32007, 'message': 'Sender account not authorized to send transactions'}
+  bankC_treasury@bank-c: allowlisted=True accepted=True error=None
+T4 separate ledgers: the same payment on a ledger only bank A runs
+  bank A ledger RPC without login: HTTP 401
+  bank A ledger 7101: token 0x4F7BCE2FC499c82b6B666B77bF691202dD571bcD deployed (block 37); paid 1,250.00 to bank A's client in tx 0x79f7eb756fc48888b3ca659e24a26c563567a6709a89c6bb110af93bd4dbcaa2 (block 39)
+  bank A on its own ledger: found=True amount=125000 client balance=125000
+  bank B on its own ledger: found=False token code bytes=0
+  bank B calling bank A's RPC without login: HTTP 401
+  bank B admin_addPeer(bank A ledger) returned True; peers after 20 s: {'bank-a-ledger': 0, 'bank-b-ledger': 0}
+
+who sees what about bank A's 1,250.00 payment
+  Anyone, Rayls public testnet (control)     payment_exists=Y sender=Y recipient=Y amount=Y
+  Outsider node, consortium chain            payment_exists=n sender=n recipient=n amount=n client_balance=n
+  bank-b, consortium chain                   payment_exists=Y sender=Y recipient=Y amount=Y client_balance=Y
+  bank-c, consortium chain                   payment_exists=Y sender=Y recipient=Y amount=Y client_balance=Y
+  operator, consortium chain                 payment_exists=Y sender=Y recipient=Y amount=Y client_balance=Y
+  bank-b, separate ledgers (own node)        payment_exists=n sender=n recipient=n amount=n client_balance=n
+  bank-a, own ledger with login              payment_exists=Y sender=Y recipient=Y amount=Y client_balance=Y
