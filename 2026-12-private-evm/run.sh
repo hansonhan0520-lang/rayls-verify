@@ -17,7 +17,8 @@ if [ "$MODE" = docker ]; then
 else
   BESU="$BESU_HOME/bin/besu" python3 gen_network.py
 fi
-mkdir -p work/logs
+mkdir -p work/logs work/data
+[ "$MODE" = docker ] && chmod -R a+rwX work   # the image's entry script runs Besu as its own user
 
 start() {
   if [ "$MODE" = docker ]; then
