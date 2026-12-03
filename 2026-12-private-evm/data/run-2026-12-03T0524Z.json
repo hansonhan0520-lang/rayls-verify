@@ -1,0 +1,329 @@
+{
+ "stamp_utc": "2026-12-03T0524Z",
+ "tests": {
+  "T0_public_control": {
+   "rpc": "https://testnet-rpc.rayls.com",
+   "tx": "0x74ea2ef5269beb130229d087b91a2f517815e2b0dd97d0bcf3901da377d12338",
+   "explorer": "https://testnet-explorer.rayls.com/tx/0x74ea2ef5269beb130229d087b91a2f517815e2b0dd97d0bcf3901da377d12338",
+   "block": 25304509,
+   "tx_sender": "0xa5f0\u20260Ac8",
+   "token": "0x0000000000000000000000000000000000000400",
+   "symbol": "USDr",
+   "transfer_from": "0x1Edb\u20265584",
+   "transfer_to": "0x5386\u2026E155",
+   "amount": 0.01,
+   "credentials_used": "none",
+   "sees": {
+    "payment_exists": true,
+    "sender": true,
+    "recipient": true,
+    "amount": true
+   }
+  },
+  "T1_shared": {
+   "payment": {
+    "token": "0x7CDE68e9f4380538a3B167C0831f3Da617e0CDe1",
+    "deploy_tx": "0x93be6f38ed1e547f12ef554eb883fd7170af212f53c7a53bd3997b11baf3873a",
+    "mint_tx": "0xcc9eba26c54de5c8ba1c9c9565580e553424899b84eae34392f6d79aff0ceb77",
+    "pay_tx": "0xd7b518c48284d7a91107ed4d9250c16d99227e35741fc1568053dcb62327345c",
+    "pay_block": 7
+   },
+   "observers": {
+    "bank-a": {
+     "node": "bank-a",
+     "tx_found": true,
+     "token_code_bytes": 838,
+     "sender": "0x25265dB93eb3949529082dFE5f77356A570B0498",
+     "recipient_from_input": "0x0f13792b26212Df328eC4F0D4F1BE593A3eEDad8",
+     "amount_from_input": 125000,
+     "event_from": "0x25265dB93eb3949529082dFE5f77356A570B0498",
+     "event_to": "0x0f13792b26212Df328eC4F0D4F1BE593A3eEDad8",
+     "event_amount": 125000,
+     "block_hash": "0xaeffce317cebd5e3586bee4d94627c802c5494463ec8440eb14b3779f59638ca",
+     "client_balance_call": 125000,
+     "client_balance_raw_storage": 125000,
+     "sees": {
+      "payment_exists": true,
+      "sender": true,
+      "recipient": true,
+      "amount": true,
+      "client_balance": true
+     }
+    },
+    "bank-b": {
+     "node": "bank-b",
+     "tx_found": true,
+     "token_code_bytes": 838,
+     "sender": "0x25265dB93eb3949529082dFE5f77356A570B0498",
+     "recipient_from_input": "0x0f13792b26212Df328eC4F0D4F1BE593A3eEDad8",
+     "amount_from_input": 125000,
+     "event_from": "0x25265dB93eb3949529082dFE5f77356A570B0498",
+     "event_to": "0x0f13792b26212Df328eC4F0D4F1BE593A3eEDad8",
+     "event_amount": 125000,
+     "block_hash": "0xaeffce317cebd5e3586bee4d94627c802c5494463ec8440eb14b3779f59638ca",
+     "client_balance_call": 125000,
+     "client_balance_raw_storage": 125000,
+     "sees": {
+      "payment_exists": true,
+      "sender": true,
+      "recipient": true,
+      "amount": true,
+      "client_balance": true
+     }
+    },
+    "bank-c": {
+     "node": "bank-c",
+     "tx_found": true,
+     "token_code_bytes": 838,
+     "sender": "0x25265dB93eb3949529082dFE5f77356A570B0498",
+     "recipient_from_input": "0x0f13792b26212Df328eC4F0D4F1BE593A3eEDad8",
+     "amount_from_input": 125000,
+     "event_from": "0x25265dB93eb3949529082dFE5f77356A570B0498",
+     "event_to": "0x0f13792b26212Df328eC4F0D4F1BE593A3eEDad8",
+     "event_amount": 125000,
+     "block_hash": "0xaeffce317cebd5e3586bee4d94627c802c5494463ec8440eb14b3779f59638ca",
+     "client_balance_call": 125000,
+     "client_balance_raw_storage": 125000,
+     "sees": {
+      "payment_exists": true,
+      "sender": true,
+      "recipient": true,
+      "amount": true,
+      "client_balance": true
+     }
+    },
+    "operator": {
+     "node": "operator",
+     "tx_found": true,
+     "token_code_bytes": 838,
+     "sender": "0x25265dB93eb3949529082dFE5f77356A570B0498",
+     "recipient_from_input": "0x0f13792b26212Df328eC4F0D4F1BE593A3eEDad8",
+     "amount_from_input": 125000,
+     "event_from": "0x25265dB93eb3949529082dFE5f77356A570B0498",
+     "event_to": "0x0f13792b26212Df328eC4F0D4F1BE593A3eEDad8",
+     "event_amount": 125000,
+     "block_hash": "0xaeffce317cebd5e3586bee4d94627c802c5494463ec8440eb14b3779f59638ca",
+     "client_balance_call": 125000,
+     "client_balance_raw_storage": 125000,
+     "sees": {
+      "payment_exists": true,
+      "sender": true,
+      "recipient": true,
+      "amount": true,
+      "client_balance": true
+     }
+    }
+   },
+   "identical_block_hash": true
+  },
+  "T2_outsider_node": {
+   "outsider_peer_count": 0,
+   "outsider_block": 0,
+   "outsider_sees_payment": false,
+   "allowlist_size": 5,
+   "outsider_on_allowlist": false,
+   "insiders_peered_with_outsider": {
+    "bank-a": false,
+    "bank-b": false,
+    "bank-c": false,
+    "operator": false
+   },
+   "consortium_block_at_check": 35,
+   "waited_s": 45,
+   "sees": {
+    "payment_exists": false,
+    "sender": false,
+    "recipient": false,
+    "amount": false,
+    "client_balance": false
+   }
+  },
+  "T2b_allowlisted_late_joiner": {
+   "observer_peer_count": 4,
+   "observer_block": 35,
+   "consortium_block_at_check": 35,
+   "observer_on_allowlist": true,
+   "payment_block": 7,
+   "view": {
+    "node": "observer",
+    "tx_found": true,
+    "token_code_bytes": 838,
+    "sender": "0x25265dB93eb3949529082dFE5f77356A570B0498",
+    "recipient_from_input": "0x0f13792b26212Df328eC4F0D4F1BE593A3eEDad8",
+    "amount_from_input": 125000,
+    "event_from": "0x25265dB93eb3949529082dFE5f77356A570B0498",
+    "event_to": "0x0f13792b26212Df328eC4F0D4F1BE593A3eEDad8",
+    "event_amount": 125000,
+    "block_hash": "0xaeffce317cebd5e3586bee4d94627c802c5494463ec8440eb14b3779f59638ca",
+    "client_balance_call": 125000,
+    "client_balance_raw_storage": 125000,
+    "sees": {
+     "payment_exists": true,
+     "sender": true,
+     "recipient": true,
+     "amount": true,
+     "client_balance": true
+    }
+   },
+   "sees": {
+    "payment_exists": true,
+    "sender": true,
+    "recipient": true,
+    "amount": true,
+    "client_balance": true
+   },
+   "waited_s": 45
+  },
+  "T3_account_allowlist": {
+   "outsider_account@bank-a": {
+    "allowlisted": false,
+    "accepted": false,
+    "error": {
+     "code": -32007,
+     "message": "Sender account not authorized to send transactions"
+    }
+   },
+   "outsider_account@bank-b": {
+    "allowlisted": false,
+    "accepted": false,
+    "error": {
+     "code": -32007,
+     "message": "Sender account not authorized to send transactions"
+    }
+   },
+   "bankC_treasury@bank-c": {
+    "allowlisted": true,
+    "accepted": true,
+    "error": null
+   }
+  },
+  "T4_separate_ledgers": {
+   "payment": {
+    "token": "0x7CDE68e9f4380538a3B167C0831f3Da617e0CDe1",
+    "deploy_tx": "0x8a93db4f805488171f6c8643024f5cbcb8ef7848914749b653ec2828cf2cf204",
+    "mint_tx": "0x3ed66740809aad3903abf5c61eb2232b39c97afa82c3c0a542352cc66ebbd907",
+    "pay_tx": "0xf40e7ebb07d6c88e4b76b8de7eb8cfdfc7f80dd6de05a19097975020f9773edd",
+    "pay_block": 40
+   },
+   "no_login_http": 401,
+   "bank_a_own_view": {
+    "node": "bank-a-ledger",
+    "tx_found": true,
+    "token_code_bytes": 838,
+    "sender": "0x25265dB93eb3949529082dFE5f77356A570B0498",
+    "recipient_from_input": "0x0f13792b26212Df328eC4F0D4F1BE593A3eEDad8",
+    "amount_from_input": 125000,
+    "event_from": "0x25265dB93eb3949529082dFE5f77356A570B0498",
+    "event_to": "0x0f13792b26212Df328eC4F0D4F1BE593A3eEDad8",
+    "event_amount": 125000,
+    "block_hash": "0x20f231c98d563dfee6c9c023d8a6137bf684681a4046ffeea9a92dd8f212ef52",
+    "client_balance_call": 125000,
+    "client_balance_raw_storage": 125000,
+    "sees": {
+     "payment_exists": true,
+     "sender": true,
+     "recipient": true,
+     "amount": true,
+     "client_balance": true
+    }
+   },
+   "bank_b_own_ledger_view": {
+    "node": "bank-b-ledger",
+    "tx_found": false,
+    "token_code_bytes": 0,
+    "sees": {
+     "payment_exists": false,
+     "sender": false,
+     "recipient": false,
+     "amount": false,
+     "client_balance": false
+    }
+   },
+   "bank_b_calling_bank_a_rpc_without_login": {
+    "http": 401
+   },
+   "bank_b_admin_addPeer_returned": true,
+   "peers_after_20s": {
+    "bank-a-ledger": 0,
+    "bank-b-ledger": 0
+   },
+   "chain_ids": {
+    "bank-a-ledger": 7101,
+    "bank-b-ledger": 7102
+   }
+  }
+ },
+ "env": {
+  "python": "3.12.16",
+  "machine": "x86_64",
+  "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "runner": "GitHub Actions 1000000194",
+  "runner_os": "ubuntu24",
+  "github_run_url": "https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/47042212250",
+  "triggered_by": "hansonhan0520-lang",
+  "commit": "8367bbfd2ba99e3e4308ea0f5ca00314c5d28dcc",
+  "contract": {
+   "compiler": "vyper 0.4.3+commit.bff19ea2",
+   "evm_version": "shanghai",
+   "source_sha256": "707d04961c58e75e3d2069b4c710fb920467fc88f3d710a5520e6eb8d975afe6"
+  },
+  "client_version": "besu/v26.10.2/linux-x86_64/openjdk-java-25"
+ },
+ "visibility_matrix": {
+  "Anyone, Rayls public testnet (control)": {
+   "payment_exists": true,
+   "sender": true,
+   "recipient": true,
+   "amount": true
+  },
+  "Outsider node, consortium chain": {
+   "payment_exists": false,
+   "sender": false,
+   "recipient": false,
+   "amount": false,
+   "client_balance": false
+  },
+  "Allowlisted late joiner, consortium chain": {
+   "payment_exists": true,
+   "sender": true,
+   "recipient": true,
+   "amount": true,
+   "client_balance": true
+  },
+  "bank-b, consortium chain": {
+   "payment_exists": true,
+   "sender": true,
+   "recipient": true,
+   "amount": true,
+   "client_balance": true
+  },
+  "bank-c, consortium chain": {
+   "payment_exists": true,
+   "sender": true,
+   "recipient": true,
+   "amount": true,
+   "client_balance": true
+  },
+  "operator, consortium chain": {
+   "payment_exists": true,
+   "sender": true,
+   "recipient": true,
+   "amount": true,
+   "client_balance": true
+  },
+  "bank-b, separate ledgers (own node)": {
+   "payment_exists": false,
+   "sender": false,
+   "recipient": false,
+   "amount": false,
+   "client_balance": false
+  },
+  "bank-a, own ledger with login": {
+   "payment_exists": true,
+   "sender": true,
+   "recipient": true,
+   "amount": true,
+   "client_balance": true
+  }
+ }
+}
