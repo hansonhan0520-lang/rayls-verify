@@ -24,7 +24,7 @@
 | [Hyperledger Besu](https://docs.besu-eth.org/private-networks/concepts/permissioning)（开源，LF Decentralized Trust） | 许可链上的节点白名单和账户白名单 | 共享链上能，见下文实测。内置的私有交易功能（Tessera）已在 [25.6.0 版](https://github.com/besu-eth/besu/releases/tag/25.6.0)删除，应用层隐私现在由 [Paladin](https://www.lfdecentralizedtrust.org/projects/paladin) 提供 | 在用；文档更新于 2026 年 11 月 23 日 |
 | [Avalanche L1](https://build.avax.network/docs/avalanche-l1s/evm-configuration/permissions)（Ava Labs） | 交易白名单和部署白名单，决定谁能发交易、谁能部署合约 | 白名单管的是谁能操作；权限文档没有写对验证者隐藏数据 | 在用 |
 | [ZKsync Prividium](https://docs.zksync.io/zk-stack/prividium)（Matter Labs） | 运行在机构自己的基础设施里，代理 RPC 按用户角色授权 | "完整的 RPC 和浏览器访问只限链的运营方"；其他用户只能看角色允许的内容。"只把状态根和零知识证明发到以太坊" | 在用；银行部署情况为厂商自述 |
-| [Rayls Sovereign](https://docs.rayls.com/docs/a-warm-introduction-rayls-sovereign?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan) | "由单一机构运营的主权 EVM 兼容链"，部署在机构自己的防火墙之后 | 不能：每家机构一条自己的账本。跨机构传出的内容是加密的（详见下文） | 在用；2026 年 7 月切换到 Axyl 共识，分阶段进行，机构运行未中断 |
+| [Rayls Sovereign](https://docs.rayls.com/docs/a-warm-introduction-rayls-sovereign?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan) | "由单一机构运营的主权 EVM 兼容链"，部署在机构自己的防火墙之后 | 自己账本内的交易读不到，因为每家机构一条自己的账本。跨机构消息是加密的：同行能看到元数据，网络运营方能读到内容（详见下文） | 在用；2026 年 7 月切换到 Axyl 共识，分阶段进行，机构运行未中断 |
 | GoQuorum（Consensys） | 许可制以太坊客户端 | 不适用 | "已不再积极维护"；[Kaleido](https://www.kaleido.io/blockchain-blog/migrating-from-quorum-to-hyperledger-besu) 建议迁移到 Besu（2024 年 1 月） |
 
 Canton Network 也常出现在这类名单里，但它的合约用 Daml 编写，[文档称之为"Canton 的智能合约语言"](https://docs.canton.network/appdev/modules/m2-canton-for-ethereum-devs)，不是 EVM 上的 Solidity，所以不在本题范围内。
