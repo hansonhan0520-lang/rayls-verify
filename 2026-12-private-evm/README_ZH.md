@@ -76,7 +76,7 @@ Canton Network 也常出现在这类名单里，但它的合约用 Daml 编写�
 
 ## 选型时这意味着什么
 
-共享的许可制 EVM 是对公众保密，不对成员保密。如果成员本来就应该看到彼此的活动，比如同一集团下的子公司，或者参与者之间本就完全透明的市场，这没问题。但如果是互相竞争的银行共用一本账，这就是问题。Besu 自己的文档也说，本地许可规则"只影响你的节点，不影响网络的其他部分"，许可机制"无法阻止作恶者向别人开放链的访问"。
+共享的许可制 EVM 是对公众保密，不对成员保密。如果成员本来就应该看到彼此的活动，比如同一集团下的子公司，或者参与者之间本就完全透明的市场，这没问题。但如果是互相竞争的银行共用一本账，这就是问题。Besu 自己的文档说得很直接："本地许可只影响你的节点，不影响网络的其他部分"；如果某个成员不守规则，其他节点"无法阻止这个作恶者向别人开放链的访问"。
 
 分开的账本让数据留在主人手里，但两家银行之间还是需要结算。各家方案的做法不同：
 
@@ -89,6 +89,7 @@ Rayls 的[隐私文档](https://docs.rayls.com/docs/evm-privacy?utm_source=githu
 - 任何能读取枢纽的人，包括其他参与方，都能看到一些元数据，比如每批消息由哪个参与方提交、何时提交，但看不到内容、收款方，以及 Enygma 转账的金额。
 - 每个参与方注册时，它的查看密钥会加密交给私有网络运营方，所以运营方能读取跨枢纽的消息、Enygma 转账和 DvP 条款。运营方"看不到参与方链内从未经过枢纽的活动"。查看密钥只能读："不能签名，也不能动用资金"。
 - 机构之间的 Enygma 转账，收款方隐藏在最多 6 个参与方之中；付款方不隐藏。
+- 指定的私有网络审计方（通常是金融监管机构）可以通过解密密钥查看枢纽上的数据，但不能动用资金（[简介](https://docs.rayls.com/docs/a-warm-introduction-rayls-sovereign?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan)）。跨机构的活动对公众保密，但不对审计方保密。
 
 所以在 Rayls 上，"其他成员能读到我的付款吗"这个问题的答案是：自己账本内的活动，读不到；跨机构转账，部分能读到：同行能看到元数据，运营方（通常是央行、清算所或银行集团母公司，见[谁能看到什么](https://docs.rayls.com/docs/enygma-privacy-and-auditing?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan)）能读到内容。我的分账本测试复现的是这套设计的前一半，即每家银行一条账本，用的是 Besu 而不是 Rayls 自己的软件。枢纽和 Enygma 不在测试范围内。
 
@@ -109,7 +110,7 @@ Rayls 的[隐私文档](https://docs.rayls.com/docs/evm-privacy?utm_source=githu
 |---|---|
 | [`gen_network.py`](gen_network.py) | 生成三条链、新密钥、白名单，以及 A 银行账本的登录 |
 | [`run.sh`](run.sh)、[`docker-compose.yml`](docker-compose.yml) | 启动 7 个节点、运行测试、保留每个节点日志的最后 200 行 |
-| [`experiment.py`](experiment.py) | 测试 T0 到 T4；结果表的每一格都来自保存在 `data/` 里的 JSON-RPC 返回值 |
+| [`experiment.py`](experiment.py) | 测试 T0 到 T4；结果表的每一格都来自每次运行保存在 `data/` 里的数值（JSON-RPC 返回值；公链对照组来自浏览器 API） |
 | [`contracts/`](contracts) | 代币源码、编译脚本和编译结果 |
 | [`data/`](data)、[`runs/`](runs) | 每次运行的一个 JSON 文件和一份日志，以及节点日志 |
 

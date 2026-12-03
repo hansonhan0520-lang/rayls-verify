@@ -23,7 +23,7 @@ A shared permissioned chain gives the first. Every validator has to execute ever
 |---|---|---|---|
 | [Hyperledger Besu](https://docs.besu-eth.org/private-networks/concepts/permissioning) (open source, LF Decentralized Trust) | Node and account allowlists on a permissioned chain | Yes on a shared chain, measured below. Built-in private transactions (Tessera) were removed in [release 25.6.0](https://github.com/besu-eth/besu/releases/tag/25.6.0); app-layer privacy now comes from [Paladin](https://www.lfdecentralizedtrust.org/projects/paladin) | Live; docs updated 23 Nov 2026 |
 | [Avalanche L1](https://build.avax.network/docs/avalanche-l1s/evm-configuration/permissions) (Ava Labs) | Transaction AllowList and Deployer AllowList decide who can send and who can deploy | The allowlists control who can act; the permissions docs do not describe hiding data from validators | Live |
-| [ZKsync Prividium](https://docs.zksync.io/zk-stack/prividium) (Matter Labs) | Runs inside the institution's own infrastructure; a proxy RPC checks each user's role | "Full RPC and explorer access remain restricted to chain operators"; other users see what their role allows. "Only the state roots and zero-knowledge proofs are posted to Ethereum" | Live; bank deployments are vendor-reported |
+| [ZKsync Prividium](https://docs.zksync.io/zk-stack/prividium) (Matter Labs) | Runs inside the institution's own infrastructure; a proxy RPC checks each user's role | "Full RPC and explorer access remain restricted to chain operators and internal systems"; other users see what their role allows. "Only the state roots and zero-knowledge proofs are posted to Ethereum" | Live; bank deployments are vendor-reported |
 | [Rayls Sovereign](https://docs.rayls.com/docs/a-warm-introduction-rayls-sovereign?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan) | "A sovereign EVM-compatible chain operated by a single institution", behind its own firewalls | No: each institution has its own ledger. What crosses to other institutions is encrypted (details below) | Live; moved to the Axyl consensus in July 2026, phased so institutions kept running |
 | GoQuorum (Consensys) | Permissioned Ethereum client | n/a | "No longer actively maintained"; [Kaleido](https://www.kaleido.io/blockchain-blog/migrating-from-quorum-to-hyperledger-besu) recommends moving to Besu (Jan 2024) |
 
@@ -76,7 +76,7 @@ One detail that looks odd but is expected: the token has the same address on the
 
 ## What this means when choosing one
 
-A shared permissioned EVM is private from the public, not from its members. That is fine when members are meant to see each other's activity, such as one group's subsidiaries or a market where full transparency between participants is the rule. It is a problem when competing banks share the ledger. Besu's own documentation says local permissioning rules "affect your node but not the rest of the network", and that permissioning "cannot prevent the bad actor from allowing access to the chain".
+A shared permissioned EVM is private from the public, not from its members. That is fine when members are meant to see each other's activity, such as one group's subsidiaries or a market where full transparency between participants is the rule. It is a problem when competing banks share the ledger. Besu's own documentation is direct about this: "Local permissioning affects your node but not the rest of the network", and if one member decides not to follow the rules, the other nodes "cannot prevent the bad actor from allowing access to the chain".
 
 Separate ledgers keep data with its owner, but two banks still need to settle with each other. Each offering answers that differently:
 
@@ -89,6 +89,7 @@ Rayls's [privacy page](https://docs.rayls.com/docs/evm-privacy?utm_source=github
 - Anyone who can read the Hub, including other participants, sees metadata such as which participant submitted each batch and when, but not the content, the receiver or, for Enygma transfers, the amounts.
 - Each participant's view key is encrypted to the Private Network operator when it registers, so the operator can read cross-Hub messages, Enygma transfers and DvP terms. It "doesn't see activity inside a participant's chain that never crosses the Hub". A view key can only read: "it can't sign or spend".
 - For Enygma transfers between institutions, the receiver is hidden among up to six participants; the sender is not hidden.
+- A designated Private Network Auditor, usually a financial regulator, can view Hub data through decryption keys but cannot move value ([introduction](https://docs.rayls.com/docs/a-warm-introduction-rayls-sovereign?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan)). Cross-institution activity is shielded from the public, not from the auditor.
 
 So on Rayls the answer to "can other members read my payments?" is no for activity inside your own ledger, and partly for cross-institution transfers: peers see metadata, and the operator, usually a central bank, a clearing house or the parent of a banking group ([who sees what](https://docs.rayls.com/docs/enygma-privacy-and-auditing?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan)), can read the contents. My separate-ledger test reproduces the first half of that design, one ledger per bank, with Besu rather than Rayls's own software. The Hub and Enygma were not part of the test.
 
@@ -109,7 +110,7 @@ So on Rayls the answer to "can other members read my payments?" is no for activi
 |---|---|
 | [`gen_network.py`](gen_network.py) | Makes the three chains, new keys, allowlists and the login for bank A's ledger |
 | [`run.sh`](run.sh), [`docker-compose.yml`](docker-compose.yml) | Start the seven nodes, run the test, keep the last 200 lines of each node's log |
-| [`experiment.py`](experiment.py) | Tests T0 to T4; every cell of the result table comes from a JSON-RPC answer saved in `data/` |
+| [`experiment.py`](experiment.py) | Tests T0 to T4; every cell of the result table comes from values saved per run in `data/` (JSON-RPC answers, and the explorer API for the public control) |
 | [`contracts/`](contracts) | The token source, its build script and the compiled artifact |
 | [`data/`](data), [`runs/`](runs) | One JSON file and one log per run, plus node logs |
 

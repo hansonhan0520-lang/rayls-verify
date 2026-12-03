@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Private-EVM visibility experiment: who can see a tokenized-deposit payment, on which setup.
 
-Run by run.sh after the nodes are up. Every check is a JSON-RPC call; every raw answer is kept in the
-data file so each cell of the result table can be traced to the call that produced it.
+Run by run.sh after the nodes are up. Every check is a JSON-RPC call (the public control also uses the explorer
+API); the values each call returned are kept in the data file, so each cell of the result table can be traced.
 
   T0 control   Rayls public testnet: read the latest ERC-20 transfer with no account and no login.
   T1 shared    Bank A pays its client 1,250.00 on a 4-validator consortium chain; what do bank B,
