@@ -1,0 +1,16 @@
+# Seven Besu nodes on the host network, each reading its own config file from ./work (made by gen_network.py).
+x-besu: &besu
+  image: ${BESU_IMAGE:-hyperledger/besu:26.11.3}
+  network_mode: host
+  user: root
+  working_dir: /work
+  volumes: ["./work:/work"]
+
+services:
+  bank-a:        { <<: *besu, command: ["--config-file=bank-a.toml"] }
+  bank-b:        { <<: *besu, command: ["--config-file=bank-b.toml"] }
+  bank-c:        { <<: *besu, command: ["--config-file=bank-c.toml"] }
+  operator:      { <<: *besu, command: ["--config-file=operator.toml"] }
+  bank-a-ledger: { <<: *besu, command: ["--config-file=bank-a-ledger.toml"] }
+  bank-b-ledger: { <<: *besu, command: ["--config-file=bank-b-ledger.toml"] }
+  outsider:      { <<: *besu, command: ["--config-file=outsider.toml"] }
