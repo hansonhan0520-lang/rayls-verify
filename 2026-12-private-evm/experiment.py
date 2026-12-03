@@ -22,7 +22,7 @@ from web3 import Web3
 HERE = os.path.dirname(os.path.abspath(__file__))
 NET = json.load(open(os.path.join(HERE, "work", "network.json"))) if os.path.exists(os.path.join(HERE, "work", "network.json")) else {"nodes": {}}
 ART = json.load(open(os.path.join(HERE, "contracts", "DepositToken.json")))
-STAMP = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H%MZ")
+STAMP = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H%M%SZ") + "-" + platform.machine()  # seconds + machine: parallel runs never collide
 TRANSFER_TOPIC = "0x" + keccak(text="Transfer(address,address,uint256)").hex()
 RAYLS_TESTNET_RPC = "https://testnet-rpc.rayls.com"
 MINT, PAY = 500_000, 125_000  # 5,000.00 and 1,250.00 (2 decimals)
