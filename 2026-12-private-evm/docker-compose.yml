@@ -7,10 +7,10 @@ x-besu: &besu
   volumes: ["./work:/work"]
 
 services:
-  bank-a:        { <<: *besu, command: ["--config-file=bank-a.toml"] }
-  bank-b:        { <<: *besu, command: ["--config-file=bank-b.toml"] }
-  bank-c:        { <<: *besu, command: ["--config-file=bank-c.toml"] }
-  operator:      { <<: *besu, command: ["--config-file=operator.toml"] }
-  bank-a-ledger: { <<: *besu, command: ["--config-file=bank-a-ledger.toml"] }
-  bank-b-ledger: { <<: *besu, command: ["--config-file=bank-b-ledger.toml"] }
-  outsider:      { <<: *besu, command: ["--config-file=outsider.toml"] }
+  bank-a:        { <<: *besu, command: ["--config-file=/work/bank-a.toml"] }
+  bank-b:        { <<: *besu, command: ["--config-file=/work/bank-b.toml"] }
+  bank-c:        { <<: *besu, command: ["--config-file=/work/bank-c.toml"] }
+  operator:      { <<: *besu, command: ["--config-file=/work/operator.toml"] }
+  bank-a-ledger: { <<: *besu, command: ["--config-file=/work/bank-a-ledger.toml"] }
+  bank-b-ledger: { <<: *besu, command: ["--config-file=/work/bank-b-ledger.toml"] }
+  outsider:      { <<: *besu, command: ["--config-file=/work/outsider.toml"] }

@@ -19,6 +19,7 @@ from eth_keys import keys as ekeys
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = os.path.join(HERE, "work")
 BESU = shlex.split(os.environ.get("BESU", "besu"))
+P = os.environ.get("NODE_WORKDIR", WORK).rstrip("/")  # how the nodes see ./work (docker: /work); all node paths are absolute
 GENESIS_BASE = {"nonce": "0x0", "timestamp": "0x0", "gasLimit": "0x1fffffffffffff", "difficulty": "0x1",
                 "mixHash": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
                 "coinbase": "0x0000000000000000000000000000000000000000", "alloc": {}}
@@ -106,7 +107,7 @@ def main():
 
     # 5. one Besu config file per node
     for name, n in nodes.items():
-        c = {"data-path": f"data/{name}", "genesis-file": f"{n['chain']}/genesis.json", "node-private-key-file": n["key_file"],
+        c = {"data-path": f"{P}/data/{name}", "genesis-file": f"{P}/{n['chain']}/genesis.json", "node-private-key-file": f"{P}/{n['key_file']}",
              "p2p-host": "127.0.0.1", "p2p-port": n["p2p"], "nat-method": "NONE", "sync-mode": "FULL",
              "rpc-http-enabled": True, "rpc-http-host": "127.0.0.1", "rpc-http-port": int(n["rpc"].rsplit(":", 1)[1]),
              "rpc-http-api": ["ETH", "NET", "WEB3", "ADMIN", "QBFT", "TXPOOL"], "host-allowlist": ["*"],
@@ -115,13 +116,13 @@ def main():
             c["bootnodes"] = [e for e in shared_enodes if e != n["enode"]]
             if name != "outsider":
                 c["rpc-http-api"] = c["rpc-http-api"] + ["PERM"]
-                c.update({"permissions-nodes-config-file-enabled": True, "permissions-nodes-config-file": "shared/permissions_config.toml",
-                          "permissions-accounts-config-file-enabled": True, "permissions-accounts-config-file": "shared/permissions_config.toml"})
+                c.update({"permissions-nodes-config-file-enabled": True, "permissions-nodes-config-file": f"{P}/shared/permissions_config.toml",
+                          "permissions-accounts-config-file-enabled": True, "permissions-accounts-config-file": f"{P}/shared/permissions_config.toml"})
         else:
             c["discovery-enabled"] = False
         if name == "bank-a-ledger":
-            c.update({"permissions-nodes-config-file-enabled": True, "permissions-nodes-config-file": "ledger-a/permissions_config.toml",
-                      "rpc-http-authentication-enabled": True, "rpc-http-authentication-credentials-file": "ledger-a/auth.toml"})
+            c.update({"permissions-nodes-config-file-enabled": True, "permissions-nodes-config-file": f"{P}/ledger-a/permissions_config.toml",
+                      "rpc-http-authentication-enabled": True, "rpc-http-authentication-credentials-file": f"{P}/ledger-a/auth.toml"})
         write_toml(f"{name}.toml", c)
 
     net = {"nodes": nodes, "accounts": {k: {"address": a.address, "key": a.key.hex()} for k, a in accts.items()},

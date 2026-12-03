@@ -13,7 +13,7 @@ NODES="bank-a bank-b bank-c operator bank-a-ledger bank-b-ledger outsider"
 
 if [ "$MODE" = docker ]; then
   docker pull -q "$BESU_IMAGE" >/dev/null
-  BESU="docker run --rm -u $(id -u):$(id -g) -v $PWD/work:/work -w /work $BESU_IMAGE" python3 gen_network.py
+  NODE_WORKDIR=/work BESU="docker run --rm -u $(id -u):$(id -g) -v $PWD/work:/work -w /work $BESU_IMAGE" python3 gen_network.py
 else
   BESU="$BESU_HOME/bin/besu" python3 gen_network.py
 fi
@@ -29,6 +29,7 @@ start() {
 stop() {
   if [ "$MODE" = docker ]; then
     docker compose ps -a || true
+    docker compose logs --no-color --tail 15 2>&1 | cut -c1-400 || true
     for n in $NODES; do docker compose logs --no-color "$n" > "work/logs/$n.log" 2>&1 || true; done
     docker compose down -t 5 >/dev/null 2>&1 || true
     sudo chown -R "$(id -u):$(id -g)" work 2>/dev/null || true
@@ -38,7 +39,7 @@ stop() {
 }
 trap 'stop; keep_logs; tail -n 30 work/logs/bank-a.log 2>/dev/null || true' EXIT
 keep_logs() {  # last 200 lines of every node log go next to the run's data, as evidence
-  local stamp; stamp=$(ls data/run-*.json 2>/dev/null | tail -1 | sed 's#data/run-##; s#.json##')
+  local stamp; stamp=$(ls data/run-*.json 2>/dev/null | tail -1 | sed 's#data/run-##; s#.json##' || true)
   [ -n "$stamp" ] || stamp="$(date -u +%Y-%m-%dT%H%MZ)-FAILED"
   mkdir -p "runs/$stamp-nodes"
   for n in $NODES; do [ -f "work/logs/$n.log" ] && tail -n 200 "work/logs/$n.log" | sed 's/\x1b\[[0-9;]*m//g' > "runs/$stamp-nodes/$n.log" || true; done
