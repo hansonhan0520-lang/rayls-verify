@@ -1,0 +1,181 @@
+observer-1  | Setting logging level to INFO
+observer-1  | 2026-12-03 05:28:09.874+0000 | main | INFO  | Besu | Starting Besu
+observer-1  | 2026-12-03 05:28:10.238+0000 | main | WARN  | Besu | --rpc-ws-host has been ignored because --rpc-ws-enabled was not defined on the command line.
+observer-1  | 2026-12-03 05:28:10.254+0000 | main | WARN  | Besu | --graphql-http-host has been ignored because --graphql-http-enabled was not defined on the command line.
+observer-1  | 2026-12-03 05:28:11.259+0000 | main | WARN  | Besu | --discovery-mode=BOTH but no ENR (enr:) bootnodes provided; DiscV5 will start with no bootstrap peers. Add ENR bootnodes for DiscV5 peer discovery.
+observer-1  | 2026-12-03 05:28:11.262+0000 | main | INFO  | Besu | RPC HTTP JSON-RPC config: JsonRpcConfiguration{enabled=true, port=8561, host=0.0.0.0, corsAllowedDomains=[], hostsAllowlist=[*], rpcApis=[ETH, NET, WEB3, ADMIN, QBFT, TXPOOL], authenticationEnabled=false, authenticationCredentialsFile=null, authenticationPublicKeyFile=null, tlsConfiguration=Optional.empty, httpTimeoutSec=30, maxActiveConnections=80, maxBatchSize=1024}
+observer-1  | 2026-12-03 05:28:11.284+0000 | main | INFO  | Besu | Bonsai cross-block cache enabled for BAL prefetch reading
+observer-1  | 2026-12-03 05:28:11.291+0000 | main | WARN  | Besu | Forcing --bonsai-limit-trie-logs-enabled=false, since it cannot be enabled with --sync-mode=FULL and --data-storage-format=BONSAI.
+observer-1  | 2026-12-03 05:28:11.292+0000 | main | INFO  | Besu | Connecting to 0 static nodes.
+observer-1  | 2026-12-03 05:28:11.321+0000 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since we are on a zero basefee network
+observer-1  | 2026-12-03 05:28:11.322+0000 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since min-gas-price is set to 0
+observer-1  | 2026-12-03 05:28:11.324+0000 | main | WARN  | Besu | Forcing tx-pool-min-gas-price=0, since it cannot be greater than the value of min-gas-price
+observer-1  | 2026-12-03 05:28:11.414+0000 | main | INFO  | Besu | 
+observer-1  | ####################################################################################################
+observer-1  | #                                                                                                  #
+observer-1  | # Besu version 26.11.3                                                                             #
+observer-1  | #                                                                                                  #
+observer-1  | # Configuration:                                                                                   #
+observer-1  | # Network: Custom genesis file                                                                     #
+observer-1  | # /work/shared/genesis.json                                                                        #
+observer-1  | # Network Id: 7001                                                                                 #
+observer-1  | # Data storage: Bonsai                                                                             #
+observer-1  | # RocksDB max open files: 5411 (derived from available resources)                                  #
+observer-1  | # Sync mode: Full                                                                                  #
+observer-1  | # Sync min peers: 5                                                                                #
+observer-1  | # RPC HTTP APIs: ETH,NET,WEB3,ADMIN,QBFT,TXPOOL                                                    #
+observer-1  | # RPC HTTP port: 8561                                                                              #
+observer-1  | # Using LAYERED transaction pool implementation                                                    #
+observer-1  | # Using STACKED worldstate update mode                                                             #
+observer-1  | # Opcode optimizations enabled                                                                     #
+observer-1  | # Parallel transaction processing enabled                                                          #
+observer-1  | # Mempool prewarming disabled                                                                      #
+observer-1  | # BAL pruning enabled (retained BALs: 457568)                                                      #
+observer-1  | #                                                                                                  #
+observer-1  | # Host:                                                                                            #
+observer-1  | # Java: openjdk-java-25                                                                            #
+observer-1  | # Maximum heap size: 3.83 GB                                                                       #
+observer-1  | # OS: linux-x86_64                                                                                 #
+observer-1  | # glibc: 2.39                                                                                      #
+observer-1  | # jemalloc: 5.3.0-0-g54eaed1d8b56b1aa528be3bdd1877e59c56fa90c                                      #
+observer-1  | # Total memory: 15.33 GB                                                                           #
+observer-1  | # CPU cores: 4                                                                                     #
+observer-1  | #                                                                                                  #
+observer-1  | # Plugin Registration Summary:                                                                     #
+observer-1  | # No plugins have been registered.                                                                 #
+observer-1  | # TOTAL = 0 of 0 plugins successfully registered.                                                  #
+observer-1  | #                                                                                                  #
+observer-1  | ####################################################################################################
+observer-1  | 2026-12-03 05:28:11.414+0000 | main | INFO  | Besu | Security Module: localfile
+observer-1  | 2026-12-03 05:28:11.415+0000 | main | INFO  | VersionMetadata | Lookup version metadata file in data directory: /work/data/observer
+observer-1  | 2026-12-03 05:28:11.415+0000 | main | INFO  | VersionMetadata | Data directory /work/data/observer does not exist - creating it
+observer-1  | 2026-12-03 05:28:11.417+0000 | main | INFO  | VersionMetadata | No version data detected. Writing Besu version 26.11.3 to metadata file
+observer-1  | 2026-12-03 05:28:11.468+0000 | main | INFO  | Besu | Using the native implementation of alt bn128
+observer-1  | 2026-12-03 05:28:11.469+0000 | main | INFO  | Besu | Using the Java implementation of modexp
+observer-1  | 2026-12-03 05:28:11.470+0000 | main | INFO  | Besu | Using the native implementation of the signature algorithm
+observer-1  | 2026-12-03 05:28:11.472+0000 | main | INFO  | Besu | Using the native implementation of the blake2bf algorithm
+observer-1  | 2026-12-03 05:28:11.580+0000 | main | INFO  | Besu | Using the native BoringSSL implementation of p256verify
+observer-1  | 2026-12-03 05:28:11.776+0000 | main | WARN  | Besu | --discovery-mode=BOTH but no ENR (enr:) bootnodes provided; DiscV5 will start with no bootstrap peers. Add ENR bootnodes for DiscV5 peer discovery.
+observer-1  | 2026-12-03 05:28:11.789+0000 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since we are on a zero basefee network
+observer-1  | 2026-12-03 05:28:11.790+0000 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since min-gas-price is set to 0
+observer-1  | 2026-12-03 05:28:11.791+0000 | main | WARN  | Besu | Forcing tx-pool-min-gas-price=0, since it cannot be greater than the value of min-gas-price
+observer-1  | 2026-12-03 05:28:11.794+0000 | main | INFO  | KeyPairUtil | Attempting to load public key from /work/observer/key
+observer-1  | 2026-12-03 05:28:11.817+0000 | main | INFO  | KeyPairUtil | Loaded public key 0xa713f6a36964985812be02a189132fc46dbe135eed60e24253702e8e0fdbe33cfb87a2ad3079a13b3e6d4d95024b5118988476a2bed0811f550e685c3f9b91dd from /work/observer/key
+observer-1  | 2026-12-03 05:28:11.995+0000 | main | INFO  | ProtocolScheduleBuilder | Protocol schedule created with milestones: [Shanghai:0]
+observer-1  | 2026-12-03 05:28:11.998+0000 | main | INFO  | RocksDBKeyValueStorageFactory | No existing database at /work/data/observer. Using default metadata for new db versionedStorageFormat=BaseVersionedStorageFormat{format=BONSAI, version=4}
+observer-1  | 2026-12-03 05:28:12.145+0000 | main | INFO  | VersionedFlatDbCacheManager | Cache maintenance will trigger asynchronously after 1000 pending tasks
+observer-1  | 2026-12-03 05:28:12.153+0000 | main | INFO  | FlatDbStrategyProvider | Flat db mode found FULL
+observer-1  | 2026-12-03 05:28:12.155+0000 | main | INFO  | FlatDbStrategyProvider | DB mode with code stored using code hash enabled = true
+observer-1  | 2026-12-03 05:28:12.177+0000 | main | INFO  | FlatDbStrategyProvider | Flat db mode found FULL
+observer-1  | 2026-12-03 05:28:12.179+0000 | main | INFO  | FlatDbStrategyProvider | DB mode with code stored using code hash enabled = true
+observer-1  | 2026-12-03 05:28:12.314+0000 | main | INFO  | BesuControllerBuilder | Adding ChainDataPruner to observe block added events
+observer-1  | 2026-12-03 05:28:12.317+0000 | main | INFO  | BesuControllerBuilder | BAL pruning enabled | BALs retained: 457568 | Frequency: 256
+observer-1  | 2026-12-03 05:28:12.345+0000 | main | INFO  | TransactionPoolFactory | Enabling transaction pool
+observer-1  | 2026-12-03 05:28:12.367+0000 | main | INFO  | BesuControllerBuilder | QBFT is configured, creating initial sync for BFT
+observer-1  | 2026-12-03 05:28:12.369+0000 | main | INFO  | BFTPivotSelectorFromPeers | Creating pivot block selector for BFT node
+observer-1  | 2026-12-03 05:28:12.407+0000 | main | INFO  | RunnerBuilder | Resolved 4 bootnodes.
+observer-1  | 2026-12-03 05:28:12.414+0000 | main | INFO  | RunnerBuilder | Detecting NAT service.
+observer-1  | 2026-12-03 05:28:12.442+0000 | main | INFO  | CompositePeerDiscoveryAgentFactory | Peer discovery mode: BOTH (requested=BOTH, V4=true, V5=true)
+observer-1  | 2026-12-03 05:28:12.792+0000 | main | INFO  | Runner | Starting external services ... 
+observer-1  | 2026-12-03 05:28:12.796+0000 | main | INFO  | JsonRpcHttpService | Starting JSON-RPC service on 0.0.0.0:8561
+observer-1  | 2026-12-03 05:28:12.918+0000 | vert.x-eventloop-thread-1 | INFO  | JsonRpcHttpService | JSON-RPC service started and listening on 0.0.0.0:8561
+observer-1  | 2026-12-03 05:28:12.920+0000 | main | INFO  | AutoTransactionLogBloomCachingService | Starting auto transaction log bloom caching service.
+observer-1  | 2026-12-03 05:28:12.922+0000 | main | INFO  | LogBloomCacheMetadata | Lookup cache metadata file in data directory: /work/data/observer/caches
+observer-1  | 2026-12-03 05:28:12.934+0000 | main | INFO  | Runner | Starting Ethereum main loop ... 
+observer-1  | 2026-12-03 05:28:12.935+0000 | main | INFO  | NatService | No NAT environment detected so no service could be started
+observer-1  | 2026-12-03 05:28:12.935+0000 | main | INFO  | NetworkRunner | Starting Network.
+observer-1  | 2026-12-03 05:28:12.974+0000 | nioEventLoopGroup-2-1 | INFO  | RlpxAgent | P2P RLPx agent started and listening on /[0:0:0:0:0:0:0:0]:30321.
+observer-1  | 2026-12-03 05:28:12.975+0000 | main | INFO  | CompositePeerDiscoveryAgent | Starting discovery on shared UDP socket (V4 + V5)
+observer-1  | 2026-12-03 05:28:12.993+0000 | disc-shared-eventloop | INFO  | PeerDiscoveryAgentV4 | Starting peer discovery agent on host=0.0.0.0, port=30321. IPv6 available.
+observer-1  | 2026-12-03 05:28:13.092+0000 | disc-shared-eventloop | INFO  | NodeRecordManager | Writing node record to disk. NodeRecord{seq=1, publicKey=0x03a713f6a36964985812be02a189132fc46dbe135eed60e24253702e8e0fdbe33c, udpAddress=Optional[/127.0.0.1:30321], tcpAddress=Optional[/127.0.0.1:30321], quicAddress=Optional.empty, udp6Address=Optional.empty, tcp6Address=Optional.empty, quic6Address=Optional.empty, asBase64=-Je4QJgQ4oy_i0dnuS7f6dhFXum0PmDstBSyJdKxEJB3A3knYNKPAOlUaMP6qs82JTqzCTumqMD_cGp_BzmaPRX1MvsBg2V0aMfGhK7g7d6AgmlkgnY0gmlwhH8AAAGJc2VjcDI1NmsxoQOnE_ajaWSYWBK-AqGJEy_Ebb4TXu1g4kJTcC6OD9vjPIN0Y3CCdnGDdWRwgnZx, nodeId=0xf4f6d31181d860711a86d48e73770375dc27f3b33cdb6f1c873118ed41f59271, customFields={tcp=30321, udp=30321, eth=[[0xaee0edde, 0x]], id=V4, ip=0x7f000001, secp256k1=0x03a713f6a36964985812be02a189132fc46dbe135eed60e24253702e8e0fdbe33c}}
+observer-1  | 2026-12-03 05:28:13.129+0000 | disc-shared-eventloop | INFO  | PeerDiscoveryAgentV4 | P2P peer discovery agent started and listening on /0.0.0.0:30321
+observer-1  | 2026-12-03 05:28:13.129+0000 | disc-shared-eventloop | INFO  | PeerDiscoveryAgentV5 | Starting DiscV5 peer discovery agent ...
+observer-1  | 2026-12-03 05:28:13.170+0000 | disc-shared-eventloop | INFO  | NettyDiscoveryClientImpl | UDP discovery client started
+observer-1  | 2026-12-03 05:28:13.171+0000 | disc-shared-eventloop | INFO  | PeerDiscoveryAgentV5 | P2P DiscV5 peer discovery agent started and listening on 30321
+observer-1  | 2026-12-03 05:28:13.176+0000 | main | INFO  | DefaultP2PNetwork | Enode URL enode://a713f6a36964985812be02a189132fc46dbe135eed60e24253702e8e0fdbe33cfb87a2ad3079a13b3e6d4d95024b5118988476a2bed0811f550e685c3f9b91dd@127.0.0.1:30321
+observer-1  | 2026-12-03 05:28:13.177+0000 | main | INFO  | DefaultP2PNetwork | ENR URL enr:-Je4QJgQ4oy_i0dnuS7f6dhFXum0PmDstBSyJdKxEJB3A3knYNKPAOlUaMP6qs82JTqzCTumqMD_cGp_BzmaPRX1MvsBg2V0aMfGhK7g7d6AgmlkgnY0gmlwhH8AAAGJc2VjcDI1NmsxoQOnE_ajaWSYWBK-AqGJEy_Ebb4TXu1g4kJTcC6OD9vjPIN0Y3CCdnGDdWRwgnZx
+observer-1  | 2026-12-03 05:28:13.177+0000 | main | INFO  | DefaultP2PNetwork | Node address 0x73770375dc27f3b33cdb6f1c873118ed41f59271
+observer-1  | 2026-12-03 05:28:13.192+0000 | main | INFO  | NetworkRunner | Supported capabilities: [eth/68, eth/69, eth/70, eth/71], [istanbul/100], [snap/1]
+observer-1  | 2026-12-03 05:28:13.193+0000 | main | INFO  | DefaultSynchronizer | Starting synchronizer.
+observer-1  | 2026-12-03 05:28:13.194+0000 | main | INFO  | TransactionPoolFactory | Enabling transaction handling following initial sync
+observer-1  | 2026-12-03 05:28:13.197+0000 | main | INFO  | BftMiningCoordinator | Starting BFT mining coordinator following initial sync
+observer-1  | 2026-12-03 05:28:13.207+0000 | main | INFO  | FullSyncDownloader | Starting full sync.
+observer-1  | 2026-12-03 05:28:13.207+0000 | main | INFO  | FullSyncTargetManager | Unable to find sync target. Waiting for 5 peers minimum. Currently checking 0 peers for usefulness
+observer-1  | 2026-12-03 05:28:13.210+0000 | main | INFO  | Runner | Ethereum main loop is up.
+observer-1  | 2026-12-03 05:28:13.469+0000 | EthScheduler-Services-3 | INFO  | TransactionPoolFactory | Node out of sync, disabling transaction handling
+observer-1  | 2026-12-03 05:28:15.055+0000 | nioEventLoopGroup-3-7 | INFO  | BlockPropagationManager | Saved announced block for future import 11 (0x1b6da0f1c08d8d870204208ffa31def5fc0ba703276a2b5c6426b7f36610be91) - 1 saved block(s)
+observer-1  | 2026-12-03 05:28:15.056+0000 | nioEventLoopGroup-3-7 | INFO  | BlockPropagationManager | Retrieving parent 0xa42d02b7a0170fd995b6653eeabe29804eba7a8cf51ba57efea87577fb5ad057 of block 11 (0x1b6da0f1c08d8d870204208ffa31def5fc0ba703276a2b5c6426b7f36610be91)
+observer-1  | 2026-12-03 05:28:15.078+0000 | EthScheduler-Services-0 | INFO  | BlockPropagationManager | Saved announced block for future import 10 (0xa42d02b7a0170fd995b6653eeabe29804eba7a8cf51ba57efea87577fb5ad057) - 2 saved block(s)
+observer-1  | 2026-12-03 05:28:15.079+0000 | EthScheduler-Services-0 | INFO  | BlockPropagationManager | Retrieving parent 0x122ba64b0988a8454874b35c9c3890ecfc7799193c4d3b3feb55860ebd8edbba of block 10 (0xa42d02b7a0170fd995b6653eeabe29804eba7a8cf51ba57efea87577fb5ad057)
+observer-1  | 2026-12-03 05:28:15.083+0000 | EthScheduler-Services-3 | INFO  | BlockPropagationManager | Saved announced block for future import 9 (0x122ba64b0988a8454874b35c9c3890ecfc7799193c4d3b3feb55860ebd8edbba) - 3 saved block(s)
+observer-1  | 2026-12-03 05:28:15.083+0000 | EthScheduler-Services-3 | INFO  | BlockPropagationManager | Retrieving parent 0xdc475f76e8a00086ae1ab9faf2c3531bb64b1e367cab0973e87773897e0fff53 of block 9 (0x122ba64b0988a8454874b35c9c3890ecfc7799193c4d3b3feb55860ebd8edbba)
+observer-1  | 2026-12-03 05:28:15.086+0000 | EthScheduler-Services-0 | INFO  | BlockPropagationManager | Saved announced block for future import 8 (0xdc475f76e8a00086ae1ab9faf2c3531bb64b1e367cab0973e87773897e0fff53) - 4 saved block(s)
+observer-1  | 2026-12-03 05:28:15.086+0000 | EthScheduler-Services-0 | INFO  | BlockPropagationManager | Retrieving parent 0x798a35d2582bdcde8dd39493e3a1f9625b73c5a45fd4798d8a82ac64a0cc4cf4 of block 8 (0xdc475f76e8a00086ae1ab9faf2c3531bb64b1e367cab0973e87773897e0fff53)
+observer-1  | 2026-12-03 05:28:15.091+0000 | EthScheduler-Services-3 | INFO  | BlockPropagationManager | Saved announced block for future import 7 (0x798a35d2582bdcde8dd39493e3a1f9625b73c5a45fd4798d8a82ac64a0cc4cf4) - 5 saved block(s)
+observer-1  | 2026-12-03 05:28:15.091+0000 | EthScheduler-Services-3 | INFO  | BlockPropagationManager | Retrieving parent 0xfe12286e3ff7f65afcf053fb67c2645cc65651b69b536051f5d2504fef0ee8f5 of block 7 (0x798a35d2582bdcde8dd39493e3a1f9625b73c5a45fd4798d8a82ac64a0cc4cf4)
+observer-1  | 2026-12-03 05:28:15.102+0000 | EthScheduler-Services-0 | INFO  | BlockPropagationManager | Saved announced block for future import 6 (0xfe12286e3ff7f65afcf053fb67c2645cc65651b69b536051f5d2504fef0ee8f5) - 6 saved block(s)
+observer-1  | 2026-12-03 05:28:15.102+0000 | EthScheduler-Services-0 | INFO  | BlockPropagationManager | Retrieving parent 0xe0bf6ac843ca6173a4f595bf486660418994c677f65222a205128392cbcfd64e of block 6 (0xfe12286e3ff7f65afcf053fb67c2645cc65651b69b536051f5d2504fef0ee8f5)
+observer-1  | 2026-12-03 05:28:15.105+0000 | EthScheduler-Services-3 | INFO  | BlockPropagationManager | Saved announced block for future import 5 (0xe0bf6ac843ca6173a4f595bf486660418994c677f65222a205128392cbcfd64e) - 7 saved block(s)
+observer-1  | 2026-12-03 05:28:15.105+0000 | EthScheduler-Services-3 | INFO  | BlockPropagationManager | Retrieving parent 0xef77c57963ac10e087e095537699bc28e1d40ced7bf9efb3751ab064d569acdd of block 5 (0xe0bf6ac843ca6173a4f595bf486660418994c677f65222a205128392cbcfd64e)
+observer-1  | 2026-12-03 05:28:15.109+0000 | EthScheduler-Services-0 | INFO  | BlockPropagationManager | Saved announced block for future import 4 (0xef77c57963ac10e087e095537699bc28e1d40ced7bf9efb3751ab064d569acdd) - 8 saved block(s)
+observer-1  | 2026-12-03 05:28:15.109+0000 | EthScheduler-Services-0 | INFO  | BlockPropagationManager | Retrieving parent 0xd972a7a38c7211359d7741af30f8cc912da01009437893b494c22670a872e42b of block 4 (0xef77c57963ac10e087e095537699bc28e1d40ced7bf9efb3751ab064d569acdd)
+observer-1  | 2026-12-03 05:28:15.112+0000 | EthScheduler-Services-3 | INFO  | BlockPropagationManager | Saved announced block for future import 3 (0xd972a7a38c7211359d7741af30f8cc912da01009437893b494c22670a872e42b) - 9 saved block(s)
+observer-1  | 2026-12-03 05:28:15.112+0000 | EthScheduler-Services-3 | INFO  | BlockPropagationManager | Retrieving parent 0x4069c9bf2fd73b117e8930871df0d984ee934d1ec7c3f10a3397564a25a76b6a of block 3 (0xd972a7a38c7211359d7741af30f8cc912da01009437893b494c22670a872e42b)
+observer-1  | 2026-12-03 05:28:15.114+0000 | EthScheduler-Services-0 | INFO  | BlockPropagationManager | Saved announced block for future import 2 (0x4069c9bf2fd73b117e8930871df0d984ee934d1ec7c3f10a3397564a25a76b6a) - 10 saved block(s)
+observer-1  | 2026-12-03 05:28:15.114+0000 | EthScheduler-Services-0 | INFO  | BlockPropagationManager | Retrieving parent 0x4bbb7f2641c53a5d8e2104f890656fbbe8beccb5336a2fb0c186571aed576b14 of block 2 (0x4069c9bf2fd73b117e8930871df0d984ee934d1ec7c3f10a3397564a25a76b6a)
+observer-1  | 2026-12-03 05:28:15.151+0000 | EthScheduler-Workers-0 | INFO  | PersistBlockTask | Imported empty block #1 / 0 tx / 0 om / 0 (0.0%) gas / (0x4bbb7f2641c53a5d8e2104f890656fbbe8beccb5336a2fb0c186571aed576b14) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:28:15.154+0000 | EthScheduler-Workers-2 | INFO  | PersistBlockTask | Imported empty block #2 / 0 tx / 0 om / 0 (0.0%) gas / (0x4069c9bf2fd73b117e8930871df0d984ee934d1ec7c3f10a3397564a25a76b6a) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:28:15.154+0000 | EthScheduler-Workers-2 | INFO  | BlockPropagationManager | Imported 1 pending blocks: [2]
+observer-1  | 2026-12-03 05:28:15.157+0000 | EthScheduler-Workers-3 | INFO  | PersistBlockTask | Imported empty block #3 / 0 tx / 0 om / 0 (0.0%) gas / (0xd972a7a38c7211359d7741af30f8cc912da01009437893b494c22670a872e42b) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:28:15.158+0000 | EthScheduler-Workers-3 | INFO  | BlockPropagationManager | Imported 1 pending blocks: [3]
+observer-1  | 2026-12-03 05:28:15.204+0000 | EthScheduler-Workers-4 | INFO  | PersistBlockTask | Imported block #4 / 1 tx / 0 om / 371,788 (0.0%) gas / (0xef77c57963ac10e087e095537699bc28e1d40ced7bf9efb3751ab064d569acdd) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:28:15.204+0000 | EthScheduler-Workers-4 | INFO  | BlockPropagationManager | Imported 1 pending blocks: [4]
+observer-1  | 2026-12-03 05:28:15.213+0000 | EthScheduler-Workers-5 | INFO  | TransactionPoolFactory | Node is in sync, enabling transaction handling
+observer-1  | 2026-12-03 05:28:15.221+0000 | EthScheduler-Workers-5 | INFO  | PersistBlockTask | Imported block #5 / 1 tx / 0 om / 70,035 (0.0%) gas / (0xe0bf6ac843ca6173a4f595bf486660418994c677f65222a205128392cbcfd64e) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:28:15.222+0000 | EthScheduler-Workers-5 | INFO  | BlockPropagationManager | Imported 1 pending blocks: [5]
+observer-1  | 2026-12-03 05:28:15.231+0000 | EthScheduler-Workers-6 | INFO  | PersistBlockTask | Imported block #6 / 1 tx / 0 om / 50,913 (0.0%) gas / (0xfe12286e3ff7f65afcf053fb67c2645cc65651b69b536051f5d2504fef0ee8f5) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:28:15.231+0000 | EthScheduler-Workers-6 | INFO  | BlockPropagationManager | Imported 1 pending blocks: [6]
+observer-1  | 2026-12-03 05:28:15.235+0000 | EthScheduler-Workers-7 | INFO  | PersistBlockTask | Imported empty block #7 / 0 tx / 0 om / 0 (0.0%) gas / (0x798a35d2582bdcde8dd39493e3a1f9625b73c5a45fd4798d8a82ac64a0cc4cf4) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:28:15.236+0000 | EthScheduler-Workers-7 | INFO  | BlockPropagationManager | Imported 1 pending blocks: [7]
+observer-1  | 2026-12-03 05:28:15.240+0000 | EthScheduler-Workers-1 | INFO  | PersistBlockTask | Imported empty block #8 / 0 tx / 0 om / 0 (0.0%) gas / (0xdc475f76e8a00086ae1ab9faf2c3531bb64b1e367cab0973e87773897e0fff53) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:28:15.241+0000 | EthScheduler-Workers-1 | INFO  | BlockPropagationManager | Imported 1 pending blocks: [8]
+observer-1  | 2026-12-03 05:28:15.243+0000 | EthScheduler-Workers-0 | INFO  | PersistBlockTask | Imported empty block #9 / 0 tx / 0 om / 0 (0.0%) gas / (0x122ba64b0988a8454874b35c9c3890ecfc7799193c4d3b3feb55860ebd8edbba) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:28:15.244+0000 | EthScheduler-Workers-0 | INFO  | BlockPropagationManager | Imported 1 pending blocks: [9]
+observer-1  | 2026-12-03 05:28:15.246+0000 | EthScheduler-Workers-2 | INFO  | PersistBlockTask | Imported empty block #10 / 0 tx / 0 om / 0 (0.0%) gas / (0xa42d02b7a0170fd995b6653eeabe29804eba7a8cf51ba57efea87577fb5ad057) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:28:15.247+0000 | EthScheduler-Workers-2 | INFO  | BlockPropagationManager | Imported 1 pending blocks: [10]
+observer-1  | 2026-12-03 05:28:15.250+0000 | EthScheduler-Workers-3 | INFO  | PersistBlockTask | Imported empty block #11 / 0 tx / 0 om / 0 (0.0%) gas / (0x1b6da0f1c08d8d870204208ffa31def5fc0ba703276a2b5c6426b7f36610be91) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:28:15.251+0000 | EthScheduler-Workers-3 | INFO  | BlockPropagationManager | Imported 1 pending blocks: [11]
+observer-1  | 2026-12-03 05:28:17.046+0000 | EthScheduler-Workers-4 | INFO  | PersistBlockTask | Imported empty block #12 / 0 tx / 0 om / 0 (0.0%) gas / (0xebd38ca275e2646079c62347139c57251300fef057c1792d8c77936238dc7b98) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:28:19.048+0000 | EthScheduler-Workers-6 | INFO  | PersistBlockTask | Imported empty block #13 / 0 tx / 0 om / 0 (0.0%) gas / (0xe4ef35f437b75f4e34f86dda1c981880746fcf7adcc67553bf46d7e04e2f7d7a) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:28:21.058+0000 | EthScheduler-Workers-1 | INFO  | PersistBlockTask | Imported empty block #14 / 0 tx / 0 om / 0 (0.0%) gas / (0x4a5b18a2c46c71cbd9923111e4bf573777be773e16261b76c37569cc7cfa7e3a) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:28:23.052+0000 | EthScheduler-Workers-2 | INFO  | PersistBlockTask | Imported empty block #15 / 0 tx / 0 om / 0 (0.0%) gas / (0x65ca7941915f67b1241381aa3fbaf0b6fe4d791846fa01055bee036a3996d753) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:28:25.048+0000 | EthScheduler-Workers-5 | INFO  | PersistBlockTask | Imported empty block #16 / 0 tx / 0 om / 0 (0.0%) gas / (0xd26d7847abdd86fe42828a376aeafeb82934d7e8979ac8fb2bb8dba861b58db8) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:28:27.046+0000 | EthScheduler-Workers-7 | INFO  | PersistBlockTask | Imported empty block #17 / 0 tx / 0 om / 0 (0.0%) gas / (0x682a738c205846a83ee9259de40d89311ebfd8befff13f5cc2314f7ee611fc03) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:28:29.040+0000 | EthScheduler-Workers-0 | INFO  | PersistBlockTask | Imported empty block #18 / 0 tx / 0 om / 0 (0.0%) gas / (0x65ff009ac08233d3fc17cccd33369c1b97eadd7ca1c65e7938cecda40e42ebd9) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:28:31.052+0000 | EthScheduler-Workers-3 | INFO  | PersistBlockTask | Imported empty block #19 / 0 tx / 0 om / 0 (0.0%) gas / (0x7adab817eaed1ca873414cf19c1774926c000f4ffb34d65cf3425baa20618d10) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:28:33.041+0000 | EthScheduler-Workers-4 | INFO  | PersistBlockTask | Imported empty block #20 / 0 tx / 0 om / 0 (0.0%) gas / (0xdb0aa990c5bd795173ee3493eefa5c0a785b1ff4ae8b2ddf9cde90587e10f0a6) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:28:35.046+0000 | EthScheduler-Workers-6 | INFO  | PersistBlockTask | Imported empty block #21 / 0 tx / 0 om / 0 (0.0%) gas / (0x0fe47ae33fc222a527bf21c3e876c653e46c6a30d700acbedbf5ee8f29c14beb) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:28:37.040+0000 | EthScheduler-Workers-1 | INFO  | PersistBlockTask | Imported empty block #22 / 0 tx / 0 om / 0 (0.0%) gas / (0xe42cdec08f08cc11480aeed8aa35761125e2b8dc0273d74205254e197ab53dce) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:28:39.046+0000 | EthScheduler-Workers-2 | INFO  | PersistBlockTask | Imported empty block #23 / 0 tx / 0 om / 0 (0.0%) gas / (0x970bd042cc6f631e1a72d47e8f810f99e98eed95863deeeb2e048e9cd35f4910) in 0.000s. Peers: 3
+observer-1  | 2026-12-03 05:28:41.042+0000 | EthScheduler-Workers-5 | INFO  | PersistBlockTask | Imported empty block #24 / 0 tx / 0 om / 0 (0.0%) gas / (0xbdea723774cf2f70eb3e6c98772467c5da43ba8b1bd102e79da5af94e97ab919) in 0.000s. Peers: 3
+observer-1  | 2026-12-03 05:28:43.036+0000 | EthScheduler-Workers-7 | INFO  | PersistBlockTask | Imported empty block #25 / 0 tx / 0 om / 0 (0.0%) gas / (0xc53e87bd5eccda604c8a8d26b543d6acec130569970d69e3ed281a7fb3ab4bf0) in 0.000s. Peers: 3
+observer-1  | 2026-12-03 05:28:45.047+0000 | EthScheduler-Workers-0 | INFO  | PersistBlockTask | Imported empty block #26 / 0 tx / 0 om / 0 (0.0%) gas / (0x4ac0522b3280edbf46e90e8d61706560623c7175e76ccb41ba55f1744e8ca150) in 0.000s. Peers: 3
+observer-1  | 2026-12-03 05:28:47.038+0000 | EthScheduler-Workers-3 | INFO  | PersistBlockTask | Imported empty block #27 / 0 tx / 0 om / 0 (0.0%) gas / (0x7f589ba84bb2c0dc1d9b3a6d2dcca527f049c1be0d9c3110cc29e44034915056) in 0.000s. Peers: 3
+observer-1  | 2026-12-03 05:28:49.054+0000 | EthScheduler-Workers-4 | INFO  | PersistBlockTask | Imported empty block #28 / 0 tx / 0 om / 0 (0.0%) gas / (0x49350a65d906dc9b038fd356d0f3fd748c08b760642c0c8171f7d0eeac81a250) in 0.000s. Peers: 3
+observer-1  | 2026-12-03 05:28:51.044+0000 | EthScheduler-Workers-6 | INFO  | PersistBlockTask | Imported empty block #29 / 0 tx / 0 om / 0 (0.0%) gas / (0x22b295c3c7e8a2550bc49019a54d7d8bf40f8047d009debf80151f3866643b8a) in 0.000s. Peers: 3
+observer-1  | 2026-12-03 05:28:53.043+0000 | EthScheduler-Workers-1 | INFO  | PersistBlockTask | Imported empty block #30 / 0 tx / 0 om / 0 (0.0%) gas / (0x951777f0fca598747e3e533401de65554a7be48a4f831ec46960f2310e91ed12) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:28:55.040+0000 | EthScheduler-Workers-2 | INFO  | PersistBlockTask | Imported empty block #31 / 0 tx / 0 om / 0 (0.0%) gas / (0x808ce4ae6377ffe20b0f73131ee1f67dae1deefedfb9410599f712b5c63c4106) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:28:57.041+0000 | EthScheduler-Workers-5 | INFO  | PersistBlockTask | Imported empty block #32 / 0 tx / 0 om / 0 (0.0%) gas / (0xcf38880ee655306064dbd79c39cd25960ea714320a1979d8eefd31645acf2772) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:28:59.042+0000 | EthScheduler-Workers-7 | INFO  | PersistBlockTask | Imported empty block #33 / 0 tx / 0 om / 0 (0.0%) gas / (0x1796be137eee1dd6dc34c08f819f3a7a9fc29d2c0f28c16a33a3595170c11a2a) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:29:01.093+0000 | EthScheduler-Workers-4 | INFO  | PersistBlockTask | Imported block #34 / 1 tx / 0 om / 21,000 (0.0%) gas / (0xd266f9a0291b6e044ee39be0efa49de88db66c6099fc99f9d0df3a631755ed40) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:29:03.048+0000 | EthScheduler-Workers-6 | INFO  | PersistBlockTask | Imported empty block #35 / 0 tx / 0 om / 0 (0.0%) gas / (0x99a66541e2fb129f665c17b737f7ca13a4e41f7aa39586756a6f2d73532ffc6d) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:29:05.049+0000 | EthScheduler-Workers-1 | INFO  | PersistBlockTask | Imported empty block #36 / 0 tx / 0 om / 0 (0.0%) gas / (0x14c9b6a1b1a5910bb9b45336d0fcc05db952600e821a2d4557d69be3413855c3) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:29:07.059+0000 | EthScheduler-Workers-3 | INFO  | PersistBlockTask | Imported empty block #37 / 0 tx / 0 om / 0 (0.0%) gas / (0x4e2017043a410b26eb6f4ee688831201180d78948ab6fbdc1e64b99d1fea9a76) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:29:09.033+0000 | EthScheduler-Workers-5 | INFO  | PersistBlockTask | Imported empty block #38 / 0 tx / 0 om / 0 (0.0%) gas / (0x7060592fda51cb957fca44a0329b08cf6d18b6c873bb0e59a3982d03930e8d0d) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:29:11.034+0000 | EthScheduler-Workers-7 | INFO  | PersistBlockTask | Imported empty block #39 / 0 tx / 0 om / 0 (0.0%) gas / (0x2d2be1e7548bffa62322315e62e697884436ff342e1d958bda593e68cdba1b48) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:29:13.033+0000 | EthScheduler-Workers-0 | INFO  | PersistBlockTask | Imported empty block #40 / 0 tx / 0 om / 0 (0.0%) gas / (0xd390a17aa4107690abdf7a6dc6f16f8d3852b0f6ac6a2497a76196ddd88c93f3) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:29:15.041+0000 | EthScheduler-Workers-2 | INFO  | PersistBlockTask | Imported empty block #41 / 0 tx / 0 om / 0 (0.0%) gas / (0x139be7357b306be53c52f99a1f48816eaad4ef63c2170b7530ea9be175e79923) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:29:17.034+0000 | EthScheduler-Workers-4 | INFO  | PersistBlockTask | Imported empty block #42 / 0 tx / 0 om / 0 (0.0%) gas / (0xc5ca5666895f44e6dd4009fdde4192cea8e5c9a3b2c56aa47177ec3d77e7efdc) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:29:19.039+0000 | EthScheduler-Workers-6 | INFO  | PersistBlockTask | Imported empty block #43 / 0 tx / 0 om / 0 (0.0%) gas / (0xd671373c7adbfac01e7accdeb1dbadc900716dd5130598f081b96eb1d34a7b27) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:29:21.039+0000 | EthScheduler-Workers-1 | INFO  | PersistBlockTask | Imported empty block #44 / 0 tx / 0 om / 0 (0.0%) gas / (0x3bbc404da58e17ea243dcdfd9abf1e7e3658c8ffb4ee10d41852d997136ce40c) in 0.000s. Peers: 4
+observer-1  | 2026-12-03 05:29:23.032+0000 | EthScheduler-Workers-3 | INFO  | PersistBlockTask | Imported empty block #45 / 0 tx / 0 om / 0 (0.0%) gas / (0x15caef073dcb0c5b098645e67648eff218384e8652b5f74c4e00b75a9aba232b) in 0.000s. Peers: 4
