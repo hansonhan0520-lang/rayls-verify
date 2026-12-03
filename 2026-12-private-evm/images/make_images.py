@@ -10,26 +10,32 @@ import brandkit as bk
 
 LOGO = "/mnt/skills/plugins/rayls-rail-quest/assets/logo.png"
 HERE = os.path.dirname(os.path.abspath(__file__))
-RUNS = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(HERE, "..", "data", "run-*.json")))]
+ALL = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(HERE, "..", "data", "run-*.json")))]
+RUNS = [r for r in ALL if "T2b_allowlisted_late_joiner" in r["tests"]]  # runs of the current version (with the late joiner)
+EARLY = [r for r in ALL if r not in RUNS]
+for r in EARLY:  # earlier runs had every row except the late joiner; they must agree on those rows
+    assert all(RUNS[0]["visibility_matrix"][k] == v for k, v in r["visibility_matrix"].items())
 R = RUNS[0]
 same = all(r["visibility_matrix"] == R["visibility_matrix"] for r in RUNS)
 assert same, "runs disagree; do not draw a single table"
 M = R["visibility_matrix"]
-shared_seen = sum(all(R["tests"]["T1_shared"]["observers"][n]["sees"].values()) for n in ("bank-a", "bank-b", "bank-c", "operator"))
+shared_seen = sum(all(R["tests"]["T1_shared"]["observers"][n]["sees"].values()) for n in ("bank-a", "bank-b", "bank-c", "operator")) \
+    + all(R["tests"]["T2b_allowlisted_late_joiner"]["sees"].values())
 machines = sorted({r["env"]["machine"] for r in RUNS})
 versions = sorted({r["env"]["client_version"].split("/")[1] for r in RUNS})
 
 T = {
     "en": {"title": "What is a private EVM, and who offers one?",
            "sub": "Hyperledger Besu test network · who can read one 1,250.00 payment",
-           "cards": [(f"{shared_seen} of 4 nodes", ["on one shared private chain", "read the whole payment"], bk.YELLOW),
+           "cards": [(f"{shared_seen} of 5 nodes", ["on one shared chain read it,", "a late joiner included"], bk.YELLOW),
                      ("0 fields", ["visible to bank B when each", "bank ran its own ledger"], bk.YELLOW),
                      (f"{len(RUNS)} runs, 1 result", ["x64 and ARM64", f"{len(versions)} Besu versions"], bk.PURPLE)],
            "foot": "Test network on GitHub Actions, fresh test keys each run, no real money · 3 Dec 2026",
-           "mt": "Who can read bank A's payment?", "ms": f"{len(RUNS)} runs, identical results · Besu {', '.join(versions)}",
+           "mt": "Who can read bank A's payment?", "ms": f"{len(RUNS)} runs, same result · Besu {' and '.join(v.lstrip('v') for v in versions)} · x64, ARM64",
            "cols": ["exists", "sender", "to", "amount", "balance"],
            "groups": [("Public chain (control)", [("Anyone · Rayls testnet", "Anyone, Rayls public testnet (control)")]),
                       ("One shared private chain", [("Outsider node (not allowlisted)", "Outsider node, consortium chain"),
+                                                    ("Late joiner on the allowlist", "Allowlisted late joiner, consortium chain"),
                                                     ("Bank B's own node", "bank-b, consortium chain"),
                                                     ("Bank C's own node", "bank-c, consortium chain"),
                                                     ("Operator's node", "operator, consortium chain")]),
@@ -39,14 +45,15 @@ T = {
            "src": "rayls-verify · 2026-12-private-evm · experiment.py, data/run-*.json"},
     "zh": {"title": "私有 EVM 是什么，谁在提供？",
            "sub": "What is a private EVM blockchain, and who offers one?",
-           "cards": [(f"4 个节点里 {shared_seen} 个", ["在一条共享私有链上", "读到了这笔付款的全部内容"], bk.YELLOW),
+           "cards": [(f"{shared_seen} 个节点全部", ["在一条共享链上读到了付款，", "包括后来加入的节点"], bk.YELLOW),
                      ("0 项", ["每家银行各一条链时", "B 银行能读到的内容"], bk.YELLOW),
                      (f"{len(RUNS)} 次运行，结果一致", ["x64 和 ARM64", f"{len(versions)} 个 Besu 版本"], bk.PURPLE)],
            "foot": "GitHub Actions 上的测试网络，每次运行新生成测试密钥，不涉及真实资金 · 2026-12-03",
-           "mt": "谁能读到 A 银行这笔付款？", "ms": f"{len(RUNS)} 次运行结果完全一致 · Besu {', '.join(versions)}",
+           "mt": "谁能读到 A 银行这笔付款？", "ms": f"{len(RUNS)} 次运行结果一致 · Besu {' 和 '.join(v.lstrip('v') for v in versions)} · x64、ARM64",
            "cols": ["存在", "付款人", "收款人", "金额", "余额"],
            "groups": [("公链（对照组）", [("任何人 · Rayls 测试网", "Anyone, Rayls public testnet (control)")]),
                       ("一条共享的私有链", [("外部节点（不在白名单）", "Outsider node, consortium chain"),
+                                          ("后加入的节点（在白名单）", "Allowlisted late joiner, consortium chain"),
                                           ("B 银行自己的节点", "bank-b, consortium chain"),
                                           ("C 银行自己的节点", "bank-c, consortium chain"),
                                           ("运营方的节点", "operator, consortium chain")]),
@@ -73,24 +80,24 @@ def cover(lang):
 
 def matrix(lang):
     t = T[lang]
-    b, y = "", 420
+    b, y = "", 410
     cx = [560, 650, 740, 830, 920]
     for i, c in enumerate(t["cols"]):
         b += bk.text(cx[i], y, c, bk.GRAY, 20 if lang == "en" else 21, 700, "middle")
     y += 26
     for g, rows in t["groups"]:
-        y += 20
+        y += 16
         b += bk.text(90, y + 18, g, bk.PURPLE, 26, 800)
-        y += 32
+        y += 30
         for label, key in rows:
             sees = list(M[key].values()) + ([None] if len(M[key]) == 4 else [])
             hi = any(s for s in sees if s)
-            b += bk.rr(90, y, 900, 64, 14, bk.BOX, "#2E2E36", 1.5)
-            b += bk.text(118, y + 42, label, bk.WHITE, 25, 700)
+            b += bk.rr(90, y, 900, 58, 14, bk.BOX, "#2E2E36", 1.5)
+            b += bk.text(118, y + 39, label, bk.WHITE, 24, 700)
             for i, s in enumerate(sees):
                 mark, col = ("—", bk.DIM) if s is None else (("✓" if lang == "zh" else "Y"), bk.YELLOW) if s else ("×" if lang == "zh" else "n", bk.GRAY)
-                b += bk.text(cx[i], y + 43, mark, col, 30, 800, "middle")
-            y += 74
+                b += bk.text(cx[i], y + 40, mark, col, 28, 800, "middle")
+            y += 66
     bk.render_body(os.path.join(HERE, f"matrix-{lang}.png"), title=t["mt"], subtitle=t["ms"], body=b,
                    footnote=t["mfoot"], source=t["src"], logo_path=LOGO, title_size=52 if lang == "en" else 54)
     return y

@@ -19,7 +19,7 @@ A shared permissioned chain gives the first. Every validator has to execute ever
 
 ## Who offers a private EVM
 
-| Offering | How it is private | Can other members read your transactions? | Status |
+| Offering | How it is private | Can other members read your transactions? | Status (3 Dec 2026) |
 |---|---|---|---|
 | [Hyperledger Besu](https://docs.besu-eth.org/private-networks/concepts/permissioning) (open source, LF Decentralized Trust) | Node and account allowlists on a permissioned chain | Yes on a shared chain, measured below. Built-in private transactions (Tessera) were removed in [release 25.6.0](https://github.com/besu-eth/besu/releases/tag/25.6.0); app-layer privacy now comes from [Paladin](https://www.lfdecentralizedtrust.org/projects/paladin) | Live; docs updated 23 Nov 2026 |
 | [Avalanche L1](https://build.avax.network/docs/avalanche-l1s/evm-configuration/permissions) (Ava Labs) | Transaction AllowList and Deployer AllowList decide who can send and who can deploy | The allowlists control who can act; the permissions docs do not describe hiding data from validators | Live |
@@ -33,22 +33,24 @@ Canton Network often appears in the same lists, but its contracts are written in
 
 I built the two designs side by side with Hyperledger Besu and asked the same question of each: after bank A pays its client 1,250.00 in a tokenized deposit, what can everyone else read with ordinary JSON-RPC calls on their own node?
 
-**Setup.** Seven Besu nodes in Docker on a GitHub Actions runner, with new keys and accounts generated on every run ([`gen_network.py`](gen_network.py)):
+**Setup.** Eight Besu nodes in Docker on a GitHub Actions runner, with new keys and accounts generated on every run ([`gen_network.py`](gen_network.py)):
 
 - **One shared chain** (chain 7001): four QBFT validators run by bank A, bank B, bank C and an operator, with a node allowlist and an account allowlist.
 - **A ledger per bank** (chains 7101 and 7102): bank A and bank B each run their own one-validator chain. Bank A's RPC needs a login.
-- **An outsider node** with the shared chain's genesis file but not on its allowlist.
+- **Two late nodes** that join the shared chain after the payment, with the same genesis file and the same settings. The only difference is that the members' node allowlist includes the observer and not the outsider. That is the controlled variable.
 - **A public-chain control**: one fixed, already-public transfer on the Rayls testnet, [an unshield of 0.01 USDr](https://testnet-explorer.rayls.com/tx/0x74ea2ef5269beb130229d087b91a2f517815e2b0dd97d0bcf3901da377d12338?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan), read with no account and no login.
 
 The token is a 39-line Vyper contract with two decimals ([`contracts/DepositToken.vy`](contracts/DepositToken.vy)), so 1,250.00 is stored as 125000. The workflow recompiles it and checks it matches the committed artifact before every run.
 
-**Runs.** Three runs on 3 December 2026, all with identical results:
+**Runs.** Three runs of the full test on 3 December 2026, all with identical results:
 
 | Run | Machine | Besu | Log |
 |---|---|---|---|
-| [`run-2026-12-03T0345Z`](data/run-2026-12-03T0345Z.json) | x64 | 26.11.3 | [Actions run](https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/47030028621) |
-| [`run-2026-12-03T0348Z`](data/run-2026-12-03T0348Z.json) | ARM64 | 26.11.3 | [Actions run](https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/47030415611) |
-| [`run-2026-12-03T0351Z`](data/run-2026-12-03T0351Z.json) | x64 | 26.10.2 | [Actions run](https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/47030790914) |
+| [`run-2026-12-03T052733Z-x86_64`](data/run-2026-12-03T052733Z-x86_64.json) | x64 | 26.11.3 | [Actions run](https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/47042623191) |
+| [`run-2026-12-03T0523Z`](data/run-2026-12-03T0523Z.json) | ARM64 | 26.11.3 | [Actions run](https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/47042200791) |
+| [`run-2026-12-03T0524Z`](data/run-2026-12-03T0524Z.json) | x64 | 26.10.2 | [Actions run](https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/47042212250) |
+
+Four earlier runs the same day, before I added the late joiner, match these on every other row: [`0345Z`](data/run-2026-12-03T0345Z.json), [`0348Z`](data/run-2026-12-03T0348Z.json), [`0351Z`](data/run-2026-12-03T0351Z.json) and [`0516Z`](data/run-2026-12-03T0516Z.json), the last one started by hand from the Actions page.
 
 ![Who can read bank A's payment?](images/matrix-en.png)
 
@@ -56,6 +58,7 @@ The token is a 39-line Vyper contract with two decimals ([`contracts/DepositToke
 |---|---|---|---|---|---|---|
 | Anyone | Rayls public testnet (control) | yes | yes | yes | yes | not checked |
 | Outsider node, not allowlisted | One shared chain | no | no | no | no | no |
+| Late joiner on the allowlist | One shared chain | yes | yes | yes | yes | yes |
 | Bank B's own node | One shared chain | yes | yes | yes | yes | yes |
 | Bank C's own node | One shared chain | yes | yes | yes | yes | yes |
 | Operator's node | One shared chain | yes | yes | yes | yes | yes |
@@ -66,9 +69,9 @@ The token is a 39-line Vyper contract with two decimals ([`contracts/DepositToke
 
 **On one shared chain, every member reads everything.** Bank B, bank C and the operator each found the payment on their own node with `eth_getTransactionByHash`, decoded the sender, recipient and 125000 from the transaction input and the `Transfer` event, and read the client's balance of 125000 with `balanceOf`. They also read the same 125000 straight from contract storage with `eth_getStorageAt`, without the token's ABI. All four nodes reported the same block hash for the payment's block in every run: one ledger, held in full by every member.
 
-**The allowlists work at the door.** The outsider node had 0 peers and was still at block 0 after 45 seconds, while the shared chain was at block 32 or 33, and it could not find the payment. None of the four members listed it as a peer. A funded account that is not on the account allowlist was refused by bank A's node and by bank B's node with error -32007, "Sender account not authorized to send transactions"; an allowlisted account sending the same kind of transaction through bank C's node was accepted, so the refusal comes from the allowlist and not from a broken transaction.
+**The node allowlist decides who gets in, and getting in means getting the history.** Both late nodes started after the payment. After 45 seconds the outsider had 0 peers, was still at block 0 and could not find the payment, and none of the four members listed it as a peer. The observer, set up the same way but on the allowlist, had 4 peers, had caught up to the chain's head (block 33 to 35 depending on the run) and read the whole payment from block 6 or 7, which was mined before it existed. Since allowlist membership is the only difference between the two, it is what kept the outsider out, and admission came with the full past ledger. A funded account that is not on the account allowlist was refused by bank A's node and by bank B's node with error -32007, "Sender account not authorized to send transactions"; an allowlisted account sending the same kind of transaction through bank C's node was accepted, so the refusal comes from the allowlist and not from a broken transaction.
 
-**A ledger per bank keeps bank B out.** On the separate-ledger setup bank A made the same payment. Bank B's node returned `null` for the transaction hash and 0 bytes of code at the token's address. Calling bank A's RPC without a login returned HTTP 401. Bank B's node accepted an `admin_addPeer` request for bank A's node, but neither node had a peer 20 seconds later: bank A's node allowlists only itself and the two ledgers have different genesis files, and either alone stops the connection. Bank A, logged in, read the payment and the balance in full.
+**A ledger per bank keeps bank B out.** On the separate-ledger setup bank A made the same payment. Bank B's node returned `null` for the transaction hash and 0 bytes of code at the token's address. Calling bank A's RPC without a login returned HTTP 401. Bank B's node accepted an `admin_addPeer` request for bank A's node, but neither node had a peer 20 seconds later. Two things stand in the way: bank A's node allowlists only itself, and the two ledgers have different genesis files. This test does not separate the two. Bank A, logged in, read the payment and the balance in full.
 
 One detail that looks odd but is expected: the token has the same address on the shared chain and on bank A's ledger within a run, because the same deployer account deployed it with the same nonce. They are different contracts on different chains.
 
@@ -76,7 +79,7 @@ One detail that looks odd but is expected: the token has the same address on the
 
 ## What this means when choosing one
 
-A shared permissioned EVM is private from the public, not from its members. That is fine when members are meant to see each other's activity, such as one group's subsidiaries or a market where full transparency between participants is the rule. It is a problem when competing banks share the ledger. Besu's own documentation is direct about this: "Local permissioning affects your node but not the rest of the network", and if one member decides not to follow the rules, the other nodes "cannot prevent the bad actor from allowing access to the chain".
+A shared permissioned EVM is private from the public, not from its members, and that includes members admitted later, who receive the full history. That is fine when members are meant to see each other's activity, such as one group's subsidiaries or a market where full transparency between participants is the rule. It is a problem when competing banks share the ledger. Besu's own documentation is direct about this: "Local permissioning affects your node but not the rest of the network", and if one member decides not to follow the rules, the other nodes "cannot prevent the bad actor from allowing access to the chain".
 
 Separate ledgers keep data with its owner, but two banks still need to settle with each other. Each offering answers that differently:
 
@@ -95,7 +98,7 @@ So on Rayls the answer to "can other members read my payments?" is no for activi
 
 ## Five questions to ask before choosing a private EVM
 
-1. **Does every member's node hold my transactions?** Ask a peer to look up one of your transaction hashes on its own node. On a shared chain it will find it.
+1. **Does every member's node hold my transactions, and does a new member get my history?** Ask a peer to look up one of your transaction hashes on its own node. On a shared chain it will find it, and so will any node admitted later.
 2. **Is access enforced by the network or by each node's settings?** Local allowlists bind only the node that sets them.
 3. **Who holds view or decryption keys, and can they move money?** Look for keys that can read but not sign.
 4. **What leaves my ledger when I settle with another institution?** Content, metadata, proofs, or nothing.
@@ -109,8 +112,8 @@ So on Rayls the answer to "can other members read my payments?" is no for activi
 | File | What it does |
 |---|---|
 | [`gen_network.py`](gen_network.py) | Makes the three chains, new keys, allowlists and the login for bank A's ledger |
-| [`run.sh`](run.sh), [`docker-compose.yml`](docker-compose.yml) | Start the seven nodes, run the test, keep the last 200 lines of each node's log |
-| [`experiment.py`](experiment.py) | Tests T0 to T4; every cell of the result table comes from values saved per run in `data/` (JSON-RPC answers, and the explorer API for the public control) |
+| [`run.sh`](run.sh), [`docker-compose.yml`](docker-compose.yml) | Start the eight nodes, run the test, keep the last 200 lines of each node's log |
+| [`experiment.py`](experiment.py) | Tests T0 to T4 (T2 includes the late joiner); every cell of the result table comes from values saved per run in `data/` (JSON-RPC answers, and the explorer API for the public control) |
 | [`contracts/`](contracts) | The token source, its build script and the compiled artifact |
 | [`data/`](data), [`runs/`](runs) | One JSON file and one log per run, plus node logs |
 
@@ -119,6 +122,7 @@ So on Rayls the answer to "can other members read my payments?" is no for activi
 - A test network on a CI runner, not a production deployment. It shows what the protocol makes visible; real networks add their own access controls, monitoring and contracts.
 - Besu stands in for a shared permissioned EVM. Avalanche L1s and Prividium were not run.
 - I did not run Rayls Sovereign. Statements about Rayls come from its documentation, linked above.
+- The first four runs did not include the late joiner; I added it as a positive control for the outsider test.
 - Each run used one payment on one token. The result is a property of how a shared ledger works, so I would expect the same for other transaction types, but I tested only this one.
 
 ## Sources
