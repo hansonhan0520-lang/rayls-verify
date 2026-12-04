@@ -1,0 +1,35 @@
+portal fetch 2026-12-04T2111Z
+overview: http 200, 3155 bytes, sha256 679f4eef8f34e8ef, last-modified None
+   {"window":"30d","asOf":"2026-12-04T21:08:47.555Z","month":"Dec","current":{"privacyRevenue":0,"privacyTransactionRevenue":0,"privacyTransactionVolume":0,"privateEnygmaTransactions":0,"activePrivacyNodes":0,"publicTvl":1292938.9894342748,"publicTransactionVolume":10370683.385779345,"publicTransactionFees":1194.7716106549528,"publicAverageTransactionCost":0.003028321640685714,"publicAverageFinalitySeconds":1.2966811594202896,"publicTransactionCount":391987,"publicValidators":8,"validatorCountries":0,"rpcEndpoints":0,"publicTotalWallets":2430,"rlsPriceUsd":0.000924567397260274,"rlsFdvUsd":9182258.89041244,"rls24hVolumeUsd":503234.737263621,"circulatingSupply":2324149871.391173,"trueCirculatingSupply":2324149871.391173,"stakedRlsPercent":12.45313638432578,"rlsHolders":51278,"totalBurnedRls":68588923.1852805,"rlsTotalStaked":289429553.260475,"totalSupply":9931411076.81472,"usdrMarketCapUsd":24919.576446933504,"usdrHolders":1267},"previous":{"privacyRevenue":0,"privacyTransactionRevenue":0,"privacyTransactionVolume":0,"privateEnygmaTransactions":0,"activePrivacyNodes":0,"publicTvl":2948780.5478298552,"publicTransactionVolume":10009236.575394502,"publicTransactionFees":1044.1582368981994,"publicAverageTransactionCost":0.002511135637391443,"publicAverageFinalitySeconds":1.346385416666667,"publicTransactionCount":350934,"publicValidators":8,"validatorCountries":0,"rpcEndpoints":0,"publicTotalWallets":2103,"rlsPriceUsd":0.0021083765680473374,"rlsFdvUsd":20939154.402001932,"rls24hVolumeUsd":667907.3764705883,"circulatingSupply":2038655296.591173,"trueCirculatingSupply":2038655296.591173,"stakedRlsPercent":13.145174191212474,"rlsHolders":51220,"totalBurnedRls":68588923.1852805,"rlsTotalStaked":267984789.895289,"totalSupply":9931411076.81472,"usdrMarketCapUsd":25851.670128933503,"usdrHolders":1249},"changes":{"privacyRevenue":null,"privacyTransactionRevenue":null,"privacyTransactionVolume":null,"privateEnygmaTransactions":null,"activePrivacyNodes":null,"publicTvl":{"change":"-56.2%","direction":"down"},"publicTransactionVolume":{"change":"+3.6%","direction":"up"},"publicTransactionFees":{"change":"+14.4%","direction":"up"},"publicAverageTransactionCost":{"change":"+20.6%","direction":"up"},"publicAverageFinalitySeconds":{"change":"-3.7%","direction":"down"},"publicTransactionCount":{"change":"+11.7%","direction":"up"},"publicValidators":{"change":"+0.0%","direction":"up"},"validatorCountries":null,"rpcEndpoints":null,"publicTotalWallets":{"change":"+15.5%","direction":"up"},"rlsPriceUsd":{"change":"-56.1%","direction":"down"},"rlsFdvUsd":{"change":"-56.1%","direction":"down"},"rls24hVolumeUsd":{"change":"-24.7%","direction":"down"},"circulatingSupply":{"change":"+14.0%","direction":"up"},"trueCirculatingSupply":{"change":"+14.0%","direction":"up"},"stakedRlsPercent":{"change":"-5.3%","direction":"down"},"rlsHolders":{"change":"+0.1%","direction":"up"},"totalBurnedRls":{"change":"+0.0%","direction":"up"},"rlsTotalStaked":{"change":"+8.0%","direction":"up"},"to
+series: http 200, 46707 bytes, sha256 6265d7e4588c20f8, last-modified None
+composition_publicTvl: http 200, 70147 bytes, sha256 b62ede4b9c67380f, last-modified None
+metric_overrides: http 200, 1932 bytes, sha256 db6c67e0f51da572, last-modified Thu, 05 Nov 2026 09:52:50 GMT
+   [
+  { "metric": "privacyRevenue", "month": "2026-01", "value": 211000 },
+  { "metric": "privacyRevenue", "month": "2026-02", "value": 386000 },
+  { "metric": "privacyRevenue", "month": "2026-03", "value": 561000 },
+  { "metric": "privacyRevenue", "month": "2026-04", "value": 718800 },
+  { "metric": "privacyRevenue", "month": "2026-05", "value": 876600 },
+  { "metric": "privacyRevenue", "month": "2026-06", "value": 1042165 },
+  { "metric": "privacyRevenue", "month": "2026-07", "value": 1206865 },
+  { "metric": "privacyRevenue", "month": "2026-08", "value": 1371565 },
+  { "metric": "privacyRevenue", "month": "2026-09", "value": 1513065 },
+  { "metric": "privacyRevenue", "month": "2026-10", "value": 1638606 },
+  { "metric": "privacyTransactionRevenue", "month": "2026-01", "value": 12000 },
+  { "metric": "privacyTransactionRevenue", "month": "2026-02", "value": 24000 },
+  { "metric": "privacyTransactionRevenue", "month": "2026-03", "value": 36000 },
+  { "metric": "privacyTransactionRevenue", "month": "2026-04", "value": 48000 },
+  { "metric": "privacyTransactionRevenue", "month": "2026-05", "value": 60000 },
+  { "metric": "privacyTransactionRevenue", "month": "2026-06", "value": 72000 },
+  { "metric": "privacyTransactionRevenue", "month": "2026-07", "value": 84000 },
+  { "metric": "privacyTransactionRevenue", "month": "2026-08", "value": 96000 },
+  { "metric": "privacyTransactionRevenue", "month": "2026-09", "value": 108000 },
+  { "metric": "privacyTransactionRevenue", "month": "2026-10", "value": 120000 },
+  { "metric": "validatorCountries", "month": "2026-05", "value": 3 },
+  { "metric": "validatorCountries", "month": "2026-06", "value": 3 },
+  { "metric": "rpcEndpoints", "month": "2026-05", "value": 1 },
+  { "metric": "rpcEndpoints", "month": "2026-06", "value": 2 },
+  { "metric": "rpcEndpoints", "month": "2026-10", "value": 3 },
+  { "metric": "activePrivacyNodes", "month": "2026-06", "value": 4 }
+]
+
