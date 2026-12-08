@@ -1,0 +1,172 @@
+competitor-1  | Setting logging level to INFO
+competitor-1  | 2026-12-08 15:07:59.109+0000 | main | INFO  | Besu | Starting Besu
+competitor-1  | 2026-12-08 15:08:00.811+0000 | main | WARN  | Besu | --rpc-ws-host has been ignored because --rpc-ws-enabled was not defined on the command line.
+competitor-1  | 2026-12-08 15:08:00.876+0000 | main | WARN  | Besu | --graphql-http-host has been ignored because --graphql-http-enabled was not defined on the command line.
+competitor-1  | 2026-12-08 15:08:04.400+0000 | main | WARN  | Besu | --discovery-mode=BOTH but no ENR (enr:) bootnodes provided; DiscV5 will start with no bootstrap peers. Add ENR bootnodes for DiscV5 peer discovery.
+competitor-1  | 2026-12-08 15:08:04.401+0000 | main | INFO  | Besu | RPC HTTP JSON-RPC config: JsonRpcConfiguration{enabled=true, port=8542, host=0.0.0.0, corsAllowedDomains=[], hostsAllowlist=[*], rpcApis=[ETH, NET, WEB3, ADMIN, QBFT, TXPOOL, PERM], authenticationEnabled=false, authenticationCredentialsFile=null, authenticationPublicKeyFile=null, tlsConfiguration=Optional.empty, httpTimeoutSec=30, maxActiveConnections=80, maxBatchSize=1024}
+competitor-1  | 2026-12-08 15:08:04.416+0000 | main | INFO  | Besu | Bonsai cross-block cache enabled for BAL prefetch reading
+competitor-1  | 2026-12-08 15:08:04.428+0000 | main | WARN  | Besu | Forcing --bonsai-limit-trie-logs-enabled=false, since it cannot be enabled with --sync-mode=FULL and --data-storage-format=BONSAI.
+competitor-1  | 2026-12-08 15:08:04.517+0000 | main | INFO  | Besu | Connecting to 0 static nodes.
+competitor-1  | 2026-12-08 15:08:04.607+0000 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since we are on a zero basefee network
+competitor-1  | 2026-12-08 15:08:04.617+0000 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since min-gas-price is set to 0
+competitor-1  | 2026-12-08 15:08:04.619+0000 | main | WARN  | Besu | Forcing tx-pool-min-gas-price=0, since it cannot be greater than the value of min-gas-price
+competitor-1  | 2026-12-08 15:08:05.007+0000 | main | INFO  | Besu | 
+competitor-1  | ####################################################################################################
+competitor-1  | #                                                                                                  #
+competitor-1  | # Besu version 26.10.2                                                                             #
+competitor-1  | #                                                                                                  #
+competitor-1  | # Configuration:                                                                                   #
+competitor-1  | # Network: Custom genesis file                                                                     #
+competitor-1  | # /work/shared/genesis.json                                                                        #
+competitor-1  | # Network Id: 7001                                                                                 #
+competitor-1  | # Data storage: Bonsai                                                                             #
+competitor-1  | # RocksDB max open files: 5638 (derived from available resources)                                  #
+competitor-1  | # Sync mode: Full                                                                                  #
+competitor-1  | # Sync min peers: 5                                                                                #
+competitor-1  | # RPC HTTP APIs: ETH,NET,WEB3,ADMIN,QBFT,TXPOOL,PERM                                               #
+competitor-1  | # RPC HTTP port: 8542                                                                              #
+competitor-1  | # Using LAYERED transaction pool implementation                                                    #
+competitor-1  | # Using STACKED worldstate update mode                                                             #
+competitor-1  | # Opcode optimizations enabled                                                                     #
+competitor-1  | # Parallel transaction processing enabled                                                          #
+competitor-1  | # BAL pruning enabled (retained BALs: 457568)                                                      #
+competitor-1  | #                                                                                                  #
+competitor-1  | # Host:                                                                                            #
+competitor-1  | # Java: openjdk-java-25                                                                            #
+competitor-1  | # Maximum heap size: 3.90 GB                                                                       #
+competitor-1  | # OS: linux-x86_64                                                                                 #
+competitor-1  | # glibc: 2.39                                                                                      #
+competitor-1  | # jemalloc: 5.3.0-0-g54eaed1d8b56b1aa528be3bdd1877e59c56fa90c                                      #
+competitor-1  | # Total memory: 15.61 GB                                                                           #
+competitor-1  | # CPU cores: 4                                                                                     #
+competitor-1  | #                                                                                                  #
+competitor-1  | # Plugin Registration Summary:                                                                     #
+competitor-1  | # No plugins have been registered.                                                                 #
+competitor-1  | # TOTAL = 0 of 0 plugins successfully registered.                                                  #
+competitor-1  | #                                                                                                  #
+competitor-1  | ####################################################################################################
+competitor-1  | 2026-12-08 15:08:05.012+0000 | main | INFO  | Besu | Security Module: localfile
+competitor-1  | 2026-12-08 15:08:05.014+0000 | main | INFO  | VersionMetadata | Lookup version metadata file in data directory: /work/data/competitor
+competitor-1  | 2026-12-08 15:08:05.015+0000 | main | INFO  | VersionMetadata | Data directory /work/data/competitor does not exist - creating it
+competitor-1  | 2026-12-08 15:08:05.025+0000 | main | INFO  | VersionMetadata | No version data detected. Writing Besu version 26.10.2 to metadata file
+competitor-1  | 2026-12-08 15:08:05.351+0000 | main | INFO  | Besu | Using the native implementation of alt bn128
+competitor-1  | 2026-12-08 15:08:05.359+0000 | main | INFO  | Besu | Using the Java implementation of modexp
+competitor-1  | 2026-12-08 15:08:05.360+0000 | main | INFO  | Besu | Using the native implementation of the signature algorithm
+competitor-1  | 2026-12-08 15:08:05.369+0000 | main | INFO  | Besu | Using the native implementation of the blake2bf algorithm
+competitor-1  | 2026-12-08 15:08:06.024+0000 | main | INFO  | Besu | Using the native BoringSSL implementation of p256verify
+competitor-1  | 2026-12-08 15:08:06.486+0000 | main | WARN  | Besu | --discovery-mode=BOTH but no ENR (enr:) bootnodes provided; DiscV5 will start with no bootstrap peers. Add ENR bootnodes for DiscV5 peer discovery.
+competitor-1  | 2026-12-08 15:08:06.533+0000 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since we are on a zero basefee network
+competitor-1  | 2026-12-08 15:08:06.534+0000 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since min-gas-price is set to 0
+competitor-1  | 2026-12-08 15:08:06.541+0000 | main | WARN  | Besu | Forcing tx-pool-min-gas-price=0, since it cannot be greater than the value of min-gas-price
+competitor-1  | 2026-12-08 15:08:06.550+0000 | main | INFO  | KeyPairUtil | Attempting to load public key from /work/shared/keys/0x7ec6a5f585a772e4b5d9cf05148ede8748b05425/key
+competitor-1  | 2026-12-08 15:08:06.661+0000 | main | INFO  | KeyPairUtil | Loaded public key 0xc300e353ee16637bf1ba618145c50cc5390aa3b34a0c45ef4994d48439a9377bf1736a603a1a7768fb4f6d38b559b1d665ecb02dd8b5db7fa90e5bb7263163a1 from /work/shared/keys/0x7ec6a5f585a772e4b5d9cf05148ede8748b05425/key
+competitor-1  | 2026-12-08 15:08:07.602+0000 | main | INFO  | ProtocolScheduleBuilder | Protocol schedule created with milestones: [Shanghai:0]
+competitor-1  | 2026-12-08 15:08:07.614+0000 | main | INFO  | RocksDBKeyValueStorageFactory | No existing database at /work/data/competitor. Using default metadata for new db versionedStorageFormat=BaseVersionedStorageFormat{format=BONSAI, version=4}
+competitor-1  | 2026-12-08 15:08:08.637+0000 | main | INFO  | VersionedFlatDbCacheManager | Cache maintenance will trigger asynchronously after 1000 pending tasks
+competitor-1  | 2026-12-08 15:08:08.661+0000 | main | INFO  | FlatDbStrategyProvider | Flat db mode found FULL
+competitor-1  | 2026-12-08 15:08:08.667+0000 | main | INFO  | FlatDbStrategyProvider | DB mode with code stored using code hash enabled = true
+competitor-1  | 2026-12-08 15:08:08.716+0000 | main | INFO  | FlatDbStrategyProvider | Flat db mode found FULL
+competitor-1  | 2026-12-08 15:08:08.717+0000 | main | INFO  | FlatDbStrategyProvider | DB mode with code stored using code hash enabled = true
+competitor-1  | 2026-12-08 15:08:09.428+0000 | main | INFO  | BesuControllerBuilder | Adding ChainDataPruner to observe block added events
+competitor-1  | 2026-12-08 15:08:09.440+0000 | main | INFO  | BesuControllerBuilder | BAL pruning enabled | BALs retained: 457568 | Frequency: 256
+competitor-1  | 2026-12-08 15:08:09.567+0000 | main | INFO  | TransactionPoolFactory | Enabling transaction pool
+competitor-1  | 2026-12-08 15:08:09.696+0000 | main | INFO  | BesuControllerBuilder | QBFT is configured, creating initial sync for BFT
+competitor-1  | 2026-12-08 15:08:09.702+0000 | main | INFO  | BFTPivotSelectorFromPeers | Creating pivot block selector for BFT node
+competitor-1  | 2026-12-08 15:08:09.915+0000 | main | INFO  | RunnerBuilder | Resolved 3 bootnodes.
+competitor-1  | 2026-12-08 15:08:10.008+0000 | main | INFO  | RunnerBuilder | Detecting NAT service.
+competitor-1  | 2026-12-08 15:08:10.169+0000 | main | INFO  | CompositePeerDiscoveryAgentFactory | Peer discovery mode: BOTH (requested=BOTH, V4=true, V5=true)
+competitor-1  | 2026-12-08 15:08:11.066+0000 | main | INFO  | Runner | Starting external services ... 
+competitor-1  | 2026-12-08 15:08:11.084+0000 | main | INFO  | JsonRpcHttpService | Starting JSON-RPC service on 0.0.0.0:8542
+competitor-1  | 2026-12-08 15:08:11.733+0000 | vert.x-eventloop-thread-1 | INFO  | JsonRpcHttpService | JSON-RPC service started and listening on 0.0.0.0:8542
+competitor-1  | 2026-12-08 15:08:11.745+0000 | main | INFO  | AutoTransactionLogBloomCachingService | Starting auto transaction log bloom caching service.
+competitor-1  | 2026-12-08 15:08:11.751+0000 | main | INFO  | LogBloomCacheMetadata | Lookup cache metadata file in data directory: /work/data/competitor/caches
+competitor-1  | 2026-12-08 15:08:11.797+0000 | main | INFO  | Runner | Starting Ethereum main loop ... 
+competitor-1  | 2026-12-08 15:08:11.801+0000 | main | INFO  | NatService | No NAT environment detected so no service could be started
+competitor-1  | 2026-12-08 15:08:11.801+0000 | main | INFO  | NetworkRunner | Starting Network.
+competitor-1  | 2026-12-08 15:08:11.828+0000 | nioEventLoopGroup-2-1 | INFO  | RlpxAgent | P2P RLPx agent started and listening on /[0:0:0:0:0:0:0:0]:30302.
+competitor-1  | 2026-12-08 15:08:11.833+0000 | main | INFO  | CompositePeerDiscoveryAgent | Starting discovery on shared UDP socket (V4 + V5)
+competitor-1  | 2026-12-08 15:08:11.884+0000 | disc-shared-eventloop | INFO  | PeerDiscoveryAgentV4 | Starting peer discovery agent on host=0.0.0.0, port=30302. IPv6 available.
+competitor-1  | 2026-12-08 15:08:12.009+0000 | disc-shared-eventloop | INFO  | NodeRecordManager | Writing node record to disk. NodeRecord{seq=1, publicKey=0x03c300e353ee16637bf1ba618145c50cc5390aa3b34a0c45ef4994d48439a9377b, udpAddress=Optional[/127.0.0.1:30302], tcpAddress=Optional[/127.0.0.1:30302], quicAddress=Optional.empty, udp6Address=Optional.empty, tcp6Address=Optional.empty, quic6Address=Optional.empty, asBase64=-Je4QLJGo0rQwYbr7REj81t2o6ddO6YuEMtYIGWreT5Ek9WaPepvempxI9PckzmWHP2A1Tw84Aqtgfv6CVaPoS_M7qUBg2V0aMfGhAjbSJGAgmlkgnY0gmlwhH8AAAGJc2VjcDI1NmsxoQPDAONT7hZje_G6YYFFxQzFOQqjs0oMRe9JlNSEOak3e4N0Y3CCdl6DdWRwgnZe, nodeId=0xfa3c9d37a81610d27eade4b57ec6a5f585a772e4b5d9cf05148ede8748b05425, customFields={tcp=30302, udp=30302, eth=[[0x08db4891, 0x]], id=V4, ip=0x7f000001, secp256k1=0x03c300e353ee16637bf1ba618145c50cc5390aa3b34a0c45ef4994d48439a9377b}}
+competitor-1  | 2026-12-08 15:08:12.153+0000 | disc-shared-eventloop | INFO  | PeerDiscoveryAgentV4 | P2P peer discovery agent started and listening on /0.0.0.0:30302
+competitor-1  | 2026-12-08 15:08:12.164+0000 | disc-shared-eventloop | INFO  | PeerDiscoveryAgentV5 | Starting DiscV5 peer discovery agent ...
+competitor-1  | 2026-12-08 15:08:12.667+0000 | disc-shared-eventloop | INFO  | NettyDiscoveryClientImpl | UDP discovery client started
+competitor-1  | 2026-12-08 15:08:12.687+0000 | disc-shared-eventloop | INFO  | PeerDiscoveryAgentV5 | P2P DiscV5 peer discovery agent started and listening on 30302
+competitor-1  | 2026-12-08 15:08:12.697+0000 | main | INFO  | DefaultP2PNetwork | Enode URL enode://c300e353ee16637bf1ba618145c50cc5390aa3b34a0c45ef4994d48439a9377bf1736a603a1a7768fb4f6d38b559b1d665ecb02dd8b5db7fa90e5bb7263163a1@127.0.0.1:30302
+competitor-1  | 2026-12-08 15:08:12.701+0000 | main | INFO  | DefaultP2PNetwork | ENR URL enr:-Je4QLJGo0rQwYbr7REj81t2o6ddO6YuEMtYIGWreT5Ek9WaPepvempxI9PckzmWHP2A1Tw84Aqtgfv6CVaPoS_M7qUBg2V0aMfGhAjbSJGAgmlkgnY0gmlwhH8AAAGJc2VjcDI1NmsxoQPDAONT7hZje_G6YYFFxQzFOQqjs0oMRe9JlNSEOak3e4N0Y3CCdl6DdWRwgnZe
+competitor-1  | 2026-12-08 15:08:12.701+0000 | main | INFO  | DefaultP2PNetwork | Node address 0x7ec6a5f585a772e4b5d9cf05148ede8748b05425
+competitor-1  | 2026-12-08 15:08:12.779+0000 | main | INFO  | NetworkRunner | Supported capabilities: [eth/68, eth/69, eth/70, eth/71], [istanbul/100], [snap/1]
+competitor-1  | 2026-12-08 15:08:12.784+0000 | main | INFO  | DefaultSynchronizer | Starting synchronizer.
+competitor-1  | 2026-12-08 15:08:12.796+0000 | main | INFO  | TransactionPoolFactory | Enabling transaction handling following initial sync
+competitor-1  | 2026-12-08 15:08:12.845+0000 | main | INFO  | BftMiningCoordinator | Starting BFT mining coordinator following initial sync
+competitor-1  | 2026-12-08 15:08:12.934+0000 | main | INFO  | FullSyncDownloader | Starting full sync.
+competitor-1  | 2026-12-08 15:08:12.938+0000 | main | INFO  | FullSyncTargetManager | Unable to find sync target. Waiting for 5 peers minimum. Currently checking 0 peers for usefulness
+competitor-1  | 2026-12-08 15:08:12.977+0000 | main | INFO  | Runner | Ethereum main loop is up.
+competitor-1  | 2026-12-08 15:08:17.307+0000 | BftProcessorExecutor-QBFT-0 | INFO  | QbftRound | Importing proposed block to chain. round=ConsensusRoundIdentifier{Sequence=1, Round=1}, hash=0x5239d8a4fecd68f70699bbaaee0464f27a457c976847fc514aacec2119a9b2a6
+competitor-1  | 2026-12-08 15:08:17.518+0000 | EthScheduler-Services-2 | INFO  | QbftBesuControllerBuilder | Produced #1  (5239d.....9b2a6)|    0 tx | 0 pending | 0 (0.0%) gas in 0.506s | Timing(started at 2026-12-08T15:08:17.004326377Z, duplicateWorldState=5ms, preTxsSelection=6ms, txsSelection=13ms, selectedTxsEvaluation=0ms, blockAssembled=7ms, blockImported=472ms)
+competitor-1  | 2026-12-08 15:08:17.941+0000 | EthScheduler-Timer-0 | INFO  | FullSyncTargetManager | Unable to find sync target. Waiting for 5 peers minimum. Currently checking 3 peers for usefulness
+competitor-1  | 2026-12-08 15:08:19.128+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported empty block #2 / 0 tx / 0 pending / 0 (0.0%) gas / (0x8eacc7ef0eb30b29478c64ac899a8b730901422e1bf65dec58cb82270bc31f73)
+competitor-1  | 2026-12-08 15:08:21.126+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported empty block #3 / 0 tx / 0 pending / 0 (0.0%) gas / (0x99fd0a10eb6d4db6a325667469814a7d6ccca6b4d59a6d2ebf4e5c1237b17141)
+competitor-1  | 2026-12-08 15:08:23.086+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported empty block #4 / 0 tx / 0 pending / 0 (0.0%) gas / (0x72f32f4a7c0d183717792782e9507c0dbfe25a356f290a49af6cddf3a95fc375)
+competitor-1  | 2026-12-08 15:08:25.291+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #5  (3697b.....18fe0)|    1 tx | 0 pending | 371,776 (0.0%) gas in 0.288s | Timing(started at 2026-12-08T15:08:25.001691174Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=37ms, selectedTxsEvaluation=27ms, blockAssembled=7ms, blockImported=243ms)
+competitor-1  | 2026-12-08 15:08:27.151+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported block       #6 / 1 tx / 0 pending / 70,035 (0.0%) gas / (0xcbb0f98779185910dbcdf1c97bf0e301fa9c289ad558bd2dd22341a8cb8cb6f0)
+competitor-1  | 2026-12-08 15:08:29.129+0000 | EthScheduler-Services-2 | INFO  | QbftBesuControllerBuilder | Imported block       #7 / 1 tx / 0 pending / 50,913 (0.0%) gas / (0xe91dd30b5c484772854eed619f4dc8997db4a39dce7d437d427baab11a015fb2)
+competitor-1  | 2026-12-08 15:08:31.120+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported block       #8 / 1 tx / 0 pending / 50,913 (0.0%) gas / (0x1151205f1abbcdb9d0895a85a241039ed1ba35b5ecf3eb310c817065c4512f87)
+competitor-1  | 2026-12-08 15:08:31.128+0000 | EthScheduler-Workers-4 | INFO  | PersistBlockTask | Block 8 (0x1151205f1abbcdb9d0895a85a241039ed1ba35b5ecf3eb310c817065c4512f87) is already imported
+competitor-1  | 2026-12-08 15:08:33.063+0000 | EthScheduler-Services-2 | INFO  | QbftBesuControllerBuilder | Produced #9  (9c2c5.....c4fe5)|    0 tx | 0 pending | 0 (0.0%) gas in 0.062s | Timing(started at 2026-12-08T15:08:33.001163234Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=0ms, selectedTxsEvaluation=0ms, blockAssembled=0ms, blockImported=61ms)
+competitor-1  | 2026-12-08 15:08:35.079+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported empty block #10 / 0 tx / 0 pending / 0 (0.0%) gas / (0x1a919f12a7d4d9c71e018262f675f804092438abe139e531f5837e276cd91225)
+competitor-1  | 2026-12-08 15:08:35.081+0000 | EthScheduler-Workers-0 | INFO  | PersistBlockTask | Block 10 (0x1a919f12a7d4d9c71e018262f675f804092438abe139e531f5837e276cd91225) is already imported
+competitor-1  | 2026-12-08 15:08:37.051+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported empty block #11 / 0 tx / 0 pending / 0 (0.0%) gas / (0xff101557adcce17c147fad1f87ca7fb3448498bfdaf7dd20ba20c54dab3e2556)
+competitor-1  | 2026-12-08 15:08:39.090+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported empty block #12 / 0 tx / 0 pending / 0 (0.0%) gas / (0xef7cd10f4d5e83fa5b990441f5d9e9a1dca792577fde8e25269093fcb4b54e0f)
+competitor-1  | 2026-12-08 15:08:41.119+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Produced #13  (57cc0.....95c3d)|    0 tx | 0 pending | 0 (0.0%) gas in 0.114s | Timing(started at 2026-12-08T15:08:41.002736907Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=4ms, selectedTxsEvaluation=0ms, blockAssembled=0ms, blockImported=109ms)
+competitor-1  | 2026-12-08 15:08:41.116+0000 | EthScheduler-Workers-6 | INFO  | PersistBlockTask | Imported empty block #13 / 0 tx / 0 om / 0 (0.0%) gas / (0x57cc092414bb8eaf0807bf6e1c956a203fad4e1ebdb8ad2b4ee9a1410a995c3d) in 0.000s. Peers: 3
+competitor-1  | 2026-12-08 15:08:43.055+0000 | EthScheduler-Services-2 | INFO  | QbftBesuControllerBuilder | Imported empty block #14 / 0 tx / 0 pending / 0 (0.0%) gas / (0xdfe869401c1d7a2d0531692d85d651851c6c40373b2dbcf25ef669f763726626)
+competitor-1  | 2026-12-08 15:08:45.074+0000 | EthScheduler-Workers-2 | INFO  | PersistBlockTask | Imported empty block #15 / 0 tx / 0 om / 0 (0.0%) gas / (0xbac320d19b5cf5955c32c74491d0730877528215e8a5d7de59a80918ef9b73d4) in 0.000s. Peers: 3
+competitor-1  | 2026-12-08 15:08:47.090+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported empty block #16 / 0 tx / 0 pending / 0 (0.0%) gas / (0x8e44e81904d6d32e2d190e1b6f4c696f702c4a540c3eeae2f5fcee5c20fe0aee)
+competitor-1  | 2026-12-08 15:08:49.063+0000 | EthScheduler-Services-2 | INFO  | QbftBesuControllerBuilder | Produced #17  (5eff4.....b5895)|    0 tx | 0 pending | 0 (0.0%) gas in 0.061s | Timing(started at 2026-12-08T15:08:49.001634223Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=0ms, selectedTxsEvaluation=0ms, blockAssembled=0ms, blockImported=60ms)
+competitor-1  | 2026-12-08 15:08:51.086+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported empty block #18 / 0 tx / 0 pending / 0 (0.0%) gas / (0xb9853d0513a556e75a4f43f23ae14b8421f057ed3e33a293bd8f9ce53eb880c7)
+competitor-1  | 2026-12-08 15:08:53.038+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported empty block #19 / 0 tx / 0 pending / 0 (0.0%) gas / (0x09c43a702f7e15b5a9ff4704272e6fb9998429cec3011101e38cef9e04039669)
+competitor-1  | 2026-12-08 15:08:55.036+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported empty block #20 / 0 tx / 0 pending / 0 (0.0%) gas / (0xa46bc93d7b34cc4dad013cb8d073d7cb42f8f6d2087b76c53edc5f1a55a637e1)
+competitor-1  | 2026-12-08 15:08:57.033+0000 | EthScheduler-Services-2 | INFO  | QbftBesuControllerBuilder | Produced #21  (0f91f.....22418)|    0 tx | 0 pending | 0 (0.0%) gas in 0.031s | Timing(started at 2026-12-08T15:08:57.000676760Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=0ms, selectedTxsEvaluation=0ms, blockAssembled=0ms, blockImported=30ms)
+competitor-1  | 2026-12-08 15:08:59.030+0000 | EthScheduler-Services-2 | INFO  | QbftBesuControllerBuilder | Imported empty block #22 / 0 tx / 0 pending / 0 (0.0%) gas / (0xa521e8781cd30a4965cdce9d0778961f84a9abb07a78e81dcfd9f63631d56903)
+competitor-1  | 2026-12-08 15:09:01.031+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported empty block #23 / 0 tx / 0 pending / 0 (0.0%) gas / (0x63dce13236bcc8970efa95a53be5b97000421cf624143d0972a25b0330073b0b)
+competitor-1  | 2026-12-08 15:09:01.031+0000 | EthScheduler-Workers-5 | INFO  | PersistBlockTask | Block 23 (0x63dce13236bcc8970efa95a53be5b97000421cf624143d0972a25b0330073b0b) is already imported
+competitor-1  | 2026-12-08 15:09:03.042+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported empty block #24 / 0 tx / 0 pending / 0 (0.0%) gas / (0xbdc3cf5e78597b17f309cb4522a2051c2493f8dee12b9dd1fe6cbf4cf557a17a)
+competitor-1  | 2026-12-08 15:09:05.039+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Produced #25  (ab367.....39a55)|    0 tx | 0 pending | 0 (0.0%) gas in 0.035s | Timing(started at 2026-12-08T15:09:05.001359467Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=0ms, selectedTxsEvaluation=0ms, blockAssembled=0ms, blockImported=34ms)
+competitor-1  | 2026-12-08 15:09:07.038+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported empty block #26 / 0 tx / 0 pending / 0 (0.0%) gas / (0xdf94df88b0f2a2a95653d671568ea7776666b3d2cbf602764ee73d74c151d29b)
+competitor-1  | 2026-12-08 15:09:09.031+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported empty block #27 / 0 tx / 0 pending / 0 (0.0%) gas / (0xd42e5b71ad12c1999c521c46d4f39e073fed830f918aad18f53ad4a5937e6217)
+competitor-1  | 2026-12-08 15:09:11.041+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported empty block #28 / 0 tx / 0 pending / 0 (0.0%) gas / (0x02b3e50c98e145689f057e59cfd13f34bd7a282d95e73fe991c8c6ab3773d09e)
+competitor-1  | 2026-12-08 15:09:11.041+0000 | EthScheduler-Workers-0 | INFO  | PersistBlockTask | Imported empty block #28 / 0 tx / 0 om / 0 (0.0%) gas / (0x02b3e50c98e145689f057e59cfd13f34bd7a282d95e73fe991c8c6ab3773d09e) in 0.000s. Peers: 2
+competitor-1  | 2026-12-08 15:09:13.045+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #29  (7f281.....8e8c3)|    0 tx | 0 pending | 0 (0.0%) gas in 0.043s | Timing(started at 2026-12-08T15:09:13.000861187Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=0ms, selectedTxsEvaluation=0ms, blockAssembled=0ms, blockImported=42ms)
+competitor-1  | 2026-12-08 15:09:15.029+0000 | EthScheduler-Workers-1 | INFO  | PersistBlockTask | Block 30 (0xe30bbd042830d3c14d9d65c5dc0e1ffccbbf64ad05b734881051bcab7bb557fa) is already imported
+competitor-1  | 2026-12-08 15:09:15.030+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported empty block #30 / 0 tx / 0 pending / 0 (0.0%) gas / (0xe30bbd042830d3c14d9d65c5dc0e1ffccbbf64ad05b734881051bcab7bb557fa)
+competitor-1  | 2026-12-08 15:09:17.035+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported empty block #31 / 0 tx / 0 pending / 0 (0.0%) gas / (0x5d0e59c535e750bc3567d69690406b8e4b84bbe067359fc7907db74ddf864db8)
+competitor-1  | 2026-12-08 15:09:19.044+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported empty block #32 / 0 tx / 0 pending / 0 (0.0%) gas / (0x8ec6b927560371ba7db1cbc85e3cf1532da20a6aef714b0ecc6042a9f7ce330f)
+competitor-1  | 2026-12-08 15:09:21.023+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #33  (f8372.....76744)|    0 tx | 0 pending | 0 (0.0%) gas in 0.020s | Timing(started at 2026-12-08T15:09:21.001306459Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=0ms, selectedTxsEvaluation=0ms, blockAssembled=0ms, blockImported=19ms)
+competitor-1  | 2026-12-08 15:09:23.030+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported empty block #34 / 0 tx / 0 pending / 0 (0.0%) gas / (0x3d1b77f32ceb11cc2e6e199258493c9bd59c62cf5b5adc391c8e7c868bdb3123)
+competitor-1  | 2026-12-08 15:09:25.034+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported empty block #35 / 0 tx / 0 pending / 0 (0.0%) gas / (0xa16afe6dbbf4ef6f1e019846e7d8539ed687c96b9a5b5730e8d50200f324cd9d)
+competitor-1  | 2026-12-08 15:09:27.036+0000 | EthScheduler-Services-2 | INFO  | QbftBesuControllerBuilder | Imported empty block #36 / 0 tx / 0 pending / 0 (0.0%) gas / (0x328c1b812bf674340d68b5594f245082bfbf4cebfb9d067dfb3a4d25fb119f0a)
+competitor-1  | 2026-12-08 15:09:29.021+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #37  (e8d7b.....17ea6)|    0 tx | 0 pending | 0 (0.0%) gas in 0.019s | Timing(started at 2026-12-08T15:09:29.001113194Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=0ms, selectedTxsEvaluation=0ms, blockAssembled=0ms, blockImported=18ms)
+competitor-1  | 2026-12-08 15:09:31.034+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported empty block #38 / 0 tx / 0 pending / 0 (0.0%) gas / (0x546e739b6a25e01d8edc23e9155bda8c91a22131038259c580dd06703eaed407)
+competitor-1  | 2026-12-08 15:09:31.035+0000 | EthScheduler-Workers-3 | INFO  | PersistBlockTask | Block 38 (0x546e739b6a25e01d8edc23e9155bda8c91a22131038259c580dd06703eaed407) is already imported
+competitor-1  | 2026-12-08 15:09:33.038+0000 | EthScheduler-Workers-4 | INFO  | PersistBlockTask | Imported empty block #39 / 0 tx / 0 om / 0 (0.0%) gas / (0xe7ebfac287073c51004f1f597a64edce864b75490c42864e42d101cbc5a83264) in 0.000s. Peers: 3
+competitor-1  | 2026-12-08 15:09:35.040+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported empty block #40 / 0 tx / 0 pending / 0 (0.0%) gas / (0xfce1e259748cd73c58c1d3a94a6e60ebbe25977b811d88d371f332099bdc06c0)
+competitor-1  | 2026-12-08 15:09:37.029+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #41  (6b91f.....2f156)|    0 tx | 0 pending | 0 (0.0%) gas in 0.024s | Timing(started at 2026-12-08T15:09:37.000646893Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=0ms, selectedTxsEvaluation=0ms, blockAssembled=0ms, blockImported=23ms)
+competitor-1  | 2026-12-08 15:09:39.025+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported empty block #42 / 0 tx / 0 pending / 0 (0.0%) gas / (0xfe706f3f9376345b5c3c23f2919deeaee2a20a7a89aceb01ede1be06fcdb9cf1)
+competitor-1  | 2026-12-08 15:09:41.029+0000 | EthScheduler-Services-3 | INFO  | QbftBesuControllerBuilder | Imported empty block #43 / 0 tx / 0 pending / 0 (0.0%) gas / (0x7e9edd3585c759843f1ce0e915e53d0fe56cb6ed1fc4ab2411ec1ea9ce6afe8b)
+competitor-1  | 2026-12-08 15:09:43.024+0000 | EthScheduler-Services-3 | INFO  | QbftBesuControllerBuilder | Imported empty block #44 / 0 tx / 0 pending / 0 (0.0%) gas / (0x9e55fadb7d38e09fa4ac625db4cc040a637a2c6498dc089eea605f2e309a5763)
+competitor-1  | 2026-12-08 15:09:45.030+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #45  (1931b.....b25d3)|    0 tx | 0 pending | 0 (0.0%) gas in 0.029s | Timing(started at 2026-12-08T15:09:45.000769347Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=0ms, selectedTxsEvaluation=0ms, blockAssembled=0ms, blockImported=28ms)
+competitor-1  | 2026-12-08 15:09:47.028+0000 | EthScheduler-Workers-7 | INFO  | PersistBlockTask | Block 46 (0xcbd41d948f84955587a945df02d603be38dceff361dc8ae7ed2e865baa8c8fb1) is already imported
+competitor-1  | 2026-12-08 15:09:47.028+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported empty block #46 / 0 tx / 0 pending / 0 (0.0%) gas / (0xcbd41d948f84955587a945df02d603be38dceff361dc8ae7ed2e865baa8c8fb1)
+competitor-1  | 2026-12-08 15:09:49.030+0000 | EthScheduler-Services-2 | INFO  | QbftBesuControllerBuilder | Imported empty block #47 / 0 tx / 0 pending / 0 (0.0%) gas / (0x66eeb67d1d35edf6cabba912563aee5e3add67a3a8a093fbd101f431ac258f10)
+competitor-1  | 2026-12-08 15:09:51.024+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported empty block #48 / 0 tx / 0 pending / 0 (0.0%) gas / (0xa6c17746a7db3d129da46cc108a005dc1361ebeae20525a9dbc05d06cabd9f27)
+competitor-1  | 2026-12-08 15:09:53.032+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Produced #49  (f581d.....66ce9)|    0 tx | 0 pending | 0 (0.0%) gas in 0.031s | Timing(started at 2026-12-08T15:09:53.001199506Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=0ms, selectedTxsEvaluation=0ms, blockAssembled=0ms, blockImported=30ms)
+competitor-1  | 2026-12-08 15:09:55.028+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported empty block #50 / 0 tx / 0 pending / 0 (0.0%) gas / (0xbd56a180f4dbbfb9f6a37964ca13b54d18b463795b00e871d9ec054879f42c17)
+competitor-1  | 2026-12-08 15:09:57.035+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported empty block #51 / 0 tx / 0 pending / 0 (0.0%) gas / (0x1a3394aa6a3f341525eb9aa49296cd3996738db490b94ad9a26814cb8f77a912)
+competitor-1  | 2026-12-08 15:09:59.033+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Imported empty block #52 / 0 tx / 0 pending / 0 (0.0%) gas / (0x4b81d218149304aadb5e7fabde057c5eb6b44ba4301ec43c401825e870f0824f)
+competitor-1  | 2026-12-08 15:10:01.023+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #53  (f66be.....4ebba)|    0 tx | 0 pending | 0 (0.0%) gas in 0.021s | Timing(started at 2026-12-08T15:10:01.001372085Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=0ms, selectedTxsEvaluation=0ms, blockAssembled=0ms, blockImported=21ms)
+competitor-1  | 2026-12-08 15:10:03.030+0000 | EthScheduler-Services-3 | INFO  | QbftBesuControllerBuilder | Imported empty block #54 / 0 tx / 0 pending / 0 (0.0%) gas / (0xda8f8720929ae3261264c13ffe11b420d756f3283f55e7b7b88b8877f4c36876)
+competitor-1  | 2026-12-08 15:10:05.038+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported empty block #55 / 0 tx / 0 pending / 0 (0.0%) gas / (0xd7eb29e80c9460e5151d9fca0a9a57cecc1251e835f62cd1780348736f9e07a5)
+competitor-1  | 2026-12-08 15:10:07.051+0000 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Imported empty block #56 / 0 tx / 0 pending / 0 (0.0%) gas / (0x6e211d2c2b2d6deccab44061f974a3870cd0b05a2d92e8b0cd8682752c88c6b7)
+competitor-1  | 2026-12-08 15:10:09.042+0000 | EthScheduler-Services-1 | INFO  | QbftBesuControllerBuilder | Produced #57  (e95d9.....97f59)|    0 tx | 0 pending | 0 (0.0%) gas in 0.039s | Timing(started at 2026-12-08T15:10:09.000984881Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=0ms, selectedTxsEvaluation=0ms, blockAssembled=0ms, blockImported=38ms)
+competitor-1  | 2026-12-08 15:10:11.042+0000 | EthScheduler-Services-3 | INFO  | QbftBesuControllerBuilder | Imported empty block #58 / 0 tx / 0 pending / 0 (0.0%) gas / (0x080eb45408d8d523af1dc80d589a6d2512fc2df722b68d51a6d7325ef4ae7dee)
+competitor-1  | 2026-12-08 15:10:13.035+0000 | EthScheduler-Services-3 | INFO  | QbftBesuControllerBuilder | Imported empty block #59 / 0 tx / 0 pending / 0 (0.0%) gas / (0xb6e52767da19d0ec7deeb63e68f689053491873910196dba5ba63a6f90dd57c5)
