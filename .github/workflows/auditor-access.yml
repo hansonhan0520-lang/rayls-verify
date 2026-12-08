@@ -1,0 +1,55 @@
+name: auditor-access
+# Auditor-access experiment (2026-12-auditor-access). Anyone can rerun it: Actions -> auditor-access -> Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      besu_version:
+        description: Hyperledger Besu image tag
+        default: "26.11.3"
+      canton_version:
+        description: Canton open-source release
+        default: "3.6.3"
+      runner:
+        description: Runner (ubuntu-24.04 = x64, ubuntu-24.04-arm = ARM64)
+        default: ubuntu-24.04
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ${{ inputs.runner || 'ubuntu-24.04' }}
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: 2026-12-auditor-access
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - run: pip install --quiet web3==7.16.0 vyper==0.4.3
+      - name: Rebuild the token contract and check it matches the committed artifact
+        run: python3 contracts/build_contract.py && git diff --exit-code contracts/DepositToken.json
+      - name: Download Canton open source ${{ inputs.canton_version }} from its GitHub release
+        run: |
+          V=${{ inputs.canton_version }}
+          curl -sSfL -o /tmp/canton.tgz "https://github.com/digital-asset/canton/releases/download/v$V/canton-open-source-$V.tar.gz"
+          echo "CANTON_SHA256=$(sha256sum /tmp/canton.tgz | cut -d' ' -f1)" >> "$GITHUB_ENV"
+          mkdir -p /tmp/canton && tar xzf /tmp/canton.tgz -C /tmp/canton --strip-components=1
+      - name: Run the experiment (Canton with 4 participant nodes, then 7 Besu nodes in Docker, fresh keys)
+        env:
+          MODE: docker
+          BESU_VERSION: ${{ inputs.besu_version }}
+          CANTON_HOME: /tmp/canton
+        run: ./run.sh
+      - name: Commit data and logs
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A data runs || true
+          git commit -m "auditor-access run $(date -u +%Y-%m-%dT%H:%MZ) by ${GITHUB_TRIGGERING_ACTOR}" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

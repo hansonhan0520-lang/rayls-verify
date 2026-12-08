@@ -1,0 +1,193 @@
+{
+ "compiler": "vyper 0.4.3+commit.bff19ea2",
+ "evm_version": "shanghai",
+ "source_sha256": "707d04961c58e75e3d2069b4c710fb920467fc88f3d710a5520e6eb8d975afe6",
+ "abi": [
+  {
+   "name": "Transfer",
+   "inputs": [
+    {
+     "name": "sender",
+     "type": "address",
+     "indexed": true
+    },
+    {
+     "name": "receiver",
+     "type": "address",
+     "indexed": true
+    },
+    {
+     "name": "amount",
+     "type": "uint256",
+     "indexed": false
+    }
+   ],
+   "anonymous": false,
+   "type": "event"
+  },
+  {
+   "stateMutability": "nonpayable",
+   "type": "function",
+   "name": "mint",
+   "inputs": [
+    {
+     "name": "_to",
+     "type": "address"
+    },
+    {
+     "name": "_amount",
+     "type": "uint256"
+    }
+   ],
+   "outputs": []
+  },
+  {
+   "stateMutability": "nonpayable",
+   "type": "function",
+   "name": "transfer",
+   "inputs": [
+    {
+     "name": "_to",
+     "type": "address"
+    },
+    {
+     "name": "_amount",
+     "type": "uint256"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "",
+     "type": "bool"
+    }
+   ]
+  },
+  {
+   "stateMutability": "view",
+   "type": "function",
+   "name": "balanceOf",
+   "inputs": [
+    {
+     "name": "arg0",
+     "type": "address"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint256"
+    }
+   ]
+  },
+  {
+   "stateMutability": "view",
+   "type": "function",
+   "name": "totalSupply",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint256"
+    }
+   ]
+  },
+  {
+   "stateMutability": "view",
+   "type": "function",
+   "name": "issuer",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "address"
+    }
+   ]
+  },
+  {
+   "stateMutability": "view",
+   "type": "function",
+   "name": "name",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "string"
+    }
+   ]
+  },
+  {
+   "stateMutability": "view",
+   "type": "function",
+   "name": "symbol",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "string"
+    }
+   ]
+  },
+  {
+   "stateMutability": "view",
+   "type": "function",
+   "name": "decimals",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint8"
+    }
+   ]
+  },
+  {
+   "stateMutability": "nonpayable",
+   "type": "constructor",
+   "inputs": [
+    {
+     "name": "_name",
+     "type": "string"
+    },
+    {
+     "name": "_symbol",
+     "type": "string"
+    }
+   ],
+   "outputs": []
+  }
+ ],
+ "bytecode": "0x346100b45760206104345f395f51602081610434015f395f51602881116100b45750604881610434016040395060206104545f395f51602081610434015f395f51600881116100b457506028816104340160a039506020604051015f81601f0160051c600381116100b457801561008a57905b8060051b604001518160040155600101818118610072575b50505060a05160075560c0516008556002600955336003556103466100b861000039610346610000f35b5f80fd5f3560e01c6002600a820660011b61033201601e395f51565b6340c10f19811861012c5760443610341761032e576004358060a01c61032e576040526003543318156100bf5760208060c052600b6060527f6f6e6c792069737375657200000000000000000000000000000000000000000060805260608160c00181518152602082015160208201528051806020830101601f825f03163682375050601f19601f8251602001011690509050810190506308c379a060a0528060040160bcfd5b60016040516020525f5260405f20805460243580820182811061032e579050905081555060025460243580820182811061032e57905090506002556040515f7fddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef60243560605260206060a3005b63a9059cbb811861032a5760443610341761032e576004358060a01c61032e576040526001336020525f5260405f20805460243580820382811161032e579050905081555060016040516020525f5260405f20805460243580820182811061032e5790509050815550604051337fddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef60243560605260206060a3600160605260206060f35b6370a08231811861020b5760243610341761032e576004358060a01c61032e5760405260016040516020525f5260405f205460605260206060f35b63313ce567811861032a573461032e5760095460405260206040f35b6318160ddd8118610243573461032e5760025460405260206040f35b6395d89b41811861032a573461032e5760208060405280604001600754815260085460208201528051806020830101601f825f03163682375050601f19601f825160200101169050810190506040f35b631d143848811861032a573461032e5760035460405260206040f35b6306fdde03811861032a573461032e57602080604052806040016020600454015f81601f0160051c6003811161032e5780156102fe57905b80600401548160051b8501526001018181186102e7575b5050508051806020830101601f825f03163682375050601f19601f825160200101169050810190506040f35b5f5ffd5b5f80fd032a01d00293032a032a0227032a0018032a02af85582030710b7392c8c40e47d36fd746793b5120ea1afd48c6348035060a7a6d4b6b19190346811400a1657679706572830004030036",
+ "storage_layout": {
+  "storage_layout": {
+   "balanceOf": {
+    "type": "HashMap[address, uint256]",
+    "n_slots": 1,
+    "slot": 1
+   },
+   "totalSupply": {
+    "type": "uint256",
+    "n_slots": 1,
+    "slot": 2
+   },
+   "issuer": {
+    "type": "address",
+    "n_slots": 1,
+    "slot": 3
+   },
+   "name": {
+    "type": "String[40]",
+    "n_slots": 3,
+    "slot": 4
+   },
+   "symbol": {
+    "type": "String[8]",
+    "n_slots": 2,
+    "slot": 7
+   },
+   "decimals": {
+    "type": "uint8",
+    "n_slots": 1,
+    "slot": 9
+   }
+  }
+ }
+}

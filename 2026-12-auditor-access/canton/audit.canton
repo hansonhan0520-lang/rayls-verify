@@ -1,0 +1,63 @@
+// Canton part of the auditor-access experiment: per-payment audit visibility on a 4-node Canton network.
+def out(k: String, v: Any): Unit = println("RESULT\t" + k + "\t" + v)
+
+nodes.local.start()
+bootstrap.synchronizer_local()
+participants.local.foreach(_.synchronizers.connect_local(sequencer1, alias = "da"))
+participants.all.dars.upload(sys.props.getOrElse("dar", "dars/CantonExamples.dar"))
+
+val companyA   = company.parties.enable("CompanyA")
+val auditorP   = auditor.parties.enable("Auditor")
+val competitorB = competitor.parties.enable("CompetitorB")
+val supplier1  = suppliers.parties.enable("Supplier1")
+val supplier2  = suppliers.parties.enable("Supplier2")
+val pkg = company.packages.find_by_module("Iou").head
+out("iou_package", pkg.packageId)
+
+def iou(owner: com.digitalasset.canton.topology.PartyId, value: Double, viewers: List[com.digitalasset.canton.topology.PartyId]) =
+  ledger_api_utils.create(pkg.packageId, "Iou", "Iou",
+    Map("payer" -> companyA, "owner" -> owner, "amount" -> Map("value" -> value, "currency" -> "USD"), "viewers" -> viewers))
+
+// P1: in audit scope (auditor listed as viewer). P2: same kind of payment, auditor not listed.
+company.ledger_api.commands.submit(Seq(companyA), Seq(iou(supplier1, 1250.0, List(auditorP))))
+company.ledger_api.commands.submit(Seq(companyA), Seq(iou(supplier2, 800.0, List())))
+utils.retry_until_true { suppliers.ledger_api.state.acs.of_party(supplier2).nonEmpty && suppliers.ledger_api.state.acs.of_party(supplier1).nonEmpty }
+Thread.sleep(3000)
+
+def show(who: String, entries: Seq[com.digitalasset.canton.admin.api.client.commands.LedgerApiTypeWrappers.WrappedContractEntry]): Unit = {
+  out(who + ".count", entries.size)
+  entries.foreach { e =>
+    val a = e.arguments
+    out(who + ".contract", Seq(e.templateId.entityName, a.get("owner").map(_.toString.takeWhile(_ != ':')).getOrElse(""), a.get("amount.value").getOrElse(""), a.get("amount.currency").getOrElse(""), e.contractId.take(16)).mkString("|"))
+  }
+}
+show("company_node.CompanyA", company.ledger_api.state.acs.of_party(companyA))
+show("auditor_node.all", auditor.ledger_api.state.acs.of_all())
+show("competitor_node.all", competitor.ledger_api.state.acs.of_all())
+show("supplier_node.Supplier1", suppliers.ledger_api.state.acs.of_party(supplier1))
+show("supplier_node.Supplier2", suppliers.ledger_api.state.acs.of_party(supplier2))
+
+val p1 = company.ledger_api.state.acs.of_party(companyA).find(_.arguments.get("amount.value").exists(_.toString.startsWith("1250"))).get.contractId
+
+def attempt(label: String)(f: => Any): Unit = {
+  println("ATTEMPT-BEGIN\t" + label)
+  val r: String = try { f; "accepted" } catch { case e: Throwable => "rejected: " + e.getClass.getSimpleName }
+  out("attempt." + label, r)
+  println("ATTEMPT-END\t" + label)
+}
+// the auditor can read P1; can it change it?
+attempt("auditor_transfers_p1_to_itself") {
+  auditor.ledger_api.commands.submit(Seq(auditorP), Seq(ledger_api_utils.exercise(pkg.packageId, "Iou", "Iou", "Transfer", Map("newOwner" -> auditorP), p1)))
+}
+attempt("auditor_archives_p1") {
+  auditor.ledger_api.commands.submit(Seq(auditorP), Seq(ledger_api_utils.exercise(pkg.packageId, "Iou", "Iou", "Archive", Map(), p1)))
+}
+// the competitor learns P1's contract id somehow; can its node act on or look up the payment?
+attempt("competitor_uses_p1_contract_id") {
+  competitor.ledger_api.commands.submit(Seq(competitorB), Seq(ledger_api_utils.exercise(pkg.packageId, "Iou", "Iou", "Share", Map("viewer" -> competitorB), p1)))
+}
+// after the attempts: P1 still active and unchanged for the company and the auditor
+show("after.company_node.CompanyA", company.ledger_api.state.acs.of_party(companyA))
+show("after.auditor_node.all", auditor.ledger_api.state.acs.of_all())
+show("after.competitor_node.all", competitor.ledger_api.state.acs.of_all())
+out("done", "ok")
