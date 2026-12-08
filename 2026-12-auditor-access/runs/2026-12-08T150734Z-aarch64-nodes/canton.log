@@ -1,0 +1,76 @@
+RESULT	iou_package	e80f40c5abb00fac863668babd78b8d24de1807487d95fdbb0d33855eda1c3c7
+RESULT	company_node.CompanyA.count	2
+RESULT	company_node.CompanyA.contract	Iou|Supplier1|1250.0000000000|USD|00fbcf8a89f11318
+RESULT	company_node.CompanyA.contract	Iou|Supplier2|800.0000000000|USD|004522307e5e12fc
+RESULT	auditor_node.all.count	1
+RESULT	auditor_node.all.contract	Iou|Supplier1|1250.0000000000|USD|00fbcf8a89f11318
+RESULT	competitor_node.all.count	0
+RESULT	supplier_node.Supplier1.count	1
+RESULT	supplier_node.Supplier1.contract	Iou|Supplier1|1250.0000000000|USD|00fbcf8a89f11318
+RESULT	supplier_node.Supplier2.count	1
+RESULT	supplier_node.Supplier2.contract	Iou|Supplier2|800.0000000000|USD|004522307e5e12fc
+ATTEMPT-BEGIN	auditor_transfers_p1_to_itself
+2026-12-08 15:07:29,667 [main] ERROR c.d.c.c.CantonConsoleEnvironment - Request failed for auditor.
+  GrpcClientError: INVALID_ARGUMENT/DAML_AUTHORIZATION_ERROR(8,3f6d3925): Interpretation error: Error: node NodeId(0) (e80f40c5abb00fac863668babd78b8d24de1807487d95fdbb0d33855eda1c3c7:Iou:Iou) requires authorizers Supplier1::1220a6f2e88cf50358c4c3297fc4deb88890a944827c3f5bb45b61f9f9ddade164e9, but only Auditor::1220419e95c7617614fd03c263842e37f43e78025efee8a67a2b75b1d0d71b45903e were given
+  Request: SubmitAndWaitTransaction(actAs = Auditor::1220419e95c7..., readAs = Seq(), commandId = '', workflowId = '', submissionId = '', deduplicationPeriod = None(), commands = ...)
+  DecodedCantonError(
+  code = 'DAML_AUTHORIZATION_ERROR',
+  category = InvalidIndependentOfSystemState,
+  cause = "Interpretation error: Error: node NodeId(0) (e80f40c5abb00fac863668babd78b8d24de1807487d95fdbb0d33855eda1c3c7:Iou:Iou) requires authorizers Supplier1::1220a6f2e88cf50358c4c3297fc4deb88890a944827c3f5bb45b61f9f9ddade164e9, but only Auditor::1220419e95c7617614fd03c263842e37f43e78025efee8a67a2b75b1d0d71b45903e were given",
+  correlationId = '3f6d3925-71b4-40ad-b5d0-dbda302f5e9a',
+  traceId = '2ef36bfca84520c81be6cfc43de2510c',
+  context = Seq(
+    'participant=>'auditor'',
+    'definite_answer=>false',
+    'commands=>{readAs: [], deduplicationPeriod: {duration: 'PT168H'}, submittedAt: '2026-12-08T15:07:29.546194Z', submissionId: '3f6d3925-71b4-40ad-b5d0-dbda302f5e9a', actAs: ['Auditor::1220419e95c7617614fd03c263842e37f43e78025efee8a67a2b75b1d0d71b45903e'], commandId: '32a2f567-cbb5-4024-a826-2e758d553fa1', userId: 'CantonConsole', workflowId: }'
+  )
+)
+  Command BaseLedgerApiAdministration$ledger_api$commands$.submit invoked from audit.canton:50
+RESULT	attempt.auditor_transfers_p1_to_itself	rejected: CommandFailure
+ATTEMPT-END	auditor_transfers_p1_to_itself
+ATTEMPT-BEGIN	auditor_archives_p1
+2026-12-08 15:07:29,685 [main] ERROR c.d.c.c.CantonConsoleEnvironment - Request failed for auditor.
+  GrpcClientError: INVALID_ARGUMENT/DAML_AUTHORIZATION_ERROR(8,4ffa1b1a): Interpretation error: Error: node NodeId(0) (e80f40c5abb00fac863668babd78b8d24de1807487d95fdbb0d33855eda1c3c7:Iou:Iou) requires authorizers CompanyA::12202be08ac2805124bb2d24025b94ee841acfaa5cbe57fd2c0cfd13eabd517cb0a8, but only Auditor::1220419e95c7617614fd03c263842e37f43e78025efee8a67a2b75b1d0d71b45903e were given
+  Request: SubmitAndWaitTransaction(actAs = Auditor::1220419e95c7..., readAs = Seq(), commandId = '', workflowId = '', submissionId = '', deduplicationPeriod = None(), commands = ...)
+  DecodedCantonError(
+  code = 'DAML_AUTHORIZATION_ERROR',
+  category = InvalidIndependentOfSystemState,
+  cause = "Interpretation error: Error: node NodeId(0) (e80f40c5abb00fac863668babd78b8d24de1807487d95fdbb0d33855eda1c3c7:Iou:Iou) requires authorizers CompanyA::12202be08ac2805124bb2d24025b94ee841acfaa5cbe57fd2c0cfd13eabd517cb0a8, but only Auditor::1220419e95c7617614fd03c263842e37f43e78025efee8a67a2b75b1d0d71b45903e were given",
+  correlationId = '4ffa1b1a-4910-4597-9019-25a72b3b4aae',
+  traceId = 'b9b432e5ebcb94e7c3177ecaf614f431',
+  context = Seq(
+    'participant=>'auditor'',
+    'definite_answer=>false',
+    'commands=>{readAs: [], deduplicationPeriod: {duration: 'PT168H'}, submittedAt: '2026-12-08T15:07:29.672227Z', submissionId: '4ffa1b1a-4910-4597-9019-25a72b3b4aae', actAs: ['Auditor::1220419e95c7617614fd03c263842e37f43e78025efee8a67a2b75b1d0d71b45903e'], commandId: '0be1988a-ffef-4ada-9a6e-50b4cf7f9257', userId: 'CantonConsole', workflowId: }'
+  )
+)
+  Command BaseLedgerApiAdministration$ledger_api$commands$.submit invoked from audit.canton:53
+RESULT	attempt.auditor_archives_p1	rejected: CommandFailure
+ATTEMPT-END	auditor_archives_p1
+ATTEMPT-BEGIN	competitor_uses_p1_contract_id
+2026-12-08 15:07:30,141 [main] ERROR c.d.c.c.CantonConsoleEnvironment - Request failed for competitor.
+  GrpcRequestRefusedByServer: NOT_FOUND/CONTRACT_NOT_FOUND(11,8e1eddb3): Contract could not be found with id 00fbcf8a89f11318bc2d3b555727a6438133997ce0705e101ea8dd2850850851c3ca12122018cdc86dbdfbf34eaa47c2443854f095ed088db30b10d4ee8aa2ae6575e2a5f2
+  Request: SubmitAndWaitTransaction(actAs = CompetitorB::1220c2a3f512..., readAs = Seq(), commandId = '', workflowId = '', submissionId = '', deduplicationPeriod = None(), commands = ...)
+  DecodedCantonError(
+  code = 'CONTRACT_NOT_FOUND',
+  category = InvalidGivenCurrentSystemStateResourceMissing,
+  cause = "Contract could not be found with id 00fbcf8a89f11318bc2d3b555727a6438133997ce0705e101ea8dd2850850851c3ca12122018cdc86dbdfbf34eaa47c2443854f095ed088db30b10d4ee8aa2ae6575e2a5f2",
+  correlationId = '8e1eddb3-ce36-4744-8a97-99ea1b8ad856',
+  traceId = '3987b319d9827ae5e1522a1a37781590',
+  context = Seq(
+    'participant=>'competitor'',
+    'definite_answer=>false',
+    'commands=>{readAs: [], deduplicationPeriod: {duration: 'PT168H'}, submittedAt: '2026-12-08T15:07:29.690481Z', submissionId: '8e1eddb3-ce36-4744-8a97-99ea1b8ad856', actAs: ['CompetitorB::1220c2a3f512ee73a8250e1870196d206b2aafe61f66b005bb25522a26fda7fdbeac'], commandId: 'e027d94d-0b0f-436e-ae11-ea4b8dc54678', userId: 'CantonConsole', workflowId: }'
+  ),
+  resources = 'CONTRACT_ID=>00fbcf8a89f11318bc2d3b555727a6438133997ce0705e101ea8dd2850850851c3ca12122018cdc86dbdfbf34eaa47c2443854f095ed088db30b10d4ee8aa2ae6575e2a5f2'
+)
+  Command BaseLedgerApiAdministration$ledger_api$commands$.submit invoked from audit.canton:57
+RESULT	attempt.competitor_uses_p1_contract_id	rejected: CommandFailure
+ATTEMPT-END	competitor_uses_p1_contract_id
+RESULT	after.company_node.CompanyA.count	2
+RESULT	after.company_node.CompanyA.contract	Iou|Supplier1|1250.0000000000|USD|00fbcf8a89f11318
+RESULT	after.company_node.CompanyA.contract	Iou|Supplier2|800.0000000000|USD|004522307e5e12fc
+RESULT	after.auditor_node.all.count	1
+RESULT	after.auditor_node.all.contract	Iou|Supplier1|1250.0000000000|USD|00fbcf8a89f11318
+RESULT	after.competitor_node.all.count	0
+RESULT	done	ok
