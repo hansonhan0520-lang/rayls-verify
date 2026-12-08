@@ -1,0 +1,101 @@
+competitor-node-1  | Setting logging level to INFO
+competitor-node-1  | 2026-12-08 15:08:12.833+0000 | main | INFO  | Besu | Starting Besu
+competitor-node-1  | 2026-12-08 15:08:13.189+0000 | main | WARN  | Besu | --rpc-ws-host has been ignored because --rpc-ws-enabled was not defined on the command line.
+competitor-node-1  | 2026-12-08 15:08:13.196+0000 | main | WARN  | Besu | --graphql-http-host has been ignored because --graphql-http-enabled was not defined on the command line.
+competitor-node-1  | 2026-12-08 15:08:14.200+0000 | main | INFO  | Besu | RPC HTTP JSON-RPC config: JsonRpcConfiguration{enabled=true, port=8562, host=0.0.0.0, corsAllowedDomains=[], hostsAllowlist=[*], rpcApis=[ETH, NET, WEB3, ADMIN, QBFT, TXPOOL], authenticationEnabled=false, authenticationCredentialsFile=null, authenticationPublicKeyFile=null, tlsConfiguration=Optional.empty, httpTimeoutSec=30, maxActiveConnections=80, maxBatchSize=1024}
+competitor-node-1  | 2026-12-08 15:08:14.212+0000 | main | INFO  | Besu | Bonsai cross-block cache enabled for BAL prefetch reading
+competitor-node-1  | 2026-12-08 15:08:14.215+0000 | main | WARN  | Besu | Forcing --bonsai-limit-trie-logs-enabled=false, since it cannot be enabled with --sync-mode=FULL and --data-storage-format=BONSAI.
+competitor-node-1  | 2026-12-08 15:08:14.270+0000 | main | INFO  | Besu | Connecting to 1 static nodes.
+competitor-node-1  | 2026-12-08 15:08:14.305+0000 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since we are on a zero basefee network
+competitor-node-1  | 2026-12-08 15:08:14.306+0000 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since min-gas-price is set to 0
+competitor-node-1  | 2026-12-08 15:08:14.308+0000 | main | WARN  | Besu | Forcing tx-pool-min-gas-price=0, since it cannot be greater than the value of min-gas-price
+competitor-node-1  | 2026-12-08 15:08:14.440+0000 | main | INFO  | Besu | 
+competitor-node-1  | ####################################################################################################
+competitor-node-1  | #                                                                                                  #
+competitor-node-1  | # Besu version 26.11.3                                                                             #
+competitor-node-1  | #                                                                                                  #
+competitor-node-1  | # Configuration:                                                                                   #
+competitor-node-1  | # Network: Custom genesis file                                                                     #
+competitor-node-1  | # /work/ledger/genesis.json                                                                        #
+competitor-node-1  | # Network Id: 7101                                                                                 #
+competitor-node-1  | # Data storage: Bonsai                                                                             #
+competitor-node-1  | # RocksDB max open files: 5245 (derived from available resources)                                  #
+competitor-node-1  | # Sync mode: Full                                                                                  #
+competitor-node-1  | # Sync min peers: 5                                                                                #
+competitor-node-1  | # P2P Discovery: disabled                                                                          #
+competitor-node-1  | # RPC HTTP APIs: ETH,NET,WEB3,ADMIN,QBFT,TXPOOL                                                    #
+competitor-node-1  | # RPC HTTP port: 8562                                                                              #
+competitor-node-1  | # Using LAYERED transaction pool implementation                                                    #
+competitor-node-1  | # Using STACKED worldstate update mode                                                             #
+competitor-node-1  | # Opcode optimizations enabled                                                                     #
+competitor-node-1  | # Parallel transaction processing enabled                                                          #
+competitor-node-1  | # Mempool prewarming disabled                                                                      #
+competitor-node-1  | # BAL pruning enabled (retained BALs: 457568)                                                      #
+competitor-node-1  | #                                                                                                  #
+competitor-node-1  | # Host:                                                                                            #
+competitor-node-1  | # Java: openjdk-java-25                                                                            #
+competitor-node-1  | # Maximum heap size: 3.90 GB                                                                       #
+competitor-node-1  | # OS: linux-x86_64                                                                                 #
+competitor-node-1  | # glibc: 2.39                                                                                      #
+competitor-node-1  | # jemalloc: 5.3.0-0-g54eaed1d8b56b1aa528be3bdd1877e59c56fa90c                                      #
+competitor-node-1  | # Total memory: 15.61 GB                                                                           #
+competitor-node-1  | # CPU cores: 4                                                                                     #
+competitor-node-1  | #                                                                                                  #
+competitor-node-1  | # Plugin Registration Summary:                                                                     #
+competitor-node-1  | # No plugins have been registered.                                                                 #
+competitor-node-1  | # TOTAL = 0 of 0 plugins successfully registered.                                                  #
+competitor-node-1  | #                                                                                                  #
+competitor-node-1  | ####################################################################################################
+competitor-node-1  | 2026-12-08 15:08:14.443+0000 | main | INFO  | Besu | Security Module: localfile
+competitor-node-1  | 2026-12-08 15:08:14.444+0000 | main | INFO  | VersionMetadata | Lookup version metadata file in data directory: /work/data/competitor-node
+competitor-node-1  | 2026-12-08 15:08:14.444+0000 | main | INFO  | VersionMetadata | Data directory /work/data/competitor-node does not exist - creating it
+competitor-node-1  | 2026-12-08 15:08:14.444+0000 | main | INFO  | VersionMetadata | No version data detected. Writing Besu version 26.11.3 to metadata file
+competitor-node-1  | 2026-12-08 15:08:14.494+0000 | main | INFO  | Besu | Using the native implementation of alt bn128
+competitor-node-1  | 2026-12-08 15:08:14.496+0000 | main | INFO  | Besu | Using the Java implementation of modexp
+competitor-node-1  | 2026-12-08 15:08:14.516+0000 | main | INFO  | Besu | Using the native implementation of the signature algorithm
+competitor-node-1  | 2026-12-08 15:08:14.519+0000 | main | INFO  | Besu | Using the native implementation of the blake2bf algorithm
+competitor-node-1  | 2026-12-08 15:08:14.642+0000 | main | INFO  | Besu | Using the native BoringSSL implementation of p256verify
+competitor-node-1  | 2026-12-08 15:08:14.847+0000 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since we are on a zero basefee network
+competitor-node-1  | 2026-12-08 15:08:14.848+0000 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since min-gas-price is set to 0
+competitor-node-1  | 2026-12-08 15:08:14.849+0000 | main | WARN  | Besu | Forcing tx-pool-min-gas-price=0, since it cannot be greater than the value of min-gas-price
+competitor-node-1  | 2026-12-08 15:08:14.850+0000 | main | INFO  | KeyPairUtil | Attempting to load public key from /work/competitor-node/key
+competitor-node-1  | 2026-12-08 15:08:14.888+0000 | main | INFO  | KeyPairUtil | Loaded public key 0xacea4caf8e31eaf91b0ceba3805fc9894ba4d1a33fdde8dd510c9a39dff8967a8c12f7429e4f3cfdb6c4fd82b6328fba1f5c0abf4468abaf7681393d06a54565 from /work/competitor-node/key
+competitor-node-1  | 2026-12-08 15:08:15.055+0000 | main | INFO  | ProtocolScheduleBuilder | Protocol schedule created with milestones: [Shanghai:0]
+competitor-node-1  | 2026-12-08 15:08:15.059+0000 | main | INFO  | RocksDBKeyValueStorageFactory | No existing database at /work/data/competitor-node. Using default metadata for new db versionedStorageFormat=BaseVersionedStorageFormat{format=BONSAI, version=4}
+competitor-node-1  | 2026-12-08 15:08:15.266+0000 | main | INFO  | VersionedFlatDbCacheManager | Cache maintenance will trigger asynchronously after 1000 pending tasks
+competitor-node-1  | 2026-12-08 15:08:15.271+0000 | main | INFO  | FlatDbStrategyProvider | Flat db mode found FULL
+competitor-node-1  | 2026-12-08 15:08:15.273+0000 | main | INFO  | FlatDbStrategyProvider | DB mode with code stored using code hash enabled = true
+competitor-node-1  | 2026-12-08 15:08:15.284+0000 | main | INFO  | FlatDbStrategyProvider | Flat db mode found FULL
+competitor-node-1  | 2026-12-08 15:08:15.284+0000 | main | INFO  | FlatDbStrategyProvider | DB mode with code stored using code hash enabled = true
+competitor-node-1  | 2026-12-08 15:08:15.448+0000 | main | INFO  | BesuControllerBuilder | Adding ChainDataPruner to observe block added events
+competitor-node-1  | 2026-12-08 15:08:15.456+0000 | main | INFO  | BesuControllerBuilder | BAL pruning enabled | BALs retained: 457568 | Frequency: 256
+competitor-node-1  | 2026-12-08 15:08:15.492+0000 | main | INFO  | TransactionPoolFactory | Enabling transaction pool
+competitor-node-1  | 2026-12-08 15:08:15.521+0000 | main | INFO  | BesuControllerBuilder | QBFT is configured, creating initial sync for BFT
+competitor-node-1  | 2026-12-08 15:08:15.522+0000 | main | INFO  | BFTPivotSelectorFromPeers | Creating pivot block selector for BFT node
+competitor-node-1  | 2026-12-08 15:08:15.564+0000 | main | INFO  | RunnerBuilder | Detecting NAT service.
+competitor-node-1  | 2026-12-08 15:08:15.595+0000 | main | INFO  | CompositePeerDiscoveryAgentFactory | Peer discovery mode: BOTH (requested=BOTH, V4=true, V5=true)
+competitor-node-1  | 2026-12-08 15:08:15.858+0000 | main | INFO  | Runner | Starting external services ... 
+competitor-node-1  | 2026-12-08 15:08:15.868+0000 | main | INFO  | JsonRpcHttpService | Starting JSON-RPC service on 0.0.0.0:8562
+competitor-node-1  | 2026-12-08 15:08:16.136+0000 | vert.x-eventloop-thread-1 | INFO  | JsonRpcHttpService | JSON-RPC service started and listening on 0.0.0.0:8562
+competitor-node-1  | 2026-12-08 15:08:16.141+0000 | main | INFO  | AutoTransactionLogBloomCachingService | Starting auto transaction log bloom caching service.
+competitor-node-1  | 2026-12-08 15:08:16.142+0000 | main | INFO  | LogBloomCacheMetadata | Lookup cache metadata file in data directory: /work/data/competitor-node/caches
+competitor-node-1  | 2026-12-08 15:08:16.172+0000 | main | INFO  | Runner | Starting Ethereum main loop ... 
+competitor-node-1  | 2026-12-08 15:08:16.175+0000 | main | INFO  | NatService | No NAT environment detected so no service could be started
+competitor-node-1  | 2026-12-08 15:08:16.175+0000 | main | INFO  | NetworkRunner | Starting Network.
+competitor-node-1  | 2026-12-08 15:08:16.200+0000 | nioEventLoopGroup-2-1 | INFO  | RlpxAgent | P2P RLPx agent started and listening on /[0:0:0:0:0:0:0:0]:30322.
+competitor-node-1  | 2026-12-08 15:08:16.205+0000 | main | INFO  | DefaultP2PNetwork | Enode URL enode://acea4caf8e31eaf91b0ceba3805fc9894ba4d1a33fdde8dd510c9a39dff8967a8c12f7429e4f3cfdb6c4fd82b6328fba1f5c0abf4468abaf7681393d06a54565@127.0.0.1:30322?discport=0
+competitor-node-1  | 2026-12-08 15:08:16.209+0000 | main | INFO  | DefaultP2PNetwork | Node address 0x42a593f74b8c29bd687b6640e1d4b9254c6316cf
+competitor-node-1  | 2026-12-08 15:08:16.276+0000 | main | INFO  | NetworkRunner | Supported capabilities: [eth/68, eth/69, eth/70, eth/71], [istanbul/100], [snap/1]
+competitor-node-1  | 2026-12-08 15:08:16.277+0000 | main | INFO  | DefaultSynchronizer | Starting synchronizer.
+competitor-node-1  | 2026-12-08 15:08:16.280+0000 | main | INFO  | TransactionPoolFactory | Enabling transaction handling following initial sync
+competitor-node-1  | 2026-12-08 15:08:16.294+0000 | main | INFO  | BftMiningCoordinator | Starting BFT mining coordinator following initial sync
+competitor-node-1  | 2026-12-08 15:08:16.302+0000 | main | INFO  | FullSyncDownloader | Starting full sync.
+competitor-node-1  | 2026-12-08 15:08:16.303+0000 | main | INFO  | FullSyncTargetManager | Unable to find sync target. Waiting for 5 peers minimum. Currently checking 0 peers for usefulness
+competitor-node-1  | 2026-12-08 15:08:16.307+0000 | main | INFO  | Runner | Ethereum main loop is up.
+competitor-node-1  | 2026-12-08 15:08:26.307+0000 | ForkJoinPool.commonPool-delayScheduler | INFO  | FullSyncTargetManager | Unable to find sync target. Waiting for 5 peers minimum. Currently checking 0 peers for usefulness
+competitor-node-1  | 2026-12-08 15:08:36.307+0000 | ForkJoinPool.commonPool-delayScheduler | INFO  | FullSyncTargetManager | Unable to find sync target. Waiting for 5 peers minimum. Currently checking 0 peers for usefulness
+competitor-node-1  | 2026-12-08 15:08:46.308+0000 | ForkJoinPool.commonPool-delayScheduler | INFO  | FullSyncTargetManager | Unable to find sync target. Waiting for 5 peers minimum. Currently checking 0 peers for usefulness
+competitor-node-1  | 2026-12-08 15:08:56.309+0000 | ForkJoinPool.commonPool-delayScheduler | INFO  | FullSyncTargetManager | Unable to find sync target. Waiting for 5 peers minimum. Currently checking 0 peers for usefulness
+competitor-node-1  | 2026-12-08 15:09:06.310+0000 | ForkJoinPool.commonPool-delayScheduler | INFO  | FullSyncTargetManager | Unable to find sync target. Waiting for 5 peers minimum. Currently checking 0 peers for usefulness
+competitor-node-1  | 2026-12-08 15:09:16.311+0000 | ForkJoinPool.commonPool-delayScheduler | INFO  | FullSyncTargetManager | Unable to find sync target. Waiting for 5 peers minimum. Currently checking 0 peers for usefulness
+competitor-node-1  | 2026-12-08 15:09:26.312+0000 | ForkJoinPool.commonPool-delayScheduler | INFO  | FullSyncTargetManager | Unable to find sync target. Waiting for 5 peers minimum. Currently checking 0 peers for usefulness

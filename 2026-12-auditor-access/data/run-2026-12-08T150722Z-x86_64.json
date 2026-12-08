@@ -1,0 +1,451 @@
+{
+ "stamp_utc": "2026-12-08T150722Z-x86_64",
+ "tests": {
+  "T6_canton": {
+   "canton_version": "Canton: 3.6.3",
+   "views": {
+    "company_node.CompanyA": [
+     "Supplier1 1,250.00 USD",
+     "Supplier2 800.00 USD"
+    ],
+    "auditor_node.all": [
+     "Supplier1 1,250.00 USD"
+    ],
+    "supplier_node.Supplier1": [
+     "Supplier1 1,250.00 USD"
+    ],
+    "supplier_node.Supplier2": [
+     "Supplier2 800.00 USD"
+    ],
+    "after.company_node.CompanyA": [
+     "Supplier1 1,250.00 USD",
+     "Supplier2 800.00 USD"
+    ],
+    "after.auditor_node.all": [
+     "Supplier1 1,250.00 USD"
+    ]
+   },
+   "counts": {
+    "company_node.CompanyA": 2,
+    "auditor_node.all": 1,
+    "competitor_node.all": 0,
+    "supplier_node.Supplier1": 1,
+    "supplier_node.Supplier2": 1,
+    "after.company_node.CompanyA": 2,
+    "after.auditor_node.all": 1,
+    "after.competitor_node.all": 0
+   },
+   "attempts": {
+    "auditor_transfers_p1_to_itself": {
+     "result": "rejected: CommandFailure",
+     "error_code": "DAML_AUTHORIZATION_ERROR",
+     "cause": "Interpretation error: Error: node NodeId(0) (e80f40c5abb00fac863668babd78b8d24de1807487d95fdbb0d33855eda1c3c7:Iou:Iou) requires authorizers Supplier1::\u2026"
+    },
+    "auditor_archives_p1": {
+     "result": "rejected: CommandFailure",
+     "error_code": "DAML_AUTHORIZATION_ERROR",
+     "cause": "Interpretation error: Error: node NodeId(0) (e80f40c5abb00fac863668babd78b8d24de1807487d95fdbb0d33855eda1c3c7:Iou:Iou) requires authorizers CompanyA::\u2026"
+    },
+    "competitor_uses_p1_contract_id": {
+     "result": "rejected: CommandFailure",
+     "error_code": "CONTRACT_NOT_FOUND",
+     "cause": "Contract could not be found with id 0090be243e5a56682532881f638fde75ea9612e3aec36db595bb815aa56c9f568cca121220f4310a5757dc36937b173e01fb0ec112f3e7ec7ae5a97456af"
+    }
+   },
+   "completed": true,
+   "auditor_reads_p1": true,
+   "auditor_reads_p2": false,
+   "competitor_contracts": 0
+  },
+  "T0_enygma_public": {
+   "tx": "0x5a84068136fbc126a59cea8b0dc008ccf95c05de78d906395c3ed1db2190f450",
+   "explorer": "https://testnet-explorer.rayls.com/tx/0x5a84068136fbc126a59cea8b0dc008ccf95c05de78d906395c3ed1db2190f450",
+   "time_utc": "2026-11-24T11:07:30.000000Z",
+   "block": 25310187,
+   "addresses": [
+    {
+     "address": "0xa5f0\u20260Ac8",
+     "role": "sender",
+     "label": "Enygma relayer (run by Rayls)"
+    },
+    {
+     "address": "0xcA11\u2026CA11",
+     "role": "target",
+     "label": "Multicall3"
+    },
+    {
+     "address": "0x1Edb\u20265584",
+     "role": "emitted events",
+     "label": "Enygma vault 0 (USDr)"
+    },
+    {
+     "address": "0x9C5A\u202606c2",
+     "role": "emitted events",
+     "label": "Enygma shared vault 2"
+    }
+   ],
+   "unlabelled_addresses": 0,
+   "events": {
+    "Nullifier": 2,
+    "Commitment": 4,
+    "EncryptedNote": 4
+   },
+   "token_transfers": 0,
+   "credentials_used": "none",
+   "reads_payment": false
+  },
+  "T1_shared": {
+   "payments": [
+    {
+     "token": "0x895D418f029B8975117e07a27744278eE338227c",
+     "to": "supplier1",
+     "to_address": "0xD54450Ca43350D1F0f2352092752B434947A29Fb",
+     "amount": 125000,
+     "tx": "0x2c5936382247856e94410b7ce55fe2d870a45baf87f59372e4ba0d7e8097b1c3",
+     "block": 8
+    },
+    {
+     "token": "0x895D418f029B8975117e07a27744278eE338227c",
+     "to": "supplier2",
+     "to_address": "0x8CA007c2bD1EB7ed5A89cBBeEA94b2097DCA2A4b",
+     "amount": 80000,
+     "tx": "0x1fe89ae308b4c9283037b9458538330f36cbd4a23a49d6399d68fa9fb5f57901",
+     "block": 9
+    }
+   ],
+   "views": {
+    "competitor": {
+     "p1": {
+      "found": true,
+      "token_code_bytes": 838,
+      "sender": "0x688ae52A4132bCa21F29e31eFD32B9E9874f83c0",
+      "recipient": "0xD54450Ca43350D1F0f2352092752B434947A29Fb",
+      "amount": 125000,
+      "event_to": "0xD54450Ca43350D1F0f2352092752B434947A29Fb",
+      "event_amount": 125000,
+      "block_hash": "0x6a2c72bebde7119477238b71d3bea7217a8fade23f3eda6aabf860a061295c35",
+      "recipient_balance_call": 125000,
+      "recipient_balance_raw_storage": 125000,
+      "reads_payment": true
+     },
+     "p2": {
+      "found": true,
+      "token_code_bytes": 838,
+      "sender": "0x688ae52A4132bCa21F29e31eFD32B9E9874f83c0",
+      "recipient": "0x8CA007c2bD1EB7ed5A89cBBeEA94b2097DCA2A4b",
+      "amount": 80000,
+      "event_to": "0x8CA007c2bD1EB7ed5A89cBBeEA94b2097DCA2A4b",
+      "event_amount": 80000,
+      "block_hash": "0x234b73dda608c876661d4597847a3a7d268e0cbdf41db8f2bdf03a978eb35ab6",
+      "recipient_balance_call": 80000,
+      "recipient_balance_raw_storage": 80000,
+      "reads_payment": true
+     }
+    },
+    "auditor": {
+     "p1": {
+      "found": true,
+      "token_code_bytes": 838,
+      "sender": "0x688ae52A4132bCa21F29e31eFD32B9E9874f83c0",
+      "recipient": "0xD54450Ca43350D1F0f2352092752B434947A29Fb",
+      "amount": 125000,
+      "event_to": "0xD54450Ca43350D1F0f2352092752B434947A29Fb",
+      "event_amount": 125000,
+      "block_hash": "0x6a2c72bebde7119477238b71d3bea7217a8fade23f3eda6aabf860a061295c35",
+      "recipient_balance_call": 125000,
+      "recipient_balance_raw_storage": 125000,
+      "reads_payment": true
+     },
+     "p2": {
+      "found": true,
+      "token_code_bytes": 838,
+      "sender": "0x688ae52A4132bCa21F29e31eFD32B9E9874f83c0",
+      "recipient": "0x8CA007c2bD1EB7ed5A89cBBeEA94b2097DCA2A4b",
+      "amount": 80000,
+      "event_to": "0x8CA007c2bD1EB7ed5A89cBBeEA94b2097DCA2A4b",
+      "event_amount": 80000,
+      "block_hash": "0x234b73dda608c876661d4597847a3a7d268e0cbdf41db8f2bdf03a978eb35ab6",
+      "recipient_balance_call": 80000,
+      "recipient_balance_raw_storage": 80000,
+      "reads_payment": true
+     }
+    },
+    "operator": {
+     "p1": {
+      "found": true,
+      "token_code_bytes": 838,
+      "sender": "0x688ae52A4132bCa21F29e31eFD32B9E9874f83c0",
+      "recipient": "0xD54450Ca43350D1F0f2352092752B434947A29Fb",
+      "amount": 125000,
+      "event_to": "0xD54450Ca43350D1F0f2352092752B434947A29Fb",
+      "event_amount": 125000,
+      "block_hash": "0x6a2c72bebde7119477238b71d3bea7217a8fade23f3eda6aabf860a061295c35",
+      "recipient_balance_call": 125000,
+      "recipient_balance_raw_storage": 125000,
+      "reads_payment": true
+     },
+     "p2": {
+      "found": true,
+      "token_code_bytes": 838,
+      "sender": "0x688ae52A4132bCa21F29e31eFD32B9E9874f83c0",
+      "recipient": "0x8CA007c2bD1EB7ed5A89cBBeEA94b2097DCA2A4b",
+      "amount": 80000,
+      "event_to": "0x8CA007c2bD1EB7ed5A89cBBeEA94b2097DCA2A4b",
+      "event_amount": 80000,
+      "block_hash": "0x234b73dda608c876661d4597847a3a7d268e0cbdf41db8f2bdf03a978eb35ab6",
+      "recipient_balance_call": 80000,
+      "recipient_balance_raw_storage": 80000,
+      "reads_payment": true
+     }
+    }
+   }
+  },
+  "T2_login": {
+   "payments": [
+    {
+     "token": "0x895D418f029B8975117e07a27744278eE338227c",
+     "to": "supplier1",
+     "to_address": "0xD54450Ca43350D1F0f2352092752B434947A29Fb",
+     "amount": 125000,
+     "tx": "0xd94a68658f1fc261881d3eed3787a5aa01fb672bbfeb83107450f288345deed4",
+     "block": 13
+    },
+    {
+     "token": "0x895D418f029B8975117e07a27744278eE338227c",
+     "to": "supplier2",
+     "to_address": "0x8CA007c2bD1EB7ed5A89cBBeEA94b2097DCA2A4b",
+     "amount": 80000,
+     "tx": "0x960b0ba7bd74280e18c322890a69bd650db3eb63ffbd8d17b551d99fafe16220",
+     "block": 14
+    }
+   ],
+   "auditor_login_http": 200,
+   "guessed_password_login_http": 401,
+   "no_login_read": {
+    "http": 401,
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-40100,\"message\":\"Unauthorized\"}}"
+   },
+   "auditor_view": {
+    "p1": {
+     "found": true,
+     "token_code_bytes": 838,
+     "sender": "0x688ae52A4132bCa21F29e31eFD32B9E9874f83c0",
+     "recipient": "0xD54450Ca43350D1F0f2352092752B434947A29Fb",
+     "amount": 125000,
+     "event_to": "0xD54450Ca43350D1F0f2352092752B434947A29Fb",
+     "event_amount": 125000,
+     "block_hash": "0x5a2c5c3e9676ce45636c50d8135c4f3268ffb9454aaf48b07dd7fcece73fdc4d",
+     "recipient_balance_call": 125000,
+     "recipient_balance_raw_storage": 125000,
+     "reads_payment": true
+    },
+    "p2": {
+     "found": true,
+     "token_code_bytes": 838,
+     "sender": "0x688ae52A4132bCa21F29e31eFD32B9E9874f83c0",
+     "recipient": "0x8CA007c2bD1EB7ed5A89cBBeEA94b2097DCA2A4b",
+     "amount": 80000,
+     "event_to": "0x8CA007c2bD1EB7ed5A89cBBeEA94b2097DCA2A4b",
+     "event_amount": 80000,
+     "block_hash": "0x40a8e01d064789c8d86f2296749c70e0e873ba35bec024e5c9ee60c0829babef",
+     "recipient_balance_call": 80000,
+     "recipient_balance_raw_storage": 80000,
+     "reads_payment": true
+    }
+   },
+   "auditor_getLogs_transfers": 3,
+   "auditor_write_attempts": {
+    "eth_sendRawTransaction": {
+     "http": 401,
+     "accepted": false,
+     "error": "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-40100,\"message\":\"Unauthorized\"}}"
+    },
+    "admin_addPeer": {
+     "http": 401,
+     "accepted": false,
+     "error": "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-40100,\"message\":\"Unauthorized\"}}"
+    },
+    "perm_addNodesToAllowlist": {
+     "http": 401,
+     "accepted": false,
+     "error": "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-40100,\"message\":\"Unauthorized\"}}"
+    },
+    "admin_peers": {
+     "http": 401,
+     "accepted": false,
+     "error": "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-40100,\"message\":\"Unauthorized\"}}"
+    }
+   }
+  },
+  "T3_node": {
+   "allowlist_size": 2,
+   "ledger_block": 34,
+   "auditor_node_reached_payments_s": 2.0,
+   "extra_wait_s": 30,
+   "company_peers": 1,
+   "auditor-node": {
+    "on_allowlist": true,
+    "peers": 1,
+    "block": 34,
+    "p1": {
+     "found": true,
+     "token_code_bytes": 838,
+     "sender": "0x688ae52A4132bCa21F29e31eFD32B9E9874f83c0",
+     "recipient": "0xD54450Ca43350D1F0f2352092752B434947A29Fb",
+     "amount": 125000,
+     "event_to": "0xD54450Ca43350D1F0f2352092752B434947A29Fb",
+     "event_amount": 125000,
+     "block_hash": "0x5a2c5c3e9676ce45636c50d8135c4f3268ffb9454aaf48b07dd7fcece73fdc4d",
+     "recipient_balance_call": 125000,
+     "recipient_balance_raw_storage": 125000,
+     "reads_payment": true
+    },
+    "p2": {
+     "found": true,
+     "token_code_bytes": 838,
+     "sender": "0x688ae52A4132bCa21F29e31eFD32B9E9874f83c0",
+     "recipient": "0x8CA007c2bD1EB7ed5A89cBBeEA94b2097DCA2A4b",
+     "amount": 80000,
+     "event_to": "0x8CA007c2bD1EB7ed5A89cBBeEA94b2097DCA2A4b",
+     "event_amount": 80000,
+     "block_hash": "0x40a8e01d064789c8d86f2296749c70e0e873ba35bec024e5c9ee60c0829babef",
+     "recipient_balance_call": 80000,
+     "recipient_balance_raw_storage": 80000,
+     "reads_payment": true
+    }
+   },
+   "competitor-node": {
+    "on_allowlist": false,
+    "peers": 0,
+    "block": 0,
+    "p1": {
+     "found": false,
+     "token_code_bytes": 0,
+     "reads_payment": false
+    },
+    "p2": {
+     "found": false,
+     "token_code_bytes": 0,
+     "reads_payment": false
+    }
+   }
+  },
+  "T4_unpeer": {
+   "remove_result": "Success",
+   "company_peers_before": 1,
+   "company_peers_15s_after": 0,
+   "ledger_block": 53,
+   "auditor_node_block": 34,
+   "auditor_node_peers": 0,
+   "auditor_node_p3": {
+    "found": false,
+    "token_code_bytes": 838,
+    "recipient_balance_call": 125000,
+    "recipient_balance_raw_storage": 125000,
+    "reads_payment": false
+   },
+   "auditor_node_p1_still": {
+    "found": true,
+    "token_code_bytes": 838,
+    "sender": "0x688ae52A4132bCa21F29e31eFD32B9E9874f83c0",
+    "recipient": "0xD54450Ca43350D1F0f2352092752B434947A29Fb",
+    "amount": 125000,
+    "event_to": "0xD54450Ca43350D1F0f2352092752B434947A29Fb",
+    "event_amount": 125000,
+    "block_hash": "0x5a2c5c3e9676ce45636c50d8135c4f3268ffb9454aaf48b07dd7fcece73fdc4d",
+    "recipient_balance_call": 125000,
+    "recipient_balance_raw_storage": 125000,
+    "reads_payment": true
+   },
+   "auditor_node_p2_still": {
+    "found": true,
+    "token_code_bytes": 838,
+    "sender": "0x688ae52A4132bCa21F29e31eFD32B9E9874f83c0",
+    "recipient": "0x8CA007c2bD1EB7ed5A89cBBeEA94b2097DCA2A4b",
+    "amount": 80000,
+    "event_to": "0x8CA007c2bD1EB7ed5A89cBBeEA94b2097DCA2A4b",
+    "event_amount": 80000,
+    "block_hash": "0x40a8e01d064789c8d86f2296749c70e0e873ba35bec024e5c9ee60c0829babef",
+    "recipient_balance_call": 80000,
+    "recipient_balance_raw_storage": 80000,
+    "reads_payment": true
+   },
+   "payment3": {
+    "token": "0x895D418f029B8975117e07a27744278eE338227c",
+    "to": "supplier1",
+    "to_address": "0xD54450Ca43350D1F0f2352092752B434947A29Fb",
+    "amount": 30000,
+    "tx": "0x278a08a87dc993ac94ada721defc17f94cbd4c410c2399dba07fee64c5849ae3",
+    "block": 43
+   }
+  },
+  "T5_revoke_login": {
+   "auditor_login_after_http": 401,
+   "fresh_token_before_restart_http": 200,
+   "fresh_token_before_restart_answered": true,
+   "fresh_token_age_at_check_s": 8.5,
+   "old_auditor_token_http": 401,
+   "old_auditor_token_result": false,
+   "company_still_reads_p1": true
+  }
+ },
+ "env": {
+  "python": "3.12.16",
+  "machine": "x86_64",
+  "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "github_run_url": "https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/48089272086",
+  "triggered_by": "hansonhan0520-lang",
+  "commit": "3c08f8bf2ea6728eb3500e7bbfa98f35ec57f7f7",
+  "contract": {
+   "compiler": "vyper 0.4.3+commit.bff19ea2",
+   "evm_version": "shanghai",
+   "source_sha256": "707d04961c58e75e3d2069b4c710fb920467fc88f3d710a5520e6eb8d975afe6"
+  },
+  "auditor_methods": [
+   "eth:blockNumber",
+   "eth:chainId",
+   "eth:getBlockByNumber",
+   "eth:getBlockByHash",
+   "eth:getTransactionByHash",
+   "eth:getTransactionReceipt",
+   "eth:getLogs",
+   "eth:call",
+   "eth:getCode",
+   "eth:getStorageAt",
+   "eth:getBalance",
+   "net:version"
+  ],
+  "canton_tarball_sha256": "d18701d8100caef6d86d55f5caf868e8788b44fa8220601da9f6a75d4d6f184d",
+  "client_version": "besu/v26.11.3/linux-x86_64/openjdk-java-25"
+ },
+ "visibility_matrix": {
+  "One shared consortium chain": {
+   "competitor_reads_p1": true,
+   "auditor_reads_p1": true,
+   "auditor_reads_p2": true
+  },
+  "Own ledger, auditor login (read methods)": {
+   "competitor_reads_p1": false,
+   "auditor_reads_p1": true,
+   "auditor_reads_p2": true,
+   "auditor_can_send": false,
+   "refused_after_withdrawal": true
+  },
+  "Own ledger, auditor node": {
+   "competitor_reads_p1": false,
+   "auditor_reads_p1": true,
+   "auditor_reads_p2": true,
+   "keeps_copy_after_removal": true,
+   "gets_new_payment_after_removal": false
+  },
+  "Canton, auditor as viewer of payment 1": {
+   "competitor_reads_p1": false,
+   "auditor_reads_p1": true,
+   "auditor_reads_p2": false,
+   "auditor_can_change": false
+  },
+  "Enygma Public testnet pilot, anyone": {
+   "public_reads_parties_or_amount": false
+  }
+ }
+}

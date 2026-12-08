@@ -1,0 +1,42 @@
+Auditor-access experiment, 2026-12-08T150722Z-x86_64
+T6 Canton (4 participant nodes): {"company_node.CompanyA": ["Supplier1 1,250.00 USD", "Supplier2 800.00 USD"], "auditor_node.all": ["Supplier1 1,250.00 USD"], "competitor_node.all": []}
+  auditor_transfers_p1_to_itself: rejected: CommandFailure DAML_AUTHORIZATION_ERROR
+  auditor_archives_p1: rejected: CommandFailure DAML_AUTHORIZATION_ERROR
+  competitor_uses_p1_contract_id: rejected: CommandFailure CONTRACT_NOT_FOUND
+consortium chain up: 4 validators, 3 peers each (27.0s)
+company ledger up; client besu/v26.11.3/linux-x86_64/openjdk-java-25
+T0 Enygma Public testnet pilot: what anyone reads of one fixed shielded payment (no account, no login)
+  tx 0x5a84…f450 (2026-11-24T11:07:30.000000Z): 4 addresses, all labelled as Enygma or Rayls contracts=True; events {'Nullifier': 2, 'Commitment': 4, 'EncryptedNote': 4}; token transfers 0
+T1 shared consortium chain: the company pays two suppliers; the competitor's and the auditor's nodes look
+  consortium chain 7001: paid 1,250.00 to supplier1 in tx 0x2c5936382247856e94410b7ce55fe2d870a45baf87f59372e4ba0d7e8097b1c3 (block 8)
+  consortium chain 7001: paid 800.00 to supplier2 in tx 0x1fe89ae308b4c9283037b9458538330f36cbd4a23a49d6399d68fa9fb5f57901 (block 9)
+  competitor reads payment 1 (1,250.00)=True payment 2 (800.00)=True supplier 1 balance=125000 raw storage=125000
+  auditor    reads payment 1 (1,250.00)=True payment 2 (800.00)=True supplier 1 balance=125000 raw storage=125000
+  operator   reads payment 1 (1,250.00)=True payment 2 (800.00)=True supplier 1 balance=125000 raw storage=125000
+T2 the company's own ledger: the same two payments; the auditor has a read-only login, the competitor none
+  company ledger 7101: paid 1,250.00 to supplier1 in tx 0xd94a68658f1fc261881d3eed3787a5aa01fb672bbfeb83107450f288345deed4 (block 13)
+  company ledger 7101: paid 800.00 to supplier2 in tx 0x960b0ba7bd74280e18c322890a69bd650db3eb63ffbd8d17b551d99fafe16220 (block 14)
+  no login: HTTP 401; login with a guessed password: HTTP 401; auditor login: HTTP 200
+  auditor reads payment 1=True payment 2=True; eth_getLogs returns 3 transfers (mint + both payments)
+  auditor calls eth_sendRawTransaction: HTTP 401 accepted=False error={"jsonrpc":"2.0","id":1,"error":{"code":-40100,"message":"Unauthorized"}}
+  auditor calls admin_addPeer: HTTP 401 accepted=False error={"jsonrpc":"2.0","id":1,"error":{"code":-40100,"message":"Unauthorized"}}
+  auditor calls perm_addNodesToAllowlist: HTTP 401 accepted=False error={"jsonrpc":"2.0","id":1,"error":{"code":-40100,"message":"Unauthorized"}}
+  auditor calls admin_peers: HTTP 401 accepted=False error={"jsonrpc":"2.0","id":1,"error":{"code":-40100,"message":"Unauthorized"}}
+T3 two nodes join the company's ledger after the payments; only the auditor's is on the allowlist
+  company node peers=1
+  auditor-node    on allowlist=True peers=1 block=34 (ledger at 34) reads payment 1=True payment 2=True
+  competitor-node on allowlist=False peers=0 block=0 (ledger at 34) reads payment 1=False payment 2=False
+T4 the company removes the auditor's node from its allowlist, then pays 300.00
+  company ledger 7101: paid 300.00 to supplier1 in tx 0x278a08a87dc993ac94ada721defc17f94cbd4c410c2399dba07fee64c5849ae3 (block 43)
+  company peers before=1; remove returned Success; company peers 15 s later=0; auditor node block=34 (ledger at 53)
+  auditor node reads payment 3=False; still reads payment 1=True payment 2=True
+T5 the company restarts its node with the auditor's login removed
+  auditor token taken just before the restart: HTTP 200 answered=True; same token after the restart (8.5 s old): HTTP 401 answered=False
+  auditor login after restart: HTTP 401; company still reads payment 1=True
+
+result table
+  One shared consortium chain                competitor_reads_p1=Y auditor_reads_p1=Y auditor_reads_p2=Y
+  Own ledger, auditor login (read methods)   competitor_reads_p1=n auditor_reads_p1=Y auditor_reads_p2=Y auditor_can_send=n refused_after_withdrawal=Y
+  Own ledger, auditor node                   competitor_reads_p1=n auditor_reads_p1=Y auditor_reads_p2=Y keeps_copy_after_removal=Y gets_new_payment_after_removal=n
+  Canton, auditor as viewer of payment 1     competitor_reads_p1=n auditor_reads_p1=Y auditor_reads_p2=n auditor_can_change=n
+  Enygma Public testnet pilot, anyone        public_reads_parties_or_amount=n
