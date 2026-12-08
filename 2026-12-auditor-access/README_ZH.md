@@ -23,10 +23,10 @@
 
 | 方案 | 谁提供 | 竞争对手 | 审计方读到被审计的付款 | 审计方也读到另一笔付款 | 审计方能否改动 | 收回权限之后 |
 |---|---|---|---|---|---|---|
-| 一条共享许可链，竞争对手和审计方都是成员 | [Hyperledger Besu](https://docs.besu-eth.org/private-networks/concepts/permissioning) | **两笔都读到**（实测） | 能（实测） | 能（实测） | 未测：这条链上审计方运行一个验证者 | 无从收回：每个成员的节点早已有副本 |
+| 一条共享许可链，竞争对手和审计方都是成员 | [Hyperledger Besu](https://docs.besu-eth.org/private-networks/concepts/permissioning) | 两笔都读到（实测） | 能（实测） | 能（实测） | 未测：这条链上审计方运行一个验证者 | 无从收回：每个成员的节点早已有副本 |
 | 公司自有账本，审计方拿到只读登录 | Besu [RPC 登录鉴权](https://docs.besu-eth.org/public-networks/how-to/use-besu-api/authenticate) | 没有登录，HTTP 401（实测） | 能（实测） | 能：登录打开的是整本账（实测） | 不能：发交易返回 HTTP 401，`-40100 Unauthorized`（实测） | 登录被拒，几秒前签发的令牌也被拒（实测） |
 | 公司自有账本，审计方运行一个节点 | Besu 节点白名单 | 它的节点 0 个连接，停在第 0 个区块（实测） | 能（实测） | 能：节点收到全部历史（实测） | 未测 | 新付款不再到达，但旧付款的副本留在它那里（实测） |
-| 每笔被审计的付款都把审计方列为查看方 | [Canton](https://docs.canton.network/appdev/deep-dives/privacy-model)（Daml 合约） | 它的节点持有 0 个合约；用这笔付款的合约 ID 去操作，返回 `CONTRACT_NOT_FOUND`（实测） | 能（实测） | **不能**（实测） | 不能：转移和归档都返回 `DAML_AUTHORIZATION_ERROR`（实测） | 未测 |
+| 每笔被审计的付款都把审计方列为查看方 | [Canton](https://docs.canton.network/appdev/deep-dives/privacy-model)（Daml 合约） | 它的节点持有 0 个合约；用这笔付款的合约 ID 去操作，返回 `CONTRACT_NOT_FOUND`（实测） | 能（实测） | 不能（实测） | 不能：转移和归档都返回 `DAML_AUTHORIZATION_ERROR`（实测） | 未测 |
 | 公链上的隐私付款，加一把审计密钥 | [Rayls Enygma Public](https://docs.rayls.com/docs/enygma-public-who-sees-what?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan)，测试网试点 | 只看到发生了一笔付款，看不到谁付给谁、付了多少（对一笔公开付款实测） | 能，设计如此：审计方能看到"每一笔隐私交易，已解密"（文档） | 能，设计如此（文档；确切范围见 docs.rayls.com） | 不能：审计方"不能动用或转移任何人的资金"（文档） | 未测 |
 
 第一行就是陷阱。节点白名单决定谁能加入网络，Besu 文档说得很直接：["本地许可只影响你的节点，不影响网络的其他部分"](https://docs.besu-eth.org/private-networks/concepts/permissioning)。竞争对手一旦成为成员，它的节点就会执行并存储每一笔付款，公司这边无论怎么设置都藏不住。
@@ -39,27 +39,43 @@
 
 下面的数字都来自 x64、Besu 26.11.3 那次运行（[数据](data/run-2026-12-08T150722Z-x86_64.json)、[日志](runs/2026-12-08T150722Z-x86_64.log)）。ARM64 那次和 Besu 26.10.2 那次得到了相同的结果表。
 
-**共享链：竞争对手什么都能读到。** 在一条由公司、竞争对手、审计方和运营方各运行一个验证者的 QBFT 链上，公司给两家供应商付了款。竞争对手的节点返回了每笔付款的付款人、收款人和金额，以及供应商余额 125000（两位小数，即 1,250.00），既能通过代币的 `balanceOf` 读到，也能用 `eth_getStorageAt` 直接从合约存储里读到。审计方的节点读到的完全一样，包括审计范围外的那笔。
+### 共享链：竞争对手什么都能读到
 
-**自有账本、只读登录：审计方什么都能读，什么都写不了。** 公司单独运行自己的账本，打开 JSON-RPC 登录。Besu 的凭证文件["定义用户信息以及他们能调用的 JSON-RPC 方法"](https://docs.besu-eth.org/public-networks/how-to/use-besu-api/authenticate)，所以审计方账号只开了 12 个读取方法，比如 `eth_getTransactionByHash`、`eth_getLogs` 和 `eth_call`，别的都没有。没有登录或用猜的密码，节点返回 HTTP 401。用审计方的登录，节点返回了两笔付款，`eth_getLogs` 返回了全部 3 次代币转账（铸造加两笔付款）。发交易、加对等节点、往白名单里加节点、列出对等节点，全部返回 HTTP 401 和 `-40100 Unauthorized`。权限是按方法给的，不是按付款给的：没有哪个设置能让审计方只看一笔、看不到另一笔。
+在一条由公司、竞争对手、审计方和运营方各运行一个验证者的 QBFT 链上，公司给两家供应商付了款。竞争对手的节点返回了每笔付款的付款人、收款人和金额，以及供应商余额 125000（两位小数，即 1,250.00），既能通过代币的 `balanceOf` 读到，也能用 `eth_getStorageAt` 直接从合约存储里读到。审计方的节点读到的完全一样，包括审计范围外的那笔。
 
-**自有账本、审计方节点：副本会留下来。** 付款之后有两个节点加入公司的账本，设置完全相同，唯一的区别是只有审计方的节点在公司的节点白名单里。审计方的节点连上了，RPC 启动 2 秒后已经同步过了两笔付款，并读到了这两笔。竞争对手的节点一直是 0 个连接、停在第 0 个区块。随后公司对审计方节点调用 `perm_removeNodesFromAllowlist`：15 秒内公司节点的连接数降到 0，审计方节点停在第 34 个区块，而账本继续走到第 53 个区块，第三笔 300.00 的付款 20 秒后仍没有到达它。前两笔付款仍然能在审计方自己的节点上读到。
+### 自有账本、只读登录：审计方什么都能读，什么都写不了
 
-**收回登录。** 公司把审计方从凭证文件里删掉，重启节点。审计方在重启前 8.5 秒拿到、刚刚还能用的令牌，重启后返回 HTTP 401，重新登录也被拒绝。Besu 的令牌本来也会["在生成五分钟后过期"](https://docs.besu-eth.org/public-networks/how-to/use-besu-api/authenticate)，所以靠登录查看的审计方必须反复登录，收回权限正是在这一步生效。和节点不同，登录方式不会留下副本，除非审计方在有权限时自己保存了数据。
+公司单独运行自己的账本，打开 JSON-RPC 登录。Besu 的凭证文件["定义用户信息以及他们能调用的 JSON-RPC 方法"](https://docs.besu-eth.org/public-networks/how-to/use-besu-api/authenticate)，所以审计方账号只开了 12 个读取方法，比如 `eth_getTransactionByHash`、`eth_getLogs` 和 `eth_call`，别的都没有。没有登录或用猜的密码，节点返回 HTTP 401。用审计方的登录，节点返回了两笔付款，`eth_getLogs` 返回了全部 3 次代币转账（铸造加两笔付款）。发交易、加对等节点、往白名单里加节点、列出对等节点，全部返回 HTTP 401 和 `-40100 Unauthorized`。权限是按方法给的，不是按付款给的：没有哪个设置能让审计方只看一笔、看不到另一笔。
 
-**Canton：审计方只看到列了它名字的付款。** 我运行了一个 Canton 3.6.3 网络：一个同步器，四个参与方节点，公司、审计方、竞争对手和供应商各一个，用的是 Canton 自带的 `Iou` 合约（`signatory payer`、`observer owner`、`observer viewers`）。公司创建了两笔付款，只在第一笔上把审计方列为查看方。之后审计方的节点持有 1 个合约，就是供应商 1 的 1,250.00；公司的节点持有 2 个；竞争对手的节点持有 0 个。审计方试图转移或归档这笔付款时，Canton 返回 `DAML_AUTHORIZATION_ERROR`，并指出缺少哪一方的授权。竞争对手用这笔付款的合约 ID 提交命令时，它自己的节点返回 `CONTRACT_NOT_FOUND`：这笔付款根本没有到过它那里。Canton 文档把这叫作"审计方作为观察方"模式，其中["审计方能看到合约及其生命周期，但不能对它采取行动"](https://docs.canton.network/appdev/deep-dives/privacy-model)。
+### 自有账本、审计方节点：副本会留下来
 
-**Enygma Public：任何人能读到什么。** 我不用任何账户，读了 Rayls 测试网上一笔固定的、早已公开的隐私 USDr 付款（[0x5a84…f450](https://testnet-explorer.rayls.com/tx/0x5a84068136fbc126a59cea8b0dc008ccf95c05de78d906395c3ed1db2190f450?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan)，由另一位测试者在 11 月 24 日发起）。它涉及 4 个地址：Enygma 中继、Multicall3 和两个 Enygma 金库；产生 2 个作废标记（nullifier）、4 个承诺（commitment）和 4 条加密记录，明文代币转账为 0。付款双方和金额都没有出现。审计方那一侧我打不开，因为测试网上的审计方是 Rayls 自己。
+付款之后有两个节点加入公司的账本，设置完全相同，唯一的区别是只有审计方的节点在公司的节点白名单里。审计方的节点连上了，RPC 启动 2 秒后已经同步过了两笔付款，并读到了这两笔。竞争对手的节点一直是 0 个连接、停在第 0 个区块。随后公司对审计方节点调用 `perm_removeNodesFromAllowlist`：15 秒内公司节点的连接数降到 0，审计方节点停在第 34 个区块，而账本继续走到第 53 个区块，第三笔 300.00 的付款 20 秒后仍没有到达它。前两笔付款仍然能在审计方自己的节点上读到。
+
+### 收回登录
+
+公司把审计方从凭证文件里删掉，重启节点。审计方在重启前 8.5 秒拿到、刚刚还能用的令牌，重启后返回 HTTP 401，重新登录也被拒绝。Besu 的令牌本来也会["在生成五分钟后过期"](https://docs.besu-eth.org/public-networks/how-to/use-besu-api/authenticate)，所以靠登录查看的审计方必须反复登录，收回权限正是在这一步生效。和节点不同，登录方式不会留下副本，除非审计方在有权限时自己保存了数据。
+
+### Canton：审计方只看到列了它名字的付款
+
+我运行了一个 Canton 3.6.3 网络：一个同步器，四个参与方节点，公司、审计方、竞争对手和供应商各一个，用的是 Canton 自带的 `Iou` 合约（`signatory payer`、`observer owner`、`observer viewers`）。公司创建了两笔付款，只在第一笔上把审计方列为查看方。之后审计方的节点持有 1 个合约，就是供应商 1 的 1,250.00；公司的节点持有 2 个；竞争对手的节点持有 0 个。审计方试图转移或归档这笔付款时，Canton 返回 `DAML_AUTHORIZATION_ERROR`，并指出缺少哪一方的授权。竞争对手用这笔付款的合约 ID 提交命令时，它自己的节点返回 `CONTRACT_NOT_FOUND`：这笔付款根本没有到过它那里。Canton 文档把这叫作"审计方作为观察方"模式，其中["审计方能看到合约及其生命周期，但不能对它采取行动"](https://docs.canton.network/appdev/deep-dives/privacy-model)。
+
+### Enygma Public：任何人能读到什么
+
+我不用任何账户，读了 Rayls 测试网上一笔固定的、早已公开的隐私 USDr 付款（[0x5a84…f450](https://testnet-explorer.rayls.com/tx/0x5a84068136fbc126a59cea8b0dc008ccf95c05de78d906395c3ed1db2190f450?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan)，由另一位测试者在 11 月 24 日发起）。它涉及 4 个地址：Enygma 中继、Multicall3 和两个 Enygma 金库；产生 2 个作废标记（nullifier）、4 个承诺（commitment）和 4 条加密记录，明文代币转账为 0。付款双方和金额都没有出现。审计方那一侧我打不开，因为测试网上的审计方是 Rayls 自己。
 
 ## Rayls 在哪里
 
 Rayls 提供其中两种方案，分别对应不同场景。
 
-**Rayls Sovereign 是面向机构的"自有账本"方案。** 每家机构运行一条[自己的主权 EVM 链](https://docs.rayls.com/docs/a-warm-introduction-rayls-sovereign?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan)，所以只在链内发生的付款，只有机构允许的人能看到，就像我测试的登录和节点方案。跨机构的付款经过私有网络枢纽（Private Network Hub）。在那里，["指定的私有网络审计方，通常是金融监管机构，持有解密密钥"](https://docs.rayls.com/docs/a-warm-introduction-rayls-sovereign?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan)，能看到枢纽数据，但"没有任何动用价值的能力"。[隐私文档](https://docs.rayls.com/docs/evm-privacy?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan)提醒成员："假定其他成员能看到你何时发送、多久发送一次，但看不到内容和收款方"。同一页还说，私有网络运营方能读取跨链活动，所以建议据此选择运营方。
+### Rayls Sovereign 是面向机构的"自有账本"方案
 
-**Enygma Public 是公链上的"隐私付款 + 审计密钥"方案**，目前是测试网试点。Rayls 自己的概括是["Enygma Public 对公众屏蔽付款，不对审计方屏蔽"](https://docs.rayls.com/docs/enygma-public-who-sees-what?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan)。审计方能看到每一笔已解密的隐私交易，但不能动用、转移或冻结资金。每个部署只有一个审计方，所以按司法辖区分别部署，就能让每个审计方只管自己的辖区。值得知道哪些内容仍然公开：已注册账户的地址和用户名，以及资金进出隐私池时的地址、代币和金额。所以竞争对手能看到一家公司在用它、转入了多少，但看不到它付给了谁。
+每家机构运行一条[自己的主权 EVM 链](https://docs.rayls.com/docs/a-warm-introduction-rayls-sovereign?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan)，所以只在链内发生的付款，只有机构允许的人能看到，就像我测试的登录和节点方案。跨机构的付款经过私有网络枢纽（Private Network Hub）。在那里，["指定的私有网络审计方，通常是金融监管机构，持有解密密钥"](https://docs.rayls.com/docs/a-warm-introduction-rayls-sovereign?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan)，能看到枢纽数据，但"没有任何动用价值的能力"。[隐私文档](https://docs.rayls.com/docs/evm-privacy?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan)提醒成员："假定其他成员能看到你何时发送、多久发送一次，但看不到内容和收款方"。同一页还说，私有网络运营方能读取跨链活动，所以建议据此选择运营方。
 
-按文档描述，这两款产品都不像 Canton 的查看方列表那样逐笔决定审计方能看什么。作为交换，Enygma Public 运行在任何人都能加入的链上，Sovereign 则让链内付款留在机构自己控制的硬件上。
+### Enygma Public 是公链上的"隐私付款 + 审计密钥"方案
+
+Enygma Public 目前是测试网试点。Rayls 自己的概括是["Enygma Public 对公众屏蔽付款，不对审计方屏蔽"](https://docs.rayls.com/docs/enygma-public-who-sees-what?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan)。审计方能看到每一笔已解密的隐私交易，但不能动用、转移或冻结资金。每个部署只有一个审计方，所以按司法辖区分别部署，就能让每个审计方只管自己的辖区。值得知道哪些内容仍然公开：已注册账户的地址和用户名，以及资金进出隐私池时的地址、代币和金额。所以盯着链上的竞争对手能看到资金进出隐私池，但看不到公司在池内付给了谁。
+
+按文档描述，这两款产品都不像 Canton 的查看方列表那样逐笔决定审计方能看什么。作为交换，Enygma Public 运行在任何人都能加入的链上，Sovereign 则让链内付款留在机构自己的防火墙之后。
 
 ## 我没有运行的其他方案
 
