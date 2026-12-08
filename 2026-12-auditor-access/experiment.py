@@ -316,16 +316,24 @@ def main():
 
     # T5 the company withdraws the auditor's login
     log("T5 the company restarts its node with the auditor's login removed")
+    # a fresh auditor token just before the restart, well inside Besu's five-minute token lifetime,
+    # so a refusal afterwards comes from the restart and not from the token expiring
+    fresh = login("auditor", NET["logins"]["auditor"]["password"])
+    fresh_ok = rpc("company-ledger", "eth_getTransactionByHash", [l1["tx"]], fresh["token"], raw=True)
+    t_fresh = time.time()
     subprocess.run(a.revoke_login, shell=True, cwd=HERE, check=True)
     wait(lambda: login("company", NET["logins"]["company"]["password"])["http"] == 200, "company ledger after restart", 120)
     TOK["company2"] = login("company", NET["logins"]["company"]["password"])["token"]
     wait(lambda: int(rpc("company-ledger", "eth_blockNumber", token=TOK["company2"]), 16) > head2, "blocks after restart", 60)
-    old = rpc("company-ledger", "eth_getTransactionByHash", [l1["tx"]], TOK["auditor"], raw=True)
+    old = rpc("company-ledger", "eth_getTransactionByHash", [l1["tx"]], fresh["token"], raw=True)
     t5 = {"auditor_login_after_http": login("auditor", NET["logins"]["auditor"]["password"])["http"],
+          "fresh_token_before_restart_http": fresh_ok.get("http"), "fresh_token_before_restart_answered": bool(fresh_ok.get("result")),
+          "fresh_token_age_at_check_s": round(time.time() - t_fresh, 1),
           "old_auditor_token_http": old.get("http"), "old_auditor_token_result": "result" in old,
           "company_still_reads_p1": observe("company-ledger", l1, TOK["company2"])["reads_payment"]}
-    log(f"  auditor login after restart: HTTP {t5['auditor_login_after_http']}; auditor's old token: HTTP {t5['old_auditor_token_http']} "
-        f"answered={t5['old_auditor_token_result']}; company still reads payment 1={t5['company_still_reads_p1']}")
+    log(f"  auditor token taken just before the restart: HTTP {t5['fresh_token_before_restart_http']} answered={t5['fresh_token_before_restart_answered']}; "
+        f"same token after the restart ({t5['fresh_token_age_at_check_s']} s old): HTTP {t5['old_auditor_token_http']} answered={t5['old_auditor_token_result']}")
+    log(f"  auditor login after restart: HTTP {t5['auditor_login_after_http']}; company still reads payment 1={t5['company_still_reads_p1']}")
     OUT["tests"]["T5_revoke_login"] = t5
 
     # result table: per setup, who reads the in-scope payment (P1) and the out-of-scope payment (P2), and what the auditor can do
@@ -335,7 +343,8 @@ def main():
                                         "auditor_reads_p2": t1["views"]["auditor"]["p2"]["reads_payment"]},
         "Own ledger, auditor login (read methods)": {"competitor_reads_p1": no_login.get("http") == 200 and bool(no_login.get("result")),
                                                      "auditor_reads_p1": auditor_view["p1"]["reads_payment"], "auditor_reads_p2": auditor_view["p2"]["reads_payment"],
-                                                     "auditor_can_send": attempts["eth_sendRawTransaction"]["accepted"]},
+                                                     "auditor_can_send": attempts["eth_sendRawTransaction"]["accepted"],
+                                                     "refused_after_withdrawal": t5["auditor_login_after_http"] == 401 and not t5["old_auditor_token_result"]},
         "Own ledger, auditor node": {"competitor_reads_p1": t3["competitor-node"]["p1"]["reads_payment"], "auditor_reads_p1": t3["auditor-node"]["p1"]["reads_payment"],
                                      "auditor_reads_p2": t3["auditor-node"]["p2"]["reads_payment"],
                                      "keeps_copy_after_removal": t4["auditor_node_p1_still"]["reads_payment"], "gets_new_payment_after_removal": t4["auditor_node_p3"]["reads_payment"]},
