@@ -1,0 +1,35 @@
+block 16133805, 2026-12-09 20:57:28 UTC
+LAYER 1  Rayls Token One 02 (RLSTKONE02, Lagoon v0.6.0)
+  share price 1.008789 BRL1.p; total assets 257,369.279449; shares 255,126.954040; cap 300,000
+  waiting in the pending silo: 0.000000 BRL1.p
+  fees (basis points): {'management': 0, 'performance': 0, 'entry': 0, 'exit': 50, 'haircut': 0}; NAV valid now True; paused False
+  vault Safe holds 254,350.086331 TKONE02 and 0.000000 BRL1.p
+LAYER 2  TokenOne TIDC02 (TKONE02, RwaVaultV3)
+  share price 1.011870; total assets 257,379.409351 = idle on-chain 5.000000 + deployed (reported) 257,374.409351
+  last report 2026-12-09 12:11:10 UTC (8.77 h ago); deposits and withdrawals stop if older than 24 h; one report may move it at most 10%
+CHECK  vault total assets 257,369.279449 vs Safe position at fund price 257,369.279449 (difference +0.000000)
+  cycle: NAV proposed 2026-11-18 12:28:20 UTC, settled 2026-11-18 12:28:25 UTC (0 BRL1.p), shares claimed for depositors None
+  cycle: NAV proposed 2026-11-18 13:00:13 UTC, settled 2026-11-18 13:00:19 UTC (0 BRL1.p), shares claimed for depositors None
+  cycle: NAV proposed 2026-11-19 13:00:10 UTC, settled 2026-11-19 13:00:16 UTC (1.000000 BRL1.p), shares claimed for depositors 2026-11-19 13:00:24 UTC
+  cycle: NAV proposed 2026-11-19 15:09:14 UTC, settled 2026-11-19 15:09:21 UTC (99924.879672 BRL1.p), shares claimed for depositors 2026-11-19 15:09:29 UTC
+  cycle: NAV proposed 2026-11-20 15:12:18 UTC, settled 2026-11-20 15:12:23 UTC (155345.599318 BRL1.p), shares claimed for depositors None
+  cycle: NAV proposed 2026-11-21 13:00:11 UTC, settled 2026-11-21 13:00:16 UTC (0 BRL1.p), shares claimed for depositors None
+  cycle: NAV proposed 2026-11-22 13:00:12 UTC, settled 2026-11-22 13:00:19 UTC (0 BRL1.p), shares claimed for depositors None
+  cycle: NAV proposed 2026-11-23 13:00:12 UTC, settled 2026-11-23 13:00:20 UTC (0 BRL1.p), shares claimed for depositors None
+  cycle: NAV proposed 2026-11-23 16:01:42 UTC, settled 2026-11-23 16:01:52 UTC (0 BRL1.p), shares claimed for depositors None
+  cycle: NAV proposed 2026-11-24 13:00:09 UTC, settled 2026-11-24 13:00:16 UTC (0 BRL1.p), shares claimed for depositors None
+  cycle: NAV proposed 2026-11-25 13:00:09 UTC, settled 2026-11-25 13:00:17 UTC (0 BRL1.p), shares claimed for depositors None
+  cycle: NAV proposed 2026-11-26 13:00:09 UTC, settled 2026-11-26 13:00:17 UTC (0 BRL1.p), shares claimed for depositors None
+  cycle: NAV proposed 2026-11-27 13:00:12 UTC, settled 2026-11-27 13:00:20 UTC (0 BRL1.p), shares claimed for depositors None
+  cycle: NAV proposed 2026-11-28 13:00:21 UTC, settled 2026-11-28 13:00:27 UTC (0 BRL1.p), shares claimed for depositors None
+  cycle: NAV proposed 2026-11-29 13:00:12 UTC, settled 2026-11-29 13:00:21 UTC (5.000000 BRL1.p), shares claimed for depositors 2026-11-29 13:00:29 UTC
+  cycle: NAV proposed 2026-11-30 13:00:14 UTC, settled 2026-11-30 13:00:19 UTC (0 BRL1.p), shares claimed for depositors None
+  cycle: NAV proposed 2026-12-01 13:00:12 UTC, settled 2026-12-01 13:00:21 UTC (0 BRL1.p), shares claimed for depositors None
+  cycle: NAV proposed 2026-12-02 13:00:17 UTC, settled 2026-12-02 13:00:36 UTC (0 BRL1.p), shares claimed for depositors None
+  cycle: NAV proposed 2026-12-03 13:00:12 UTC, settled 2026-12-03 13:00:18 UTC (0 BRL1.p), shares claimed for depositors None
+  cycle: NAV proposed 2026-12-04 13:00:08 UTC, settled 2026-12-04 13:00:13 UTC (0 BRL1.p), shares claimed for depositors None
+  cycle: NAV proposed 2026-12-05 13:00:13 UTC, settled 2026-12-05 13:00:20 UTC (0 BRL1.p), shares claimed for depositors None
+  cycle: NAV proposed 2026-12-06 13:00:11 UTC, settled 2026-12-06 13:00:16 UTC (0 BRL1.p), shares claimed for depositors None
+  cycle: NAV proposed 2026-12-07 13:00:09 UTC, settled 2026-12-07 13:00:14 UTC (0 BRL1.p), shares claimed for depositors None
+  cycle: NAV proposed 2026-12-08 13:00:10 UTC, settled 2026-12-08 13:00:16 UTC (0 BRL1.p), shares claimed for depositors None
+  cycle: NAV proposed 2026-12-09 13:00:09 UTC, settled 2026-12-09 13:00:14 UTC (0 BRL1.p), shares claimed for depositors None
