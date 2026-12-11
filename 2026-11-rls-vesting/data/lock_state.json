@@ -1,7 +1,7 @@
 {
- "run_utc": "2026-12-10 23:32 UTC",
- "block": 16208149,
- "block_time": "2026-12-10 23:32 UTC",
+ "run_utc": "2026-12-11 15:47 UTC",
+ "block": 16253572,
+ "block_time": "2026-12-11 15:47 UTC",
  "totalAmount": 1070493535000000000000000000,
  "ownerCount": 3,
  "adminCount": 5,
@@ -31,7 +31,7 @@
    "admin_now": true,
    "kind": "plain account",
    "multisig": "",
-   "rayls_tx_count": 126
+   "rayls_tx_count": 127
   },
   {
    "account": "0x5dd644b83afc71ac224aca6aa7c03b1adfe8d44d",
