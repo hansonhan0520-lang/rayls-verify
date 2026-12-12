@@ -1,7 +1,7 @@
 {
- "run_utc": "2026-12-11 15:47 UTC",
- "block": 16253572,
- "block_time": "2026-12-11 15:47 UTC",
+ "run_utc": "2026-12-12 09:55 UTC",
+ "block": 16304180,
+ "block_time": "2026-12-12 09:55 UTC",
  "totalAmount": 1070493535000000000000000000,
  "ownerCount": 3,
  "adminCount": 5,
@@ -106,6 +106,6 @@
   "claim_as_admin_at_12th_date": "succeeds, returns 267,623,383.750000 RLS",
   "claim_as_admin_at_last_date": "succeeds, returns 1,070,493,535.000000 RLS"
  },
- "rls_total_supply_on_rayls": "1,445,653,466.031744",
- "lock_share_of_rayls_supply": 74.05
+ "rls_total_supply_on_rayls": "1,449,219,167.404262",
+ "lock_share_of_rayls_supply": 73.87
 }
