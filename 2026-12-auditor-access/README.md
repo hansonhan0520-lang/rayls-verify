@@ -1,6 +1,6 @@
 # How can a company let auditors see its on-chain payments but hide them from competitors?
 
-[中文版](README_ZH.md)
+[中文版](README_ZH.md) · [Binance Square copy (Chinese)](https://www.binance.com/zh-CN/square/post/398017174848777) · [Quick Take on X](https://x.com/Hanson0520/status/2131667212801077613)
 
 A company that pays suppliers on-chain can let its auditor read those payments, and keep competitors out, by putting the payments on a ledger that no competitor's node stores and giving the auditor a view of its own: a read-only login or a node on the company's own ledger, a viewer role on each payment (Canton), or an auditor key that decrypts shielded payments (Rayls Enygma Public, a testnet pilot). An allowlist on a shared chain does not do it: in my test on 8 December 2026, a competitor's node on a shared Hyperledger Besu chain read both of the company's payments in full.
 
