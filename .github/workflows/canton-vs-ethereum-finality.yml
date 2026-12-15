@@ -1,0 +1,36 @@
+name: canton-vs-ethereum-finality
+# Longer finality reading for 2026-12-canton-vs-ethereum: Ethereum mainnet and Rayls Public Chain, public RPCs only.
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: How long to read
+        default: "25"
+      every:
+        description: Seconds between readings
+        default: "15"
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: 2026-12-canton-vs-ethereum
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read finality
+        run: python3 finality.py --minutes "${{ inputs.minutes }}" --every "${{ inputs.every }}"
+      - name: Commit data and log
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A data runs || true
+          git commit -m "canton-vs-ethereum finality reading $(date -u +%Y-%m-%dT%H:%MZ) by ${GITHUB_TRIGGERING_ACTOR}" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase --autostash && git push && exit 0; sleep 5; done
+          exit 1
