@@ -1,0 +1,28 @@
+Canton vs Ethereum experiment, 2026-12-15T153146Z-x86_64
+T1 Canton (5 participant nodes): one DvP trade
+  before       seller: 100.0000000000 BOND | buyer: 98000.0000000000 USD, 98500.0000000000 USD
+  after_failed seller: 100.0000000000 BOND | buyer: 98000.0000000000 USD, 98500.0000000000 USD
+  after_trade  seller: 98500.0000000000 USD | buyer: 100.0000000000 BOND, 98000.0000000000 USD
+  pay_short_98000: rejected: CommandFailure DAML_FAILURE
+  pay_98500: accepted 
+  seller    holds 1 contract(s), received 4 transaction(s); its view of the trade: ['Exercised Swap.Accept', 'Exercised Iou.Transfer', 'Created Iou 100.00 BOND owned by Buyer', 'Exercised Iou.Transfer', 'Created Iou 98,500.00 USD owned by Seller']
+  buyer     holds 2 contract(s), received 5 transaction(s); its view of the trade: ['Exercised Swap.Accept', 'Exercised Iou.Transfer', 'Created Iou 100.00 BOND owned by Buyer', 'Exercised Iou.Transfer', 'Created Iou 98,500.00 USD owned by Seller']
+  registrar holds 1 contract(s), received 3 transaction(s); its view of the trade: ['Exercised Iou.Transfer', 'Created Iou 100.00 BOND owned by Buyer']
+  cashbank  holds 2 contract(s), received 3 transaction(s); its view of the trade: ['Exercised Iou.Transfer', 'Created Iou 98,500.00 USD owned by Seller']
+  outsider  holds 0 contract(s), received 0 transaction(s); its view of the trade: nothing
+T2 Ethereum (geth dev chain): the same DvP trade
+  seller offers 100.00 BOND for 98,500.00 USD (offer 1, tx e7316514ce…)
+  buyer accepts with 98,000.00 approved: status 0, block 14; holdings unchanged=True
+  buyer accepts with 98,500.00 approved: status 1, block 16; holdings {'seller': {'BOND': 0.0, 'USD': 98500.0}, 'buyer': {'BOND': 100.0, 'USD': 0.0}}
+  any node reads the trade: [{'token': 'BOND token', 'from': 'seller', 'to': 'buyer', 'amount': 100.0}, {'token': 'USD token', 'from': 'buyer', 'to': 'seller', 'amount': 98500.0}]
+  any node reads the failed attempt too: status 0, sender buyer, call 0x19b05f49
+T3 finality, live: how far the finalized block trails the newest block (no keys, public RPCs)
+  ethereum 8 readings 15:32:14-15:34:02 UTC: finalized trails newest by 67-76 blocks, 804-912 s
+  rayls    8 readings 15:32:15-15:34:02 UTC: finalized trails newest by 0-0 blocks, 0-0 s
+
+result table (Y = yes)
+  Another bank on the network sees the trade   Canton=n Ethereum=Y
+  Cash bank sees the bond leg                  Canton=n Ethereum=Y
+  Registrar sees the cash leg                  Canton=n Ethereum=Y
+  Failed attempt visible to others             Canton=n Ethereum=Y
+  Both legs or neither                         Canton=Y Ethereum=Y
