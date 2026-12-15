@@ -1,0 +1,428 @@
+{
+ "stamp_utc": "2026-12-15T153215Z-x86_64",
+ "tests": {
+  "T1_canton": {
+   "canton_version": "Canton: 3.6.3",
+   "attempts": {
+    "pay_short_98000": {
+     "result": "rejected: CommandFailure",
+     "error_code": "DAML_FAILURE",
+     "cause": "Interpretation error: Error: User failure: UNHANDLED_EXCEPTION/DA.Exception.AssertionFailed:AssertionFailed (error category 9): Assertion fa"
+    },
+    "pay_98500": {
+     "result": "accepted",
+     "error_code": null,
+     "cause": null
+    }
+   },
+   "holdings": {
+    "before.Seller": "100.0000000000 BOND",
+    "before.Buyer": "98000.0000000000 USD, 98500.0000000000 USD",
+    "after_failed.Seller": "100.0000000000 BOND",
+    "after_failed.Buyer": "98000.0000000000 USD, 98500.0000000000 USD",
+    "after_trade.Seller": "98500.0000000000 USD",
+    "after_trade.Buyer": "100.0000000000 BOND, 98000.0000000000 USD"
+   },
+   "contracts_held": {
+    "seller": [
+     "Iou 98,500.00 USD"
+    ],
+    "buyer": [
+     "Iou 98,000.00 USD",
+     "Iou 100.00 BOND"
+    ],
+    "registrar": [
+     "Iou 100.00 BOND"
+    ],
+    "cashbank": [
+     "Iou 98,000.00 USD",
+     "Iou 98,500.00 USD"
+    ],
+    "outsider": []
+   },
+   "transactions_received": {
+    "seller": 4,
+    "buyer": 5,
+    "registrar": 3,
+    "cashbank": 3,
+    "outsider": 0
+   },
+   "all_transactions": {
+    "seller": [
+     [
+      "Created Iou 100.00 BOND owned by Seller"
+     ],
+     [
+      "Exercised Iou.Share",
+      "Created Iou 100.00 BOND owned by Seller"
+     ],
+     [
+      "Created Swap"
+     ],
+     [
+      "Exercised Swap.Accept",
+      "Exercised Iou.Transfer",
+      "Created Iou 100.00 BOND owned by Buyer",
+      "Exercised Iou.Transfer",
+      "Created Iou 98,500.00 USD owned by Seller"
+     ]
+    ],
+    "buyer": [
+     [
+      "Created Iou 98,500.00 USD owned by Buyer"
+     ],
+     [
+      "Created Iou 98,000.00 USD owned by Buyer"
+     ],
+     [
+      "Created Iou 100.00 BOND owned by Seller"
+     ],
+     [
+      "Created Swap"
+     ],
+     [
+      "Exercised Swap.Accept",
+      "Exercised Iou.Transfer",
+      "Created Iou 100.00 BOND owned by Buyer",
+      "Exercised Iou.Transfer",
+      "Created Iou 98,500.00 USD owned by Seller"
+     ]
+    ],
+    "registrar": [
+     [
+      "Created Iou 100.00 BOND owned by Seller"
+     ],
+     [
+      "Exercised Iou.Share",
+      "Created Iou 100.00 BOND owned by Seller"
+     ],
+     [
+      "Exercised Iou.Transfer",
+      "Created Iou 100.00 BOND owned by Buyer"
+     ]
+    ],
+    "cashbank": [
+     [
+      "Created Iou 98,500.00 USD owned by Buyer"
+     ],
+     [
+      "Created Iou 98,000.00 USD owned by Buyer"
+     ],
+     [
+      "Exercised Iou.Transfer",
+      "Created Iou 98,500.00 USD owned by Seller"
+     ]
+    ],
+    "outsider": []
+   },
+   "trade_view": {
+    "seller": {
+     "update_id": "1220539331974709\u2026",
+     "events": [
+      "Exercised Swap.Accept",
+      "Exercised Iou.Transfer",
+      "Created Iou 100.00 BOND owned by Buyer",
+      "Exercised Iou.Transfer",
+      "Created Iou 98,500.00 USD owned by Seller"
+     ]
+    },
+    "buyer": {
+     "update_id": "1220539331974709\u2026",
+     "events": [
+      "Exercised Swap.Accept",
+      "Exercised Iou.Transfer",
+      "Created Iou 100.00 BOND owned by Buyer",
+      "Exercised Iou.Transfer",
+      "Created Iou 98,500.00 USD owned by Seller"
+     ]
+    },
+    "registrar": {
+     "update_id": "1220539331974709\u2026",
+     "events": [
+      "Exercised Iou.Transfer",
+      "Created Iou 100.00 BOND owned by Buyer"
+     ]
+    },
+    "cashbank": {
+     "update_id": "1220539331974709\u2026",
+     "events": [
+      "Exercised Iou.Transfer",
+      "Created Iou 98,500.00 USD owned by Seller"
+     ]
+    },
+    "outsider": null
+   },
+   "completed": true,
+   "one_transaction_id": true,
+   "checks": {
+    "outsider_received_anything": false,
+    "cashbank_sees_bond_leg": false,
+    "cashbank_sees_swap": false,
+    "registrar_sees_cash_leg": false,
+    "registrar_sees_swap": false,
+    "buyer_sees_both_legs": true,
+    "seller_sees_both_legs": true,
+    "short_payment_rejected": true,
+    "holdings_unchanged_after_failure": true,
+    "trade_settled": true,
+    "failed_attempt_reached_another_node": false
+   }
+  },
+  "T2_ethereum": {
+   "client": "Geth/v1.17.1-stable-16783c16/linux-amd64/go1.25.7",
+   "chain_id": 1337,
+   "holdings_before": {
+    "seller": {
+     "BOND": 100.0,
+     "USD": 0.0
+    },
+    "buyer": {
+     "BOND": 0.0,
+     "USD": 98500.0
+    }
+   },
+   "holdings_after_failed": {
+    "seller": {
+     "BOND": 100.0,
+     "USD": 0.0
+    },
+    "buyer": {
+     "BOND": 0.0,
+     "USD": 98500.0
+    }
+   },
+   "holdings_after_trade": {
+    "seller": {
+     "BOND": 0.0,
+     "USD": 98500.0
+    },
+    "buyer": {
+     "BOND": 100.0,
+     "USD": 0.0
+    }
+   },
+   "failed_status": 0,
+   "trade_status": 1,
+   "outsider_view": {
+    "trade": {
+     "status": 1,
+     "block": 16,
+     "sender": "buyer",
+     "target": "DvP contract",
+     "input_selector": "0x19b05f49",
+     "transfer_legs": [
+      {
+       "token": "BOND token",
+       "from": "seller",
+       "to": "buyer",
+       "amount": 100.0
+      },
+      {
+       "token": "USD token",
+       "from": "buyer",
+       "to": "seller",
+       "amount": 98500.0
+      }
+     ]
+    },
+    "failed_attempt": {
+     "status": 0,
+     "block": 14,
+     "sender": "buyer",
+     "target": "DvP contract",
+     "input_selector": "0x19b05f49",
+     "transfer_legs": []
+    },
+    "offer_terms_by_eth_call": {
+     "seller": "seller",
+     "buyer": "buyer",
+     "asset_amount": 100.0,
+     "cash_amount": 98500.0
+    }
+   },
+   "atomic_failure": true,
+   "outsider_reads_both_legs": true
+  },
+  "T3_finality": {
+   "ethereum_rpc": "https://ethereum-rpc.publicnode.com",
+   "rayls_rpc": "https://mainnet-rpc.rayls.com",
+   "ethereum": [
+    {
+     "head": 26636621,
+     "finalized": 26636552,
+     "lag_blocks": 69,
+     "lag_seconds": 828,
+     "read_utc": "15:32:44"
+    },
+    {
+     "head": 26636622,
+     "finalized": 26636552,
+     "lag_blocks": 70,
+     "lag_seconds": 840,
+     "read_utc": "15:32:59"
+    },
+    {
+     "head": 26636624,
+     "finalized": 26636552,
+     "lag_blocks": 72,
+     "lag_seconds": 864,
+     "read_utc": "15:33:14"
+    },
+    {
+     "head": 26636625,
+     "finalized": 26636552,
+     "lag_blocks": 73,
+     "lag_seconds": 876,
+     "read_utc": "15:33:30"
+    },
+    {
+     "head": 26636626,
+     "finalized": 26636552,
+     "lag_blocks": 74,
+     "lag_seconds": 888,
+     "read_utc": "15:33:45"
+    },
+    {
+     "head": 26636627,
+     "finalized": 26636552,
+     "lag_blocks": 75,
+     "lag_seconds": 900,
+     "read_utc": "15:34:00"
+    },
+    {
+     "head": 26636629,
+     "finalized": 26636552,
+     "lag_blocks": 77,
+     "lag_seconds": 924,
+     "read_utc": "15:34:15"
+    },
+    {
+     "head": 26636630,
+     "finalized": 26636552,
+     "lag_blocks": 78,
+     "lag_seconds": 936,
+     "read_utc": "15:34:30"
+    }
+   ],
+   "rayls": [
+    {
+     "head": 16520595,
+     "finalized": 16520595,
+     "lag_blocks": 0,
+     "lag_seconds": 0,
+     "read_utc": "15:32:44"
+    },
+    {
+     "head": 16520607,
+     "finalized": 16520607,
+     "lag_blocks": 0,
+     "lag_seconds": 0,
+     "read_utc": "15:32:59"
+    },
+    {
+     "head": 16520618,
+     "finalized": 16520618,
+     "lag_blocks": 0,
+     "lag_seconds": 0,
+     "read_utc": "15:33:14"
+    },
+    {
+     "head": 16520630,
+     "finalized": 16520630,
+     "lag_blocks": 0,
+     "lag_seconds": 0,
+     "read_utc": "15:33:30"
+    },
+    {
+     "head": 16520642,
+     "finalized": 16520642,
+     "lag_blocks": 0,
+     "lag_seconds": 0,
+     "read_utc": "15:33:45"
+    },
+    {
+     "head": 16520654,
+     "finalized": 16520654,
+     "lag_blocks": 0,
+     "lag_seconds": 0,
+     "read_utc": "15:34:00"
+    },
+    {
+     "head": 16520666,
+     "finalized": 16520666,
+     "lag_blocks": 0,
+     "lag_seconds": 0,
+     "read_utc": "15:34:15"
+    },
+    {
+     "head": 16520677,
+     "finalized": 16520677,
+     "lag_blocks": 0,
+     "lag_seconds": 0,
+     "read_utc": "15:34:30"
+    }
+   ],
+   "ethereum_summary": {
+    "samples": 8,
+    "lag_seconds_min": 828,
+    "lag_seconds_max": 936,
+    "lag_blocks_min": 69,
+    "lag_blocks_max": 78,
+    "first_read_utc": "15:32:44",
+    "last_read_utc": "15:34:30"
+   },
+   "rayls_summary": {
+    "samples": 8,
+    "lag_seconds_min": 0,
+    "lag_seconds_max": 0,
+    "lag_blocks_min": 0,
+    "lag_blocks_max": 0,
+    "first_read_utc": "15:32:44",
+    "last_read_utc": "15:34:30"
+   }
+  }
+ },
+ "env": {
+  "python": "3.12.16",
+  "machine": "x86_64",
+  "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "github_run_url": "https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/49576643116",
+  "triggered_by": "hansonhan0520-lang",
+  "commit": "c529f82dc19223db07240b9efa5322a335b0fd3b",
+  "canton_tarball_sha256": "d18701d8100caef6d86d55f5caf868e8788b44fa8220601da9f6a75d4d6f184d",
+  "geth_tarball_sha256": "49b5c17c8db5b61d2be6afb9f853d50ebad81592a0de96afdf502720a56ac4e6",
+  "contracts": {
+   "Token": {
+    "compiler": "vyper 0.4.3",
+    "source_sha256": "a33b8f1d07ee7a456afda2cbcd09a81eb5e9d2db25fabc2fff1a3891101eecec"
+   },
+   "DvP": {
+    "compiler": "vyper 0.4.3",
+    "source_sha256": "63928404c291dc797b30d51a4e27e693d40ea4485feebc90c329ad0cf9baf314"
+   }
+  },
+  "geth_client": "Geth/v1.17.1-stable-16783c16/linux-amd64/go1.25.7"
+ },
+ "comparison": {
+  "Another bank on the network sees the trade": {
+   "canton": false,
+   "ethereum": true
+  },
+  "Cash bank sees the bond leg": {
+   "canton": false,
+   "ethereum": true
+  },
+  "Registrar sees the cash leg": {
+   "canton": false,
+   "ethereum": true
+  },
+  "Failed attempt visible to others": {
+   "canton": false,
+   "ethereum": true
+  },
+  "Both legs or neither": {
+   "canton": true,
+   "ethereum": true
+  }
+ }
+}
