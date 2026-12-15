@@ -1,0 +1,66 @@
+name: canton-vs-ethereum
+# Canton vs Ethereum experiment (2026-12-canton-vs-ethereum). Anyone can rerun it: Actions -> canton-vs-ethereum -> Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      canton_version:
+        description: Canton open-source release
+        default: "3.6.3"
+      geth_version:
+        description: go-ethereum (geth) release, e.g. 1.17.1
+        default: "1.17.1"
+      runner:
+        description: Runner (ubuntu-24.04 = x64, ubuntu-24.04-arm = ARM64)
+        default: ubuntu-24.04
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ${{ inputs.runner || 'ubuntu-24.04' }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: 2026-12-canton-vs-ethereum
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - run: pip install --quiet web3==7.16.0 vyper==0.4.3
+      - name: Rebuild the contracts and check they match the committed artifacts
+        run: python3 contracts/build_contract.py && git diff --exit-code contracts/
+      - name: Download Canton ${{ inputs.canton_version }} from its GitHub release
+        run: |
+          V=${{ inputs.canton_version }}
+          curl -sSfL -o /tmp/canton.tgz "https://github.com/digital-asset/canton/releases/download/v$V/canton-open-source-$V.tar.gz"
+          echo "CANTON_SHA256=$(sha256sum /tmp/canton.tgz | cut -d' ' -f1)" >> "$GITHUB_ENV"
+          mkdir -p /tmp/canton && tar xzf /tmp/canton.tgz -C /tmp/canton --strip-components=1
+      - name: Download geth ${{ inputs.geth_version }} from the official go-ethereum build store
+        run: |
+          ARCH=$([ "$(uname -m)" = aarch64 ] && echo arm64 || echo amd64)
+          V=${{ inputs.geth_version }}
+          F=$(curl -sSf "https://gethstore.blob.core.windows.net/builds?restype=container&comp=list&prefix=geth-linux-$ARCH-$V-&maxresults=50" \
+                | grep -o "geth-linux-$ARCH-$V-[0-9a-f]*\.tar\.gz" | sort -u | tail -1)
+          echo "using $F"
+          curl -sSfL -o /tmp/geth.tgz "https://gethstore.blob.core.windows.net/builds/$F"
+          echo "GETH_SHA256=$(sha256sum /tmp/geth.tgz | cut -d' ' -f1)" >> "$GITHUB_ENV"
+          mkdir -p /tmp/geth && tar xzf /tmp/geth.tgz -C /tmp/geth --strip-components=1 && /tmp/geth/geth version | head -2
+      - name: Run the experiment (Canton DvP, Ethereum DvP, live finality readings)
+        env:
+          CANTON_HOME: /tmp/canton
+          GETH: /tmp/geth/geth
+        run: ./run.sh
+      - name: Commit data and logs
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git status --short | head -20
+          git add -A data runs || true
+          git commit -m "canton-vs-ethereum run $(date -u +%Y-%m-%dT%H:%MZ) by ${GITHUB_TRIGGERING_ACTOR}" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase --autostash && git push && exit 0; sleep 5; done
+          exit 1

@@ -1,0 +1,71 @@
+// Canton part of the Canton-vs-Ethereum experiment: one delivery-versus-payment (DvP) trade on a 5-node Canton network,
+// using the Iou and Swap templates that ship with Canton (daml/CantonExamples). Prints RESULT lines for experiment.py.
+import com.daml.ledger.api.v2.transaction_filter.TransactionShape
+def out(k: String, v: Any): Unit = println("RESULT\t" + k + "\t" + v)
+def cid(s: String) = com.digitalasset.daml.lf.value.Value.ContractId.assertFromString(s)
+
+nodes.local.start()
+bootstrap.synchronizer_local()
+participants.local.foreach(_.synchronizers.connect_local(sequencer1, alias = "da"))
+participants.all.dars.upload(sys.props.getOrElse("dar", "dars/CantonExamples.dar"))
+
+val sellerP    = seller.parties.enable("Seller")       // holds the tokenised bond
+val buyerP     = buyer.parties.enable("Buyer")         // pays cash
+val registrarP = registrar.parties.enable("Registrar") // issues the bond holding (asset leg)
+val cashbankP  = cashbank.parties.enable("CashBank")   // issues the cash (payment leg)
+val outsiderP  = outsider.parties.enable("OtherBank")  // a bank on the same network with no part in the trade
+val pkg = seller.packages.find_by_module("Swap").head
+type P = com.digitalasset.canton.topology.PartyId
+
+def iou(issuer: P, owner: P, value: Double, ccy: String) =
+  ledger_api_utils.create(pkg.packageId, "Iou", "Iou", Map("payer" -> issuer, "owner" -> owner, "amount" -> Map("value" -> value, "currency" -> ccy), "viewers" -> List()))
+def find(node: com.digitalasset.canton.console.LocalParticipantReference, p: P, ccy: String, value: Double) =
+  node.ledger_api.state.acs.of_party(p).find(e => e.templateId.entityName == "Iou" && e.arguments.get("amount.currency").contains(ccy) && e.arguments.get("amount.value").exists(_.toString.toDouble == value)).get.contractId
+
+registrar.ledger_api.commands.submit(Seq(registrarP), Seq(iou(registrarP, sellerP, 100.0, "BOND")))      // 100 bond units to the seller
+cashbank.ledger_api.commands.submit(Seq(cashbankP), Seq(iou(cashbankP, buyerP, 98500.0, "USD")))        // the right payment
+cashbank.ledger_api.commands.submit(Seq(cashbankP), Seq(iou(cashbankP, buyerP, 98000.0, "USD")))        // a short payment, for the failure test
+utils.retry_until_true { buyer.ledger_api.state.acs.of_party(buyerP).size == 2 && seller.ledger_api.state.acs.of_party(sellerP).size == 1 }
+// the buyer must be able to see the bond it is buying: the seller shares its holding with the buyer first
+seller.ledger_api.commands.submit(Seq(sellerP), Seq(ledger_api_utils.exercise(pkg.packageId, "Iou", "Iou", "Share", Map("viewer" -> buyerP), find(seller, sellerP, "BOND", 100.0))))
+utils.retry_until_true { buyer.ledger_api.state.acs.of_party(buyerP).exists(_.arguments.get("amount.currency").contains("BOND")) }
+val bond = find(seller, sellerP, "BOND", 100.0)
+seller.ledger_api.commands.submit(Seq(sellerP), Seq(ledger_api_utils.create(pkg.packageId, "Swap", "Swap",
+  Map("party1" -> sellerP, "party2" -> buyerP, "iou1" -> cid(bond), "exchangeRate" -> 985.0, "currencyDesired" -> "USD"))))
+utils.retry_until_true { buyer.ledger_api.state.acs.of_party(buyerP).exists(_.templateId.entityName == "Swap") }
+val swap = buyer.ledger_api.state.acs.of_party(buyerP).find(_.templateId.entityName == "Swap").get.contractId
+out("offer", "Seller offers 100 BOND for 98500 USD (985.00 each)")
+
+def accept(cash: String) = buyer.ledger_api.commands.submit(Seq(buyerP), Seq(ledger_api_utils.exercise(pkg.packageId, "Swap", "Swap", "Accept", Map("iou2" -> cid(cash)), swap)))
+def attempt(label: String)(f: => Any): Unit = {
+  println("ATTEMPT-BEGIN\t" + label)
+  val r: String = try { f; "accepted" } catch { case e: Throwable => "rejected: " + e.getClass.getSimpleName }
+  out("attempt." + label, r)
+  println("ATTEMPT-END\t" + label)
+}
+def holdings(tag: String): Unit = Seq(seller -> sellerP, buyer -> buyerP).foreach { case (n, p) =>
+  out(tag + "." + p.toString.takeWhile(_ != ':'), n.ledger_api.state.acs.of_party(p).filter(_.templateId.entityName == "Iou")
+    .filter(_.arguments.get("owner").exists(_.toString == p.toProtoPrimitive))
+    .map(e => s"${e.arguments("amount.value")} ${e.arguments("amount.currency")}").sorted.mkString(", "))
+}
+holdings("before")
+attempt("pay_short_98000") { accept(find(buyer, buyerP, "USD", 98000.0)) }
+holdings("after_failed")
+attempt("pay_98500") { accept(find(buyer, buyerP, "USD", 98500.0)) }
+utils.retry_until_true { seller.ledger_api.state.acs.of_party(sellerP).exists(_.arguments.get("amount.currency").contains("USD")) }
+Thread.sleep(2000)
+holdings("after_trade")
+
+// What each organisation's own node stores now
+Seq(seller -> "seller", buyer -> "buyer", registrar -> "registrar", cashbank -> "cashbank", outsider -> "outsider").foreach { case (n, name) =>
+  val acs = n.ledger_api.state.acs.of_all()
+  out("acs." + name + ".count", acs.size)
+  acs.foreach(e => out("acs." + name + ".contract", e.templateId.entityName + "|" + e.arguments.get("amount.value").getOrElse("") + "|" + e.arguments.get("amount.currency").getOrElse("")))
+}
+// The trade transaction as each party's node received it (ledger effects = the full tree that party may see)
+Seq((seller, sellerP, "seller"), (buyer, buyerP, "buyer"), (registrar, registrarP, "registrar"), (cashbank, cashbankP, "cashbank"), (outsider, outsiderP, "outsider")).foreach { case (n, p, name) =>
+  val txs = n.ledger_api.updates.transactions(Set(p), completeAfter = 100, beginOffsetExclusive = 0L, timeout = com.digitalasset.canton.config.NonNegativeDuration.ofSeconds(5), transactionShape = TransactionShape.TRANSACTION_SHAPE_LEDGER_EFFECTS)
+  out("txs." + name + ".count", txs.size)
+  txs.foreach(t => out("txs." + name + ".tx", t.toString.replaceAll("\\s+", " ").take(40000)))
+}
+out("done", "ok")
