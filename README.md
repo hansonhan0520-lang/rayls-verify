@@ -16,6 +16,7 @@ Every script here is read-only. It only sends `eth_call` and log queries to publ
 
 | Date | Question | Folder | Article |
 |---|---|---|---|
+| 2026-12-15 | Canton vs Ethereum for banks: which is better? One bond-for-cash DvP trade run on both with five institutions: on Canton another bank's node got nothing and each issuer saw only its own leg; on Ethereum any node read both legs and the failed attempt. Finality read live: Ethereum 13.4 to 15.6 min | [`2026-12-canton-vs-ethereum`](2026-12-canton-vs-ethereum/) | posted soon |
 | 2026-12-08 | How can a company let auditors see its on-chain payments but hide them from competitors? Besu logins and nodes vs Canton viewers, tested: a competitor on a shared chain reads everything; a read-only login shows the auditor the whole ledger; a Canton viewer role shows it one payment | [`2026-12-auditor-access`](2026-12-auditor-access/) | [Binance Square](https://www.binance.com/zh-CN/square/post/398017174848777) · [X](https://x.com/Hanson0520/status/2131667212801077613) |
 | 2026-12-03 | What is a private EVM blockchain, and who offers one? A repeatable Besu test: on one shared private chain every member's node reads the whole payment; with a ledger per bank, bank B reads nothing | [`2026-12-private-evm`](2026-12-private-evm/) | [Binance Square](https://www.binance.com/zh-CN/square/post/394796709084775) · [X](https://x.com/Hanson0520/status/2128367860657631391) |
 | 2026-11-26 | How can I make private stablecoin payments that regulators can still audit? Enygma Public on the Rayls testnet: what the public sees of a shielded USDr payment, and a check that all 319 registered accounts escrowed a view key to the auditor | [`2026-11-private-payments`](2026-11-private-payments/) | [Binance Square](https://www.binance.com/zh-CN/square/post/392455600646586) |
@@ -45,6 +46,7 @@ Every script here is read-only. It only sends `eth_call` and log queries to publ
 
 | 日期 | 问题 | 文件夹 | 文章 |
 |---|---|---|---|
+| 2026-12-15 | 银行选 Canton 还是以太坊？同一笔债券换现金的 DvP 交易、五家机构，两边各跑一遍：Canton 上另一家银行的节点什么都没收到，发行方只看到自己那一腿；以太坊上任何节点都能读到两腿和失败的尝试。实时读取终局性：以太坊 13.4 到 15.6 分钟 | [`2026-12-canton-vs-ethereum`](2026-12-canton-vs-ethereum/) | 即将发布 |
 | 2026-12-08 | 公司怎样让审计方看到链上付款，同时不让竞争对手看到？实测 Besu 登录和节点、Canton 查看方：共享链上竞争对手什么都读到；只读登录让审计方看到整本账；Canton 查看方只看到一笔 | [`2026-12-auditor-access`](2026-12-auditor-access/)（[中文版](2026-12-auditor-access/README_ZH.md)） | [币安广场](https://www.binance.com/zh-CN/square/post/398017174848777) · [X](https://x.com/Hanson0520/status/2131667212801077613) |
 | 2026-12-03 | 什么是私有 EVM 区块链，谁在提供？可重复的 Besu 实验：一条共享私有链上每个成员的节点都能读到整笔付款；每家银行一条账本时，B 银行什么都读不到 | [`2026-12-private-evm`](2026-12-private-evm/)（[中文版](2026-12-private-evm/README_ZH.md)） | [币安广场](https://www.binance.com/zh-CN/square/post/394796709084775) · [X](https://x.com/Hanson0520/status/2128367860657631391) |
 | 2026-11-26 | 隐私稳定币支付，怎样做到监管仍能审计？Rayls 测试网上的 Enygma Public：公众能看到一笔隐私 USDr 付款的什么，以及 319 个注册账户是否都把查看密钥托管给审计方 | [`2026-11-private-payments`](2026-11-private-payments/) | [币安广场](https://www.binance.com/zh-CN/square/post/392455600646586) |
