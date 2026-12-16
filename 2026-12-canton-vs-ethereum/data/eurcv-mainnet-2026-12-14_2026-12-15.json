@@ -1,0 +1,25 @@
+{
+ "token": "EURCV (EUR CoinVertible, SG-FORGE)",
+ "contract": "0x5F7827FDeb7c20b443265Fc2F40845B715385Ff2",
+ "rpc": "https://rpc.flashbots.net",
+ "window_utc": [
+  "2026-12-14T00:00:00Z",
+  "2026-12-15T00:00:00Z"
+ ],
+ "blocks": [
+  26624787,
+  26631966
+ ],
+ "decimals": 18,
+ "total_supply_when_read": 142455026.74,
+ "transfer_events": 676,
+ "transactions": 360,
+ "mints": 12,
+ "burns": 14,
+ "plain_transfers": 650,
+ "distinct_addresses_in_plain_transfers": 176,
+ "eurcv_moved_in_plain_transfers": 17630987.28,
+ "every_event_shows_sender_receiver_amount": true,
+ "read_utc": "2026-12-16T01:01:47Z",
+ "github_run_url": "https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/49688867304"
+}
