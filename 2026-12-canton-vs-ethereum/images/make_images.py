@@ -16,11 +16,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RUNS = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(HERE, "..", "data", "run-*.json")))]
 assert RUNS and all(r["comparison"] == RUNS[0]["comparison"] for r in RUNS), "runs disagree; do not draw a single table"
 C = RUNS[0]["comparison"]
-fin = [r["tests"]["T3_finality"] for r in RUNS]
-eth_s = (min(f["ethereum_summary"]["lag_seconds_min"] for f in fin), max(f["ethereum_summary"]["lag_seconds_max"] for f in fin))
-eth_b = (min(f["ethereum_summary"]["lag_blocks_min"] for f in fin), max(f["ethereum_summary"]["lag_blocks_max"] for f in fin))
-rayls_b = max(f["rayls_summary"]["lag_blocks_max"] for f in fin)
+# finality: the separate 25-minute reading (finality.py), not the 2-minute reads inside the runs, which share one window
+FIN = json.load(open(sorted(glob.glob(os.path.join(HERE, "..", "data", "finality-*.json")))[-1]))
+fe, fr = FIN["ethereum_summary"], FIN["rayls_summary"]
+eth_s, eth_b = (fe["lag_seconds_min"], fe["lag_seconds_max"]), (fe["lag_blocks_min"], fe["lag_blocks_max"])
+rayls_b, rayls_n = fr["lag_blocks_max"], fr["readings"]
 mins = (eth_s[0] / 60, eth_s[1] / 60)
+EU = json.load(open(sorted(glob.glob(os.path.join(HERE, "..", "data", "eurcv-mainnet-*.json")))[-1]))
 outsider_tx = RUNS[0]["tests"]["T1_canton"]["transactions_received"]["outsider"]
 machines = sorted({r["env"]["machine"] for r in RUNS})
 date = RUNS[0]["stamp_utc"][:10]
@@ -36,28 +38,32 @@ T = {
            "sub": "One delivery-versus-payment trade, run on both · who sees it, and when it is final",
            "cards": [(f"{outsider_tx} transactions", ["reached the other bank's", "Canton node"], bk.YELLOW),
                      ("2 of 2 legs", ["readable by any Ethereum node,", "plus the failed attempt"], bk.YELLOW),
-                     (f"{mins[0]:.0f}-{mins[1]:.0f} min", ["for an Ethereum block to finalize;", f"Rayls Public Chain: {rayls_b} blocks behind"], bk.PURPLE)],
-           "foot": f"Canton 3.6.3 and geth on GitHub Actions, test keys, no real money · finality read live on mainnet · {date}",
+                     (f"{mins[0]:.1f}-{mins[1]:.1f} min", ["Ethereum finalized block behind", f"the newest; Rayls Public Chain: {rayls_b}"], bk.PURPLE)],
+           "foot": f"Canton 3.6.3 and geth on GitHub Actions, test keys · finality: 25-min live read on mainnet · {date}",
            "mt": "Who sees one DvP trade?", "ms": f"{len(RUNS)} runs, same result · Canton 3.6.3 · geth 1.16, 1.17 · x64, ARM",
-           "cols": ["Canton", "Ethereum"], "yes": "Y", "no": "n",
-           "fin": [("Finalized block trails the newest", None),
+           "cols": ["Canton", "Ethereum"], "yes": "✓", "no": "×",
+           "eu": f"Mainnet check, 14 Dec: all {EU['plain_transfers']} EURCV transfers show sender, receiver, amount",
+           "fin": [("Finalized block behind the newest (25-min read)", None),
                    (f"Ethereum mainnet: {mins[0]:.1f}-{mins[1]:.1f} min ({eth_b[0]}-{eth_b[1]} blocks)", bk.WHITE),
-                   (f"Rayls Public Chain: {rayls_b} blocks · Canton: final at confirmation (docs)", bk.WHITE)],
-           "mfoot": f"Y = yes. Finality read live on mainnet, {date}.",
-           "src": "rayls-verify · 2026-12-canton-vs-ethereum · data/run-*.json"},
+                   (f"Rayls Public Chain: {rayls_b} blocks behind, in all {rayls_n} reads", bk.WHITE),
+                   ("Canton: final once confirmed (docs; not timed here)", bk.WHITE)],
+           "mfoot": "",
+           "src": "rayls-verify · 2026-12-canton-vs-ethereum · data/"},
     "zh": {"title": "银行选 Canton 还是以太坊？",
            "sub": "Canton vs Ethereum for banks: which is better?",
            "cards": [(f"{outsider_tx} 笔交易", ["到达另一家银行的", "Canton 节点"], bk.YELLOW),
                      ("2 腿全可见", ["任何以太坊节点都能读到，", "连失败的尝试也能读到"], bk.YELLOW),
-                     (f"{mins[0]:.0f}-{mins[1]:.0f} 分钟", ["以太坊区块达到最终确定；", f"Rayls 公链：落后 {rayls_b} 个区块"], bk.PURPLE)],
-           "foot": f"GitHub Actions 上运行 Canton 3.6.3 和 geth，测试密钥，不涉及真实资金 · 终局性为主网实时读取 · {date}",
+                     (f"{mins[0]:.1f}-{mins[1]:.1f} 分钟", ["以太坊已确定区块落后最新区块；", f"Rayls 公链：落后 {rayls_b} 个区块"], bk.PURPLE)],
+           "foot": f"GitHub Actions 上运行 Canton 3.6.3 和 geth，测试密钥 · 终局性：主网连续读取 25 分钟 · {date}",
            "mt": "一笔券款对付交易，谁能看到？", "ms": f"{len(RUNS)} 次运行结果一致 · Canton 3.6.3 · geth 1.16 和 1.17 · x64、ARM64",
            "cols": ["Canton", "以太坊"], "yes": "✓", "no": "×",
-           "fin": [("最终确定的区块落后最新区块", None),
+           "eu": f"主网核查（12 月 14 日）：{EU['plain_transfers']} 笔 EURCV 转账全部可见双方和金额",
+           "fin": [("已确定区块落后最新区块（连续读取 25 分钟）", None),
                    (f"以太坊主网：{mins[0]:.1f}-{mins[1]:.1f} 分钟（{eth_b[0]}-{eth_b[1]} 个区块）", bk.WHITE),
-                   (f"Rayls 公链：{rayls_b} 个区块 · Canton：确认即最终（文档）", bk.WHITE)],
-           "mfoot": f"✓ = 是。终局性为 {date} 主网实时读取。",
-           "src": "rayls-verify · 2026-12-canton-vs-ethereum · data/run-*.json"},
+                   (f"Rayls 公链：{rayls_n} 次读取均落后 {rayls_b} 个区块", bk.WHITE),
+                   ("Canton：确认即最终（文档，本次未计时）", bk.WHITE)],
+           "mfoot": "",
+           "src": "rayls-verify · 2026-12-canton-vs-ethereum · data/"},
 }
 
 
@@ -83,17 +89,18 @@ def matrix(lang):
         b += bk.text(cx[i], y, c, bk.GRAY, 24, 800, "middle")
     y += 24
     for en, zh, key in ROWS:
-        b += bk.rr(90, y, 900, 92, 14, bk.BOX, "#2E2E36", 1.5)
-        b += bk.text(118, y + 56, en if lang == "en" else zh, bk.WHITE, 25 if lang == "en" else 27, 700)
+        b += bk.rr(90, y, 900, 86, 14, bk.BOX, "#2E2E36", 1.5)
+        b += bk.text(118, y + 53, en if lang == "en" else zh, bk.WHITE, 25 if lang == "en" else 27, 700)
         for i, k in enumerate(("canton", "ethereum")):
             v = C[key][k]
-            b += bk.text(cx[i], y + 58, t["yes"] if v else t["no"], bk.YELLOW if v else bk.GRAY, 34, 800, "middle")
-        y += 104
-    y += 10
-    b += bk.rr(90, y, 900, 150, 14, bk.BOX, bk.PURPLE, 2)
+            b += bk.text(cx[i], y + 55, t["yes"] if v else t["no"], bk.YELLOW if v else bk.GRAY, 34, 800, "middle")
+        y += 98
+    b += bk.text(118, y + 30, t["eu"], bk.YELLOW, 22 if lang == "en" else 24, 700)
+    y += 52
+    b += bk.rr(90, y, 900, 186, 14, bk.BOX, bk.PURPLE, 2)
     for j, (line, col) in enumerate(t["fin"]):
         b += bk.text(118, y + 44 + j * 42, line, bk.PURPLE if col is None else col, 24 if j else 25, 800 if j == 0 else 700)
-    y += 150
+    y += 186
     bk.render_body(os.path.join(HERE, f"matrix-{lang}.png"), title=t["mt"], subtitle=t["ms"], body=b,
                    footnote=t["mfoot"], source=t["src"], logo_path=LOGO, title_size=50 if lang == "en" else 54)
     return y
@@ -103,4 +110,4 @@ if __name__ == "__main__":
     for lang in ("en", "zh"):
         cover(lang)
         print(lang, "matrix bottom y", matrix(lang))
-    print("ok", len(RUNS), "runs", machines, "eth lag s", eth_s, "blocks", eth_b, "rayls", rayls_b)
+    print("ok", len(RUNS), "runs", machines, "eth lag s", eth_s, "blocks", eth_b, "rayls", rayls_b, rayls_n, "eurcv", EU["plain_transfers"])

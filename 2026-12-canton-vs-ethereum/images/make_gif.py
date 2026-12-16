@@ -1,6 +1,8 @@
 """Turn one run log (runs/<stamp>.log) into images/run.gif: the log appears line by line, large enough to read
 without pausing. Long hex values and JSON error bodies are shortened; the full values are in the log and data files.
-Usage: python3 images/make_gif.py runs/2026-12-15T153215Z-x86_64.log"""
+Usage: python3 images/make_gif.py runs/2026-12-15T153215Z-x86_64.log [runs/finality-<stamp>.log]
+With a finality log, a second section shows the 25-minute reading: its first and last line, the readings on both
+sides of each Ethereum finalization step, and the two summary lines, shortened."""
 import os, re, sys
 from PIL import Image, ImageDraw, ImageFont
 
@@ -18,6 +20,27 @@ sub = [(r"0x[0-9a-fA-F]{12,}", lambda m: m.group(0)[:6] + "…" + m.group(0)[-4:
        (r"=True", "=Y"), (r"=False", "=n")]
 for pat, rep in sub:
     lines = [re.sub(pat, rep, l) for l in lines]
+CMD2 = "$ python3 finality.py --minutes 25 --every 15"
+if len(sys.argv) > 2:
+    fl = [l.rstrip() for l in open(sys.argv[2]) if l.strip()]
+    reads = [l for l in fl if re.match(r"^\d\d:\d\d:\d\d ", l)]
+    fin = [re.search(r"finalized (\d+)", l).group(1) for l in reads]
+    keep = {0, len(reads) - 1}
+    for i in range(1, len(reads)):
+        if fin[i] != fin[i - 1]:
+            keep |= {i - 1, i}
+    picked, last = [], -1
+    for i in sorted(keep):
+        if i > last + 1:
+            picked.append("   …")
+        picked.append(reads[i].replace("ethereum finalized ", "eth finalized ").replace(" trails newest by ", " behind newest: "))
+        last = i
+    summ = []
+    for l in fl:
+        m = re.match(r"^(ethereum|rayls): .*'readings': (\d+).*'lag_seconds_min': (\d+), 'lag_seconds_median': (\d+), 'lag_seconds_max': (\d+), 'lag_blocks_min': (\d+), 'lag_blocks_max': (\d+)", l)
+        if m:
+            summ.append(f"{m[1]}: {m[2]} readings, behind newest {m[3]}-{m[5]} s (median {m[4]} s), {m[6]}-{m[7]} blocks")
+    lines += [CMD2, "T4 finality over 25 minutes (15 Dec, 17:45-18:10 UTC)"] + picked + summ
 lines = [l if len(l) <= 112 else l[:111] + "…" for l in lines]
 
 FONT = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", 17)
@@ -28,6 +51,8 @@ YEL, PUR, WHT, GRY, BG = (236, 251, 62), (180, 154, 255), (235, 235, 235), (140,
 
 
 def colour(l):
+    if l.startswith("$ "):
+        return GRY, FONT
     if re.match(r"^(T\d|result table)", l):
         return PUR, BOLD
     if "any node reads" in l or "Ethereum=Y" in l:
