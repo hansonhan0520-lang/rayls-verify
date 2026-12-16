@@ -1,7 +1,7 @@
 {
- "run_utc": "2026-12-15 05:07:30 UTC",
- "block": 16491458,
- "block_time": "2026-12-15 05:06:50 UTC",
+ "run_utc": "2026-12-16 01:11:45 UTC",
+ "block": 16547448,
+ "block_time": "2026-12-16 01:11:02 UTC",
  "vault": {
   "name": "Rayls Token One 02",
   "symbol": "RLSTKONE02",
@@ -27,21 +27,21 @@
  "fund": {
   "name": "TokenOne TIDC02",
   "symbol": "TKONE02",
-  "total_assets": 257862.48573283464,
+  "total_assets": 258023.71259562217,
   "total_shares": 254360.09739941874,
-  "share_price": 1.0137694094680116,
+  "share_price": 1.0144032622791874,
   "idle_on_chain": 5.0,
-  "deployed_reported": 257857.48573283467,
-  "reported_at": "2026-12-14 14:11:09 UTC",
-  "report_age_hours": 14.93,
+  "deployed_reported": 258018.71259562217,
+  "reported_at": "2026-12-15 15:01:10 UTC",
+  "report_age_hours": 10.16,
   "max_report_age_hours": 24.0,
   "max_report_change_bps": 1000,
   "paused": false
  },
  "layers_add_up": {
   "vault_total_assets": 257852.33681820796,
-  "safe_position_at_fund_price": 257852.33681820796,
-  "difference": 0.0,
+  "safe_position_at_fund_price": 258013.55733545183,
+  "difference": -161.22051724386984,
   "note": "The vault's total assets is fixed at each settlement; the fund price moves with each oracle report, so a small gap between settlements is expected."
  },
  "settlement_cycles": [
@@ -67,7 +67,7 @@
    "nav_proposed": "2026-11-19 15:09:14 UTC",
    "settled": "2026-11-19 15:09:21 UTC",
    "deposits_settled": "99924.879672",
-   "claimed_for_depositors": null
+   "claimed_for_depositors": "2026-11-19 15:09:29 UTC"
   },
   {
    "nav_proposed": "2026-11-20 15:12:18 UTC",
@@ -133,7 +133,7 @@
    "nav_proposed": "2026-11-29 13:00:12 UTC",
    "settled": "2026-11-29 13:00:21 UTC",
    "deposits_settled": "5.000000",
-   "claimed_for_depositors": "2026-11-29 13:00:29 UTC"
+   "claimed_for_depositors": null
   },
   {
    "nav_proposed": "2026-11-30 13:00:14 UTC",
@@ -224,15 +224,21 @@
    "settled": "2026-12-14 13:00:24 UTC",
    "deposits_settled": "0",
    "claimed_for_depositors": null
+  },
+  {
+   "nav_proposed": "2026-12-15 13:00:14 UTC",
+   "settled": "2026-12-15 13:00:21 UTC",
+   "deposits_settled": "0",
+   "claimed_for_depositors": null
   }
  ],
  "vault_event_counts": {
   "Deposit": 8,
   "DepositRequest": 8,
   "DepositSync": 2,
-  "NewTotalAssetsUpdated": 30,
+  "NewTotalAssetsUpdated": 31,
   "SettleDeposit": 4,
-  "TotalAssetsUpdated": 30
+  "TotalAssetsUpdated": 31
  },
  "addresses": {
   "vault": "0x1811630b90e6966573e809270a5e9316a25de6fe",
