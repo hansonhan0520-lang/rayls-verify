@@ -9,10 +9,11 @@ each event carries sender, receiver and amount in clear. No address is written o
     python3 eurcv_mainnet.py --start 2026-12-14T00:00:00Z --end 2026-12-15T00:00:00Z
 Writes data/eurcv-mainnet-<start>_<end>.json. The window is in the past, so a rerun gives the same numbers.
 """
-import argparse, json, urllib.request
+import argparse, json, time, urllib.request
 from datetime import datetime, timezone
 
-RPCS = ["https://rpc.flashbots.net", "https://ethereum-rpc.publicnode.com"]  # publicnode refuses log queries without a token
+RPCS = ["https://rpc.flashbots.net", "https://rpc.mevblocker.io", "https://ethereum-rpc.publicnode.com"]  # publicnode refuses log queries without a token
+SMALL = "https://eth.drpc.org"  # free plan: log queries of at most 100 blocks
 EURCV = "0x5F7827FDeb7c20b443265Fc2F40845B715385Ff2"
 TRANSFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"  # keccak("Transfer(address,address,uint256)")
 ZERO = "0x" + "0" * 40
@@ -23,16 +24,32 @@ def rpc(url, method, params):
     """Try `url` first, then the other public endpoints: each refuses some methods (publicnode: logs; flashbots: eth_call)."""
     body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
     err = None
-    for u in [url] + [x for x in RPCS if x != url]:
-        try:
-            with urllib.request.urlopen(urllib.request.Request(u, data=body, headers=UA), timeout=30) as r:
-                j = json.load(r)
-            if "error" in j:
-                raise RuntimeError(j["error"])
-            return j["result"]
-        except Exception as e:
-            err = e
+    for attempt in range(4):  # public endpoints throttle bursts (403/429): back off and retry
+        for u in [url] + [x for x in RPCS if x != url]:
+            try:
+                time.sleep(0.25)
+                with urllib.request.urlopen(urllib.request.Request(u, data=body, headers=UA), timeout=30) as r:
+                    j = json.load(r)
+                if "error" in j:
+                    raise RuntimeError(j["error"])
+                return j["result"]
+            except Exception as e:
+                err = e
+        time.sleep(5 * 2 ** attempt)
     raise RuntimeError(f"{method}: {err}")
+
+
+def get_logs(url, b, e):
+    q = lambda x, y: [{"address": EURCV, "topics": [TRANSFER], "fromBlock": hex(x), "toBlock": hex(y)}]
+    try:
+        return rpc(url, "eth_getLogs", q(b, e))
+    except Exception:  # every wide-range endpoint refused: fall back to 100-block requests
+        out = []
+        for x in range(b, e + 1, 100):
+            body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "eth_getLogs", "params": q(x, min(x + 99, e))}).encode()
+            with urllib.request.urlopen(urllib.request.Request(SMALL, data=body, headers=UA), timeout=30) as r:
+                out += json.load(r)["result"]
+        return out
 
 
 def block_at(url, ts):
@@ -70,7 +87,7 @@ def main():
     b = first
     while b <= last:
         e = min(b + a.chunk - 1, last)
-        logs += rpc(url, "eth_getLogs", [{"address": EURCV, "topics": [TRANSFER], "fromBlock": hex(b), "toBlock": hex(e)}])
+        logs += get_logs(url, b, e)
         b = e + 1
     rows = []
     for l in logs:
