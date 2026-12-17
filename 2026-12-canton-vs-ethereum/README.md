@@ -1,4 +1,4 @@
-[中文版](README_ZH.md)
+[中文版](README_ZH.md) · [Binance Square copy (Chinese)](https://www.binance.com/zh-CN/square/post/399885180137329) · [Quick Take on X](https://x.com/hanson0520/status/2133578755327348789)
 
 # Canton vs Ethereum for banks: which is better?
 
