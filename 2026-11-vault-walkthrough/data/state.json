@@ -1,7 +1,7 @@
 {
- "run_utc": "2026-12-18 13:52:56 UTC",
- "block": 16716201,
- "block_time": "2026-12-18 13:52:09 UTC",
+ "run_utc": "2026-12-18 18:54:36 UTC",
+ "block": 16730168,
+ "block_time": "2026-12-18 18:53:56 UTC",
  "vault": {
   "name": "Rayls Token One 02",
   "symbol": "RLSTKONE02",
@@ -27,21 +27,21 @@
  "fund": {
   "name": "TokenOne TIDC02",
   "symbol": "TKONE02",
-  "total_assets": 258346.46880240645,
+  "total_assets": 258507.9982724993,
   "total_shares": 254360.09739941874,
-  "share_price": 1.015672157086526,
+  "share_price": 1.0163071995784274,
   "idle_on_chain": 5.0,
-  "deployed_reported": 258341.46880240645,
-  "reported_at": "2026-12-17 15:01:09 UTC",
-  "report_age_hours": 22.85,
+  "deployed_reported": 258502.99827249927,
+  "reported_at": "2026-12-18 15:01:10 UTC",
+  "report_age_hours": 3.88,
   "max_report_age_hours": 24.0,
   "max_report_change_bps": 1000,
   "paused": false
  },
  "layers_add_up": {
   "vault_total_assets": 258336.30083924372,
-  "safe_position_at_fund_price": 258336.30083924372,
-  "difference": 0.0,
+  "safe_position_at_fund_price": 258497.8239518829,
+  "difference": -161.52311263917363,
   "note": "The vault's total assets is fixed at each settlement; the fund price moves with each oracle report, so a small gap between settlements is expected."
  },
  "settlement_cycles": [
@@ -67,7 +67,7 @@
    "nav_proposed": "2026-11-19 15:09:14 UTC",
    "settled": "2026-11-19 15:09:21 UTC",
    "deposits_settled": "99924.879672",
-   "claimed_for_depositors": "2026-11-19 15:09:29 UTC"
+   "claimed_for_depositors": null
   },
   {
    "nav_proposed": "2026-11-20 15:12:18 UTC",
@@ -133,7 +133,7 @@
    "nav_proposed": "2026-11-29 13:00:12 UTC",
    "settled": "2026-11-29 13:00:21 UTC",
    "deposits_settled": "5.000000",
-   "claimed_for_depositors": null
+   "claimed_for_depositors": "2026-11-29 13:00:29 UTC"
   },
   {
    "nav_proposed": "2026-11-30 13:00:14 UTC",
