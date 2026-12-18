@@ -1,14 +1,14 @@
 {
- "run_utc": "2026-12-18 06:35:23 UTC",
- "block": 16695957,
- "block_time": "2026-12-18 06:34:45 UTC",
+ "run_utc": "2026-12-18 13:52:56 UTC",
+ "block": 16716201,
+ "block_time": "2026-12-18 13:52:09 UTC",
  "vault": {
   "name": "Rayls Token One 02",
   "symbol": "RLSTKONE02",
   "lagoon_version": "v0.6.0",
-  "total_assets": 258174.87865478842,
+  "total_assets": 258336.30083924372,
   "total_shares": 255126.9540395219,
-  "share_price": 1.011946697779312,
+  "share_price": 1.0125794109517126,
   "max_cap": 300000.0,
   "paused": false,
   "nav_valid_now": true,
@@ -33,15 +33,15 @@
   "idle_on_chain": 5.0,
   "deployed_reported": 258341.46880240645,
   "reported_at": "2026-12-17 15:01:09 UTC",
-  "report_age_hours": 15.56,
+  "report_age_hours": 22.85,
   "max_report_age_hours": 24.0,
   "max_report_change_bps": 1000,
   "paused": false
  },
  "layers_add_up": {
-  "vault_total_assets": 258174.87865478842,
+  "vault_total_assets": 258336.30083924372,
   "safe_position_at_fund_price": 258336.30083924372,
-  "difference": -161.4221844552958,
+  "difference": 0.0,
   "note": "The vault's total assets is fixed at each settlement; the fund price moves with each oracle report, so a small gap between settlements is expected."
  },
  "settlement_cycles": [
@@ -242,15 +242,21 @@
    "settled": "2026-12-17 13:00:17 UTC",
    "deposits_settled": "0",
    "claimed_for_depositors": null
+  },
+  {
+   "nav_proposed": "2026-12-18 13:00:13 UTC",
+   "settled": "2026-12-18 13:00:20 UTC",
+   "deposits_settled": "0",
+   "claimed_for_depositors": null
   }
  ],
  "vault_event_counts": {
   "Deposit": 8,
   "DepositRequest": 8,
   "DepositSync": 2,
-  "NewTotalAssetsUpdated": 33,
+  "NewTotalAssetsUpdated": 34,
   "SettleDeposit": 4,
-  "TotalAssetsUpdated": 33
+  "TotalAssetsUpdated": 34
  },
  "addresses": {
   "vault": "0x1811630b90e6966573e809270a5e9316a25de6fe",
