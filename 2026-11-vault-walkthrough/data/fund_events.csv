@@ -87,3 +87,4 @@ time_utc,block,event,via,assets,shares,amount,previous,current,tx
 2026-12-19 14:36:09 UTC,16784929,DeployedCapitalReported,reportDeployedCapital,,,,258502.998272,258502.998272,0xfc8a9ffa59d2b7db877bdc075198faaa3ef9df22bd3d20afcb73ca28aed5d030
 2026-12-19 15:01:08 UTC,16786092,DeployedCapitalReported,reportDeployedCapital,,,,258502.998272,258664.628738,0x8c1766efce95b96066c916eb7799ad78738067df1e0ee9ba2ef07d7b6947ae1d
 2026-12-20 14:36:08 UTC,16851612,DeployedCapitalReported,reportDeployedCapital,,,,258664.628738,258664.628738,0x15eb1b2c538ea154d03e5f41aba3a5f6e5b3999a2e80b4610937e1ac25dba670
+2026-12-21 14:11:10 UTC,16917063,DeployedCapitalReported,reportDeployedCapital,,,,258664.628738,258664.628738,0xab11fee862cf6a8330220191b49a0b9e6641dd3afe59f5e73f0dac4d296d5a7e
