@@ -28,7 +28,8 @@ jobs:
         if: always()
         run: |
           D=runs/$(date -u +%Y%m%dT%H%M%SZ)-${{ runner.arch }}-rayls-private-network; mkdir -p $D
-          for f in trade.json look.json look.log trade.log containers.txt images.txt rayls-cli.sha256; do [ -f work/rayls/$f ] && sed 's/\x1b\[[0-9;]*[A-Za-z]//g' work/rayls/$f > $D/$f; done
+          for f in trade.json look.json look.log trade.log containers.txt images.txt rayls-cli.sha256; do [ ! -f work/rayls/$f ] || sed 's/\x1b\[[0-9;]*[A-Za-z]//g' work/rayls/$f > $D/$f; done
+          cp work/rayls/hub-transactions.jsonl.gz $D/ 2>/dev/null || true
           [ -f $D/look.json ] || exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
