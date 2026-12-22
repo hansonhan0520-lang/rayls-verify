@@ -63,6 +63,7 @@ async function main() {
   step('tasks available in this image', { tasks: tasks.length });
   const chainId = async (pn: string) => Number((await rpc(pn).getNetwork()).chainId);
   const ids = { A: await chainId('A'), B: await chainId('B'), C: await chainId('C'), D: await chainId('D') };
+  for (const [pn, id] of Object.entries(ids)) process.env[`PRIVACY_NODE_${pn}_CHAIN_ID`] = String(id); // read by Rayls' send-cross task
   out.chainIds = ids; out.hubBlockBefore = await hub.getBlockNumber();
 
   // cash: an Enygma token issued on C's chain
