@@ -20,7 +20,7 @@ echo "== Besu"
 docker pull -q "$BESU_IMAGE"
 NODE_WORKDIR=/work BESU="docker run --rm -u $(id -u):$(id -g) -v $PWD/work/besu:/work -w /work $BESU_IMAGE" python3 gen_network.py
 docker compose up -d
-trap 'docker compose logs --no-color --tail 60 > work/besu.log 2>&1 || true; docker compose down -t 5 >/dev/null 2>&1 || true' EXIT
+trap 'rc=$?; [ $rc = 0 ] || docker compose logs --no-color --tail 25 | cut -c1-300 || true; docker compose down -t 5 >/dev/null 2>&1 || true' EXIT
 python3 - <<'PY'
 import time
 from web3 import Web3

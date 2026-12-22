@@ -17,7 +17,7 @@ echo "Enygma commit: $(git rev-parse HEAD)"
 (cd enygma_dvp && npm ci --no-audit --no-fund --silent)
 make dvp-keygen > /dev/null
 make dvp-stack
-trap 'make dvp-stack-stop || true' EXIT
+trap 'make -C "$SRC" dvp-stack-stop || true' EXIT
 cp "$HERE/counterparty_view_test.go" enygma_dvp/test/
 cd enygma_dvp/test
 # first Rayls' own DvP test as a sanity check that the stack is healthy, then ours

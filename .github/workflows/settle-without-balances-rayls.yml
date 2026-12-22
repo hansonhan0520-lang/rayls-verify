@@ -1,0 +1,22 @@
+name: settle-without-balances-rayls
+# Local Rayls Private Network (Rayls CLI, --full, four members): one bond-for-cash trade between two banks, then what
+# each bank can read about the other. Development stack with a publicly known dev key; nothing touches a public chain.
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: Runner (ubuntu-24.04 = x64, ubuntu-24.04-arm = ARM64)
+        default: ubuntu-24.04
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 80
+    defaults:
+      run:
+        working-directory: 2026-12-settle-without-balances
+    steps:
+      - uses: actions/checkout@v4
+      - name: Settle one trade on a local Rayls Private Network
+        run: rayls/run_private_network.sh work/rayls
