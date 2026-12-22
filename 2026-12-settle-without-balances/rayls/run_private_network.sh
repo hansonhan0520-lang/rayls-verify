@@ -29,7 +29,7 @@ for i in $(seq 1 60); do n=$(docker ps --format '{{.Names}}' | grep -cE 'relayer
 # member's key store lists the other three.
 PG=$(docker ps -q --filter name=postgres | head -1)
 pairs() { local o=""; for p in A B C D; do o="$o $(docker exec "$PG" psql -U governance -d "cts$p" -At -c 'select count(distinct chain_id) from plaintext_shared_secrets' 2>/dev/null || echo 0)"; done; echo "$o" | xargs; }
-ready() { for i in $(seq 1 "$1"); do [ "$(pairs)" = "3 3 3 3" ] && return 0; sleep 10; done; return 1; }
+ready() { for i in $(seq 1 "$1"); do pairs | grep -qE '^([3-9] ){3}[3-9]$' && return 0; sleep 10; done; return 1; }
 ready 48 || { echo "key agreement incomplete ($(pairs)), restarting the relayers once"; docker restart $(docker ps -q --filter name=stack-relayer-) > /dev/null; ready 36 || echo "still incomplete: $(pairs)"; }
 echo "pairwise secrets per member: $(pairs)"
 sleep 30
