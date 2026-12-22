@@ -1,0 +1,185 @@
+STEP {"s":0,"step":"tasks available in this image","tasks":37}
+🔨 Running forge build...
+
+⏱️  Compilation Timing Summary:
+   1. Forge build:           0.48s (no changes)
+   2. Artifact conversion:   skipped (cached)
+   3. TypeChain generation:  skipped (cached)
+   ────────────────────────────────────
+   Total:                    0.53s
+
+Deploying ProductionEnygmaToken token on C...
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/[?25hToken Deployed At Address 0x8bCe54ff8aB45CB075b044AE117b8fD91F9351aB
+Stored TOKEN_CASHUSD_ADDRESS=0x8bCe54ff8aB45CB075b044AE117b8fD91F9351aB in /parfin/rayls-privacy-contracts/.env
+Next step — register the token:
+npx hardhat tokens:register --pn C --token-address 0x8bCe54ff8aB45CB075b044AE117b8fD91F9351aB
+🔨 Running forge build...
+
+⏱️  Compilation Timing Summary:
+   1. Forge build:           0.37s (no changes)
+   2. Artifact conversion:   skipped (cached)
+   3. TypeChain generation:  skipped (cached)
+   ────────────────────────────────────
+   Total:                    0.43s
+
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/[?25h i [12:20:45] ✅ Token successfully registered on TokenRegistry!
+ i [12:20:45] 📄 Transaction Hash: 0x6094f61d1db66a9347fe1f4d66c6c51011438a219ffc96cb50a69a0f092feec3
+ i [12:20:45] 🏪 Private Address: 0x8bCe54ff8aB45CB075b044AE117b8fD91F9351aB
+ i [12:20:45] 📛 Token Name: Cash token
+ i [12:20:45] 🔤 Token Symbol: CASHUSD
+ i [12:20:45] 📊 Token Standard: enygma (4)
+ i [12:20:45] ✅ Token Exists: true
+🔨 Running forge build...
+
+⏱️  Compilation Timing Summary:
+   1. Forge build:           0.40s (no changes)
+   2. Artifact conversion:   skipped (cached)
+   3. TypeChain generation:  skipped (cached)
+   ────────────────────────────────────
+   Total:                    0.43s
+
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|[?25h i [12:20:50] ✅ Token status successfully updated!
+ i [12:20:50] 📄 Transaction Hash: 0x694a5f260c6227c2a5e7fceea0db0a30a4bf71d0007598dcbd51c481152855f5
+ i [12:20:50] 🏪 Token Address: 0x8bCe54ff8aB45CB075b044AE117b8fD91F9351aB
+ i [12:20:50] 📛 Token Name: Cash token (CASHUSD)
+ i [12:20:50] ⏰ Updated: 2026-12-22T12:20:42.000Z
+ i [12:20:50] 
+ i [12:20:50] 🚀 Token is now AUTHORIZED on the Privacy Node.
+ i [12:20:50] ℹ️  Nothing is cross-chain yet — no hub or public-chain action is triggered automatically.
+ i [12:20:50] 📋 Next, depending on the use case (the two paths are independent — pick either or both):
+ i [12:20:50]    • Private cross-chain (PN <-> PNH): `submitTokenToHub`, then the PNH operator approves via `tokens:approve-hub`.
+ i [12:20:50]      $ npx hardhat submitTokenToHub --pn C --token-address 0x8bCe54ff8aB45CB075b044AE117b8fD91F9351aB
+ i [12:20:50]    • Public-chain bridging: `submitTokenToPublicChain`, then the relayer deploys on the public chain.
+ i [12:20:50]      $ npx hardhat submitTokenToPublicChain --pn C --token-address 0x8bCe54ff8aB45CB075b044AE117b8fD91F9351aB
+🔨 Running forge build...
+
+⏱️  Compilation Timing Summary:
+   1. Forge build:           0.44s (no changes)
+   2. Artifact conversion:   skipped (cached)
+   3. TypeChain generation:  skipped (cached)
+   ────────────────────────────────────
+   Total:                    0.46s
+
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|[?25h i [12:20:54] ✅ Token submitted to the Private Hub!
+ i [12:20:54] 📄 Transaction Hash: 0xbf229be3a4113925777e60e6c9710ce6b786bca149485efd35747e5bb228f6f1
+ i [12:20:54] 🏪 Private Address: 0x8bCe54ff8aB45CB075b044AE117b8fD91F9351aB
+ i [12:20:54] 📛 Token Name: Cash token (CASHUSD)
+ i [12:20:54] 📊 hubStatus is now WAITING_APPROVAL (1)
+ i [12:20:54] 
+ i [12:20:54] 📋 Next steps (hub path):
+ i [12:20:54] 
+ i [12:20:54] 1) Once the relayer has registered the token on the Private Hub, fetch its resourceId from the hub:
+ i [12:20:54]      npx hardhat tokens:check-resource-id --symbol CASHUSD
+ i [12:20:54]    Add the printed TOKEN_CASHUSD_RESOURCE_ID=0x... line to your .env.
+ i [12:20:54] 
+ i [12:20:54] 2) The PNH operator approves the token on the Private Hub:
+ i [12:20:54]      npx hardhat tokens:approve-hub --symbol CASHUSD
+ i [12:20:54] 
+ i [12:20:54] Once approved, the PNH callback sets hubStatus = AUTHORIZED (2) and private cross-chain operations are enabled.
+✅ The token with resourceId 0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563 got approved!
+STEP {"s":86,"step":"CASHUSD in service","issuingChain":"C","resourceId":"0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563"}
+STEP {"s":90,"step":"C mints 50,000,000.00 cash on its own chain"}
+Setting up signer...
+Fetching token...
+Transaction details:
+  pnorigin: C
+  destinations: [ '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266' ]
+  amounts: [ 5000000000000000000000000n ]
+  chainIds: [ 12345 ]
+  callables: [ [] ]
+Checking balance...
+Signer address: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Signer balance: 50000000.0
+Sending transaction...
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|Transaction successful!
+Hash: 0x716fe15da1b51a9cab92cb52352357b3fd9f254e9469fa4e811c6c29ef8bbf62
+[?25hSTEP {"s":121,"step":"bank A received 5,000,000.00 cash by a private transfer","balance":"5000000000000000000000000"}
+🔨 Running forge build...
+
+⏱️  Compilation Timing Summary:
+   1. Forge build:           0.31s (no changes)
+   2. Artifact conversion:   skipped (cached)
+   3. TypeChain generation:  skipped (cached)
+   ────────────────────────────────────
+   Total:                    0.34s
+
+Deploying token on B...
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|Token Deployed At Address 0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057
+Stored TOKEN_BOND2030_ADDRESS=0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057 in /parfin/rayls-privacy-contracts/.env
+Token Deployer Address:  0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Token uri:  bond://2030
+Token name:  BOND2030
+Next step — register the token:
+npx hardhat tokens:register --pn B --token-address 0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057
+[?25h🔨 Running forge build...
+
+⏱️  Compilation Timing Summary:
+   1. Forge build:           0.34s (no changes)
+   2. Artifact conversion:   skipped (cached)
+   3. TypeChain generation:  skipped (cached)
+   ────────────────────────────────────
+   Total:                    0.37s
+
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/[?25h i [12:22:45] ✅ Token successfully registered on TokenRegistry!
+ i [12:22:45] 📄 Transaction Hash: 0x94edaea8438f06c943cfcdddbf76369a424e003c989900e42fd57668303f4e9a
+ i [12:22:45] 🏪 Private Address: 0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057
+ i [12:22:45] 📛 Token Name: BOND2030
+ i [12:22:45] 🔤 Token Symbol: N/A
+ i [12:22:45] 📊 Token Standard: erc1155-dvp (6)
+ i [12:22:45] ✅ Token Exists: true
+🔨 Running forge build...
+
+⏱️  Compilation Timing Summary:
+   1. Forge build:           0.30s (no changes)
+   2. Artifact conversion:   skipped (cached)
+   3. TypeChain generation:  skipped (cached)
+   ────────────────────────────────────
+   Total:                    0.32s
+
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|[?25h i [12:22:50] ✅ Token status successfully updated!
+ i [12:22:50] 📄 Transaction Hash: 0xabd80aa55731ea1564f2c9e335d8fb7f1ab67e122cd4ee704bb8d48a63a92a65
+ i [12:22:50] 🏪 Token Address: 0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057
+ i [12:22:50] 📛 Token Name: BOND2030 (BOND2030)
+ i [12:22:50] ⏰ Updated: 2026-12-22T12:22:42.000Z
+ i [12:22:50] 
+ i [12:22:50] 🚀 Token is now AUTHORIZED on the Privacy Node.
+ i [12:22:50] ℹ️  Nothing is cross-chain yet — no hub or public-chain action is triggered automatically.
+ i [12:22:50] 📋 Next, depending on the use case (the two paths are independent — pick either or both):
+ i [12:22:50]    • Private cross-chain (PN <-> PNH): `submitTokenToHub`, then the PNH operator approves via `tokens:approve-hub`.
+ i [12:22:50]      $ npx hardhat submitTokenToHub --pn B --token-address 0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057
+ i [12:22:50]    • Public-chain bridging: `submitTokenToPublicChain`, then the relayer deploys on the public chain.
+ i [12:22:50]      $ npx hardhat submitTokenToPublicChain --pn B --token-address 0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057
+🔨 Running forge build...
+
+⏱️  Compilation Timing Summary:
+   1. Forge build:           0.34s (no changes)
+   2. Artifact conversion:   skipped (cached)
+   3. TypeChain generation:  skipped (cached)
+   ────────────────────────────────────
+   Total:                    0.36s
+
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|[?25h i [12:22:54] ✅ Token submitted to the Private Hub!
+ i [12:22:54] 📄 Transaction Hash: 0x87096359a75d54c8b71dd5a80edeb882a0da6d05e19d7d54ad54622e6af8d086
+ i [12:22:54] 🏪 Private Address: 0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057
+ i [12:22:54] 📛 Token Name: BOND2030 (BOND2030)
+ i [12:22:54] 📊 hubStatus is now WAITING_APPROVAL (1)
+ i [12:22:54] 
+ i [12:22:54] 📋 Next steps (hub path):
+ i [12:22:54] 
+ i [12:22:54] 1) Once the relayer has registered the token on the Private Hub, fetch its resourceId from the hub:
+ i [12:22:54]      npx hardhat tokens:check-resource-id --symbol BOND2030
+ i [12:22:54]    Add the printed TOKEN_BOND2030_RESOURCE_ID=0x... line to your .env.
+ i [12:22:54] 
+ i [12:22:54] 2) The PNH operator approves the token on the Private Hub:
+ i [12:22:54]      npx hardhat tokens:approve-hub --symbol BOND2030
+ i [12:22:54] 
+ i [12:22:54] Once approved, the PNH callback sets hubStatus = AUTHORIZED (2) and private cross-chain operations are enabled.
+✅ The token with resourceId 0xb10e2d527612073b26eecdfd717e6a320cf44b4afac2b0732d9fcbe2b7fa0cf6 got approved!
+STEP {"s":149,"step":"BOND2030 in service","issuingChain":"B","resourceId":"0xb10e2d527612073b26eecdfd717e6a320cf44b4afac2b0732d9fcbe2b7fa0cf6"}
+STEP {"s":153,"step":"bank B holds 2,000 bonds","balance":"2000"}
+STEP {"s":177,"step":"bank A deposits 98,500.00 cash into DvP","ownBalanceAfter":"4901500000000000000000000"}
+STEP {"s":181,"step":"bank B deposits 100 bonds into DvP"}
+STEP {"s":280,"step":"both banks called swap","sharedId":"0xd7221d225b933a3a85694df0ccda7d02b971932458ef99c84e4e7e6a8d65bac0"}
+STEP {"s":414,"step":"bank B withdrew 98,500.00 cash to its own chain","balance":"98500000000000000000000"}
+STEP {"s":414,"step":"bank A withdrew 100 bonds to its own chain","balance":"100"}
+STEP {"s":429,"step":"done","bankA_cash":"4901500000000000000000000","bankA_bonds":"100","bankB_cash":"98500000000000000000000","bankB_bonds":"1900"}
