@@ -1,0 +1,158 @@
+HUB: 545 transactions, 9761 logs
+   cash issued by C 50,000,000.00  call updateSupply x2, log EnygmaSupplyUpdated x2, log SupplyMinted x2
+   cash C keeps     45,000,000.00  not found
+   cash A received   5,000,000.00  not found
+   cash A keeps      4,901,500.00  not found
+   cash price           98,500.00  not found
+   bond B held           2,000.00  call mint x1, log TransferSingle x1, call receivePayload x1, log TokenBalanceUpdated x1
+   bond B keeps          1,900.00  not found
+   bond sold               100.00  call addBatchHeaders x4, call depositERC1155 x2, log TransferSingle x3, call mint x1, call receivePayload x1, log TokenBalanceUpdated x1
+CHAIN OF A: 209 transactions
+   cash issued by C 50,000,000.00  not found
+   cash C keeps     45,000,000.00  not found
+   cash A received   5,000,000.00  call executeProgramData x2, log Transfer x2
+   cash A keeps      4,901,500.00  not found
+   cash price           98,500.00  call depositToDvp x2, log Transfer x2, log EnygmaDepositToDvp x2, call swapWithDvpForERC1155 x2, log EnygmaSwapWithDvpForERC1155 x2
+   bond B held           2,000.00  not found
+   bond B keeps          1,900.00  not found
+   bond sold               100.00  call swapWithDvpForERC1155 x2, log EnygmaSwapWithDvpForERC1155 x2, call receivePayload x2, log TransferSingle x2
+CHAIN OF B: 226 transactions
+   cash issued by C 50,000,000.00  not found
+   cash C keeps     45,000,000.00  not found
+   cash A received   5,000,000.00  not found
+   cash A keeps      4,901,500.00  not found
+   cash price           98,500.00  call swapWithDvpForEnygma x2, log Dvp1155SwapForEnygma x2, call callWithdrawFromDvp x2, log EnygmaWithdrawFromDvp x2, call receiveWithdrawFromDvp x2, log Transfer x2
+   bond B held           2,000.00  call mint x2, log TransferSingle x2, log MessageDispatched x1, log Dvp1155Mint x1
+   bond B keeps          1,900.00  not found
+   bond sold               100.00  call depositIntoDvp x2, log Dvp1155DepositIntoDvp x2, call swapWithDvpForEnygma x2, log Dvp1155SwapForEnygma x2, call dvpSwapCompleted x2, log MessageDispatched x3, log TransferSingle x4, call burn x1, call mint x1, log Dvp1155Mint x1
+CHAIN OF C: 211 transactions
+   cash issued by C 50,000,000.00  call mint x2, log Transfer x2, log EnygmaMint x2
+   cash C keeps     45,000,000.00  not found
+   cash A received   5,000,000.00  call crossTransfer x2, log Transfer x2, log EnygmaSendTransferPNH x2
+   cash A keeps      4,901,500.00  not found
+   cash price           98,500.00  not found
+   bond B held           2,000.00  not found
+   bond B keeps          1,900.00  not found
+   bond sold               100.00  not found
+CHAIN OF D: 199 transactions
+   cash issued by C 50,000,000.00  not found
+   cash C keeps     45,000,000.00  not found
+   cash A received   5,000,000.00  not found
+   cash A keeps      4,901,500.00  not found
+   cash price           98,500.00  not found
+   bond B held           2,000.00  not found
+   bond B keeps          1,900.00  not found
+   bond sold               100.00  not found
+STORE OF A (its relayer's database): 67 rows
+   cash issued by C 50,000,000.00  not found
+   cash C keeps     45,000,000.00  not found
+   cash A received   5,000,000.00  enygma_history.balance_change x2
+   cash A keeps      4,901,500.00  enygma.finalized_balance x2
+   cash price           98,500.00  dvp_deposits.token_amount x4, dvp_swaps.token_in_amount x2, enygma_history.balance_change x2
+   bond B held           2,000.00  not found
+   bond B keeps          1,900.00  not found
+   bond sold               100.00  dvp_deposits.token_amount x2, dvp_swaps.token_out_amount x2
+STORE OF B (its relayer's database): 69 rows
+   cash issued by C 50,000,000.00  not found
+   cash C keeps     45,000,000.00  not found
+   cash A received   5,000,000.00  not found
+   cash A keeps      4,901,500.00  not found
+   cash price           98,500.00  dvp_deposits.token_amount x4, dvp_swaps.token_out_amount x2, enygma.finalized_balance x2, enygma_history.balance_change x2
+   bond B held           2,000.00  not found
+   bond B keeps          1,900.00  not found
+   bond sold               100.00  dvp_deposits.token_amount x4, dvp_swaps.token_in_amount x2
+STORE OF C (its relayer's database): 53 rows
+   cash issued by C 50,000,000.00  enygma_history.balance_change x2
+   cash C keeps     45,000,000.00  enygma.finalized_balance x2
+   cash A received   5,000,000.00  enygma_history.balance_change x2
+   cash A keeps      4,901,500.00  not found
+   cash price           98,500.00  not found
+   bond B held           2,000.00  not found
+   bond B keeps          1,900.00  not found
+   bond sold               100.00  not found
+STORE OF D (its relayer's database): 57 rows
+   cash issued by C 50,000,000.00  not found
+   cash C keeps     45,000,000.00  not found
+   cash A received   5,000,000.00  not found
+   cash A keeps      4,901,500.00  not found
+   cash price           98,500.00  not found
+   bond B held           2,000.00  not found
+   bond B keeps          1,900.00  not found
+   bond sold               100.00  not found
+hubCashRecord {
+ "full": {
+  "contract": "0x9467A509DA43CB50EB332187602534991Be1fEa4",
+  "record_of_A": [
+   "20554684052365641453752871868274807727374488788978513730558952866908437442985",
+   "16574596789084132786970097428091919873628215060389784727068273954370273139294"
+  ],
+  "own_store": {
+   "A": "4901500.00",
+   "B": "98500.00"
+  },
+  "A_opens_A_record": true,
+  "B_opens_A_record_with_right_amount_and_own_blinding": false,
+  "B_opens_B_record": true
+ },
+ "split": {
+  "contract": "0x7bc9A7e2bDf4c4f6b1Ff8Cff272310a4b17F783d",
+  "record_of_A": [
+   "6758451532673090995500417474289242866390346374957907213748101061840473539884",
+   "2155176694717972683546330677037618238743422081268259984345874397014256418799"
+  ],
+  "own_store": {
+   "A": "4901500.00",
+   "B": "98500.00"
+  },
+  "A_opens_A_record": true,
+  "B_opens_A_record_with_right_amount_and_own_blinding": false,
+  "B_opens_B_record": true
+ }
+}
+hubBond {
+ "full": {
+  "contract": "0xd43F5E24C6b2edc1dFDE8548cDdaBeFFA6eCc822",
+  "issued_on_hub": 2000.0,
+  "moves": [
+   {
+    "from": "issue",
+    "to": "0x50a1bb",
+    "bonds": 2000.0
+   },
+   {
+    "from": "0x50a1bb",
+    "to": "0xca4211",
+    "bonds": 100.0
+   }
+  ],
+  "bank_b_balance_readable_on_hub": 1900.0
+ },
+ "split": {
+  "contract": "0x2e1E753d4a984F592D9De32C7e8009CE53298720",
+  "issued_on_hub": 100.0,
+  "moves": [
+   {
+    "from": "issue",
+    "to": "0x50a1bb",
+    "bonds": 100.0
+   },
+   {
+    "from": "0x50a1bb",
+    "to": "0xe7402c",
+    "bonds": 100.0
+   }
+  ],
+  "bank_b_balance_readable_on_hub": 0.0
+ }
+}
+comparison {
+ "full": {
+  "bank_b_reads_bank_a_cash": false,
+  "bank_a_reads_bank_b_bonds": true
+ },
+ "split": {
+  "bank_b_reads_bank_a_cash": false,
+  "bank_a_reads_bank_b_bonds": false
+ }
+}
+other_bank_store_or_chain_has_any_amount false
