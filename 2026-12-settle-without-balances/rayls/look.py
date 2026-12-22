@@ -7,7 +7,7 @@ Four places are searched, each with a control that has to be found:
   stores each bank's own relayer database (what its private keys let it decrypt) and the network operator's database
   opening  the Hub's record of bank A's cash balance: it opens with the blinding value in A's own store, not with B's
 Reads only. Values are searched as 32-byte words in chain data and as whole numbers in database dumps."""
-import gzip, json, os, re, subprocess, sys, traceback
+import gzip, json, os, re, subprocess, sys, traceback, urllib.request
 from web3 import Web3
 from web3.middleware import ExtraDataToPOAMiddleware
 
@@ -140,7 +140,24 @@ def hub_bond_positions():
     return out
 
 
-for key, f in (("hubCashRecord", hub_cash_record), ("hubBond", hub_bond_positions)):
+def operator():
+    """The network operator's side: its database, filled by Rayls' governance listener with the members' view keys, and its audit API."""
+    names = {str(v): k for k, v in T["chainIds"].items()}
+    rows = [json.loads(l) for l in psql("governance", 'select row_to_json(t) from transactions t order by block_number, log_index')]
+    if not rows: raise RuntimeError("the operator's database has no transactions")
+    sym = {json.loads(l)["resource_id"].lower().removeprefix("0x"): json.loads(l).get("name") or json.loads(l).get("symbol") for l in psql("governance", "select row_to_json(t) from tokens t")}
+    who = lambda c: names.get(str(int(float(c))) if c is not None else "", str(c))
+    out = {"transactions": [{"token": sym.get((r["resource_id"] or "").lower().removeprefix("0x")), "from": who(r["from_chain_id"]), "to": who(r["to_chain_id"]), "amount": r["amount"],
+            "tx_type": r["tx_type"], "protocol": r["protocol"], "shared_id": (r["shared_id"] or "")[:10]} for r in rows],
+           "balances": [{"token": sym.get((b["resource_id"] or "").lower().removeprefix("0x")), "member": who(b["chain_id"]), "amount": b["amount"]} for b in (json.loads(l) for l in psql("governance", "select row_to_json(t) from balances t"))],
+           "store": search_store("governance"), "audit_api": {}}
+    for kase, c in T["cases"].items():
+        try: out["audit_api"][kase] = json.load(urllib.request.urlopen(f"http://127.0.0.1:9100/audit/transactions/dvp/{c['sharedId']}", timeout=20))
+        except Exception as e: out["audit_api"][kase] = f"error: {e}"[:200]
+    return out
+
+
+for key, f in (("hubCashRecord", hub_cash_record), ("hubBond", hub_bond_positions), ("operator", operator)):
     try: R[key] = f()
     except Exception: R[key + "Error"] = traceback.format_exc()[-800:]
 if PG:
@@ -170,5 +187,10 @@ def show(title, s):
 show(f"HUB: {R['hub']['transactions']} transactions, {R['hub']['logs']} logs", R["hub"])
 for b in "ABCD": show(f"CHAIN OF {b}: {R['nodes'][b]['transactions']} transactions", R["nodes"][b])
 for k, v in R.get("stores", {}).items(): show(f"STORE OF {k[-1]} (its relayer's database): {v['rows']} rows", v)
-for k in ("hubCashRecord", "hubCashRecordError", "hubBond", "hubBondError", "comparison", "other_bank_store_or_chain_has_any_amount"):
+if "operator" in R:
+    show(f"OPERATOR'S DATABASE: {R['operator']['store']['rows']} rows", R["operator"]["store"])
+    for t in R["operator"]["transactions"]: print("   ", json.dumps(t))
+    for t in R["operator"]["balances"]: print("    balance", json.dumps(t))
+    print("    audit API:", json.dumps(R["operator"]["audit_api"])[:3000])
+for k in ("operatorError", "hubCashRecord", "hubCashRecordError", "hubBond", "hubBondError", "comparison", "other_bank_store_or_chain_has_any_amount"):
     if k in R: print(k, json.dumps(R[k], indent=1) if not k.endswith("Error") else R[k])

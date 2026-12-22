@@ -25,6 +25,11 @@ C=$(docker ps -q --filter name=contracts | head -1)
 echo "waiting for the contracts deployment"
 for i in $(seq 1 120); do curl -sf http://127.0.0.1:7000 > /dev/null && break; sleep 10; [ "$i" = 120 ] && { diag 80; exit 1; }; done
 for i in $(seq 1 60); do n=$(docker ps --format '{{.Names}}' | grep -cE 'relayer-[abcd]' || true); [ "$n" -ge 4 ] && break; sleep 5; done
+# The operator's three services (API, listener, flagger) read their database login from the contracts image, and it differs from the
+# one the CLI gives Postgres in this version. Both are public development values; use the image's value so the services start.
+GOV=$(docker exec "$C" cat /parfin/rayls-privacy-pnh-governance-api/.env | sed -n 's#^DATABASE_CONNECTIONSTRING=postgres://governance:\([^@]*\)@.*#\1#p')
+docker exec "$(docker ps -q --filter name=postgres | head -1)" psql -U governance -d governance -qc "ALTER USER governance PASSWORD '$GOV'"
+docker restart $(docker ps -aq --filter name=stack-governance-) > /dev/null
 # Members agree a pairwise secret (ML-KEM) through the Hub after start-up. Private transfers need all of them, so wait until each
 # member's key store lists the other three.
 PG=$(docker ps -q --filter name=postgres | head -1)
@@ -40,5 +45,9 @@ docker cp "$HERE/trade.ts" "$C:$W/trade_settle.ts"
 docker exec -w "$W" "$C" npx hardhat run trade_settle.ts --no-compile 2>&1 | tee "$OUT/trade.log" | grep -E '^(STEP|ERROR)' || true
 docker cp "$C:/tmp/trade.json" "$OUT/trade.json" || true
 if ! grep -q '"done": true' "$OUT/trade.json"; then tail -30 "$OUT/trade.log" | cut -c1-600; diag 60; exit 1; fi
+sleep 60  # let the operator's listener catch up
+docker ps --format '{{.Names}} {{.Status}}' | grep governance || true
 docker cp "$HERE/abi_names.js" "$C:$W/abi_names_settle.js"; docker exec -w "$W" "$C" node abi_names_settle.js && docker cp "$C:/tmp/abi-names.json" "$OUT/abi-names.json" || true
 python3 "$HERE/look.py" "$OUT" --postgres "$(docker ps -q --filter name=postgres | head -1)" 2>&1 | tee "$OUT/look.log"
+docker logs --tail 60 "$(docker ps -aq --filter name=stack-governance-listener | head -1)" > "$OUT/operator-listener.log" 2>&1 || true
+grep -q '"operator"' "$OUT/look.json" || tail -40 "$OUT/operator-listener.log" | cut -c1-300
