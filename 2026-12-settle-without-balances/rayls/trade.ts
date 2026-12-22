@@ -1,12 +1,14 @@
 /**
  * The same trade on a local Rayls Private Network (rayls init --full --members 4), driven only through Rayls' own
- * hardhat tasks and token contracts. Runs inside the stack's `contracts` container:
- *   npx hardhat run /tmp/trade.ts --no-compile
+ * hardhat tasks and token contracts. Runs inside the stack's `contracts` container (see run_private_network.sh).
  * Members: A = bank A (cash holder), B = bank B (bond holder), C = cash issuer, D = another bank with no part in the trade.
- *   1. C issues 50,000,000 of an Enygma cash token and pays bank A 5,000,000 with a private cross-institution transfer.
- *   2. B holds 2,000 units of a bond (ERC-1155, one fungible id).
- *   3. A moves exactly 98,500 into DvP, B moves exactly 100 bonds into DvP, both sides call swap with the same shared id.
- *   4. Each side withdraws what it bought to its own chain.
+ * Two cases, separate tokens for each:
+ *   full  : bank B puts its whole 2,000.00 bond holding into the token that is registered with the Hub
+ *   split : bank B keeps the holding in a token that only exists on its own chain and moves exactly 100.00 into the
+ *           registered token
+ * In both cases C issues 50,000,000.00 Enygma cash and pays bank A 5,000,000.00 with a private transfer, A moves exactly
+ * 98,500.00 into DvP (Rayls' own deposit step), B moves 100.00 bonds into DvP, both call swap with the same shared id,
+ * and each side withdraws what it bought. Bonds are ERC-1155 units in hundredths, so 100.00 bonds = 10,000 units.
  * Prints STEP lines and writes /tmp/trade.json. Development stack, publicly known dev key, no value anywhere.
  */
 import hre from 'hardhat';
@@ -66,63 +68,75 @@ async function main() {
   for (const [pn, id] of Object.entries(ids)) process.env[`PRIVACY_NODE_${pn}_CHAIN_ID`] = String(id); // read by Rayls' send-cross task
   out.chainIds = ids; out.hubBlockBefore = await hub.getBlockNumber();
 
-  // cash: an Enygma token issued on C's chain
-  await hre.run('tokens:enygma:deploy', { pn: 'C', name: 'Cash token', symbol: 'CASHUSD' });
-  const cash = await bringIntoService('C', 'CASHUSD', 'CASHUSD', 'EnygmaTokenExample');
-  const dec = Number(await cash.tok.decimals()); const u = (n: string) => ethers.parseUnits(n, dec);
-  out.cashDecimals = dec;
-  await (await cash.tok.mint(me, u('50000000'))).wait();
-  step('C mints 50,000,000.00 cash on its own chain');
-  await sleep(20000);
-  await hre.run('tokens:enygma:send-cross', { symbol: 'CASHUSD', pnorigin: 'C', pndest: 'A', to: me, amount: '5000000' });
-  const cashA: any = await until('bank A receives 5,000,000 cash', async () => { const t: any = await onChain('EnygmaTokenExample', 'A', cash.rid); return t && (await t.balanceOf(me)) === u('5000000') ? t : undefined; }, 420);
-  step('bank A received 5,000,000.00 cash by a private transfer', { balance: String(await cashA.balanceOf(me)) });
+  out.cases = {};
+  for (const kase of ['full', 'split']) out.cases[kase] = await trade(kase, ids);
+  await sleep(15000);
+  out.hubBlockAfter = await hub.getBlockNumber(); out.done = true;
+  step('done');
+}
 
-  // bond: an ERC-1155 DvP token on B's chain
-  await hre.run('dvp:erc1155:deploy', { pn: 'B', name: 'BOND2030', uri: 'bond://2030' });
-  const bond = await bringIntoService('B', 'BOND2030', 'BOND2030', 'Erc1155DvpExample');
-  await (await (bond.tok as any)['mint(address,uint256,uint256,bytes,(string,string,bool)[])'](me, 1, 2000, '0x', [], { gasLimit: 5000000 })).wait();
-  step('bank B holds 2,000 bonds', { balance: String(await (bond.tok as any).balanceOf(me, 1)) });
+const mint1155 = async (t: any, units: number) => (await t['mint(address,uint256,uint256,bytes,(string,string,bool)[])'](me, 1, units, '0x', [], { gasLimit: 5000000 })).wait();
+
+async function trade(kase: string, ids: any) {
+  const r: any = {}, CASH = 'CASH' + kase.toUpperCase(), BOND = 'BOND' + kase.toUpperCase(), HOME = 'HOME' + kase.toUpperCase();
+  const say = (s: string, extra: any = {}) => step(`[${kase}] ${s}`, extra);
+
+  // cash: an Enygma token issued on C's chain, then a private payment to bank A
+  await hre.run('tokens:enygma:deploy', { pn: 'C', name: CASH, symbol: CASH });
+  const cash = await bringIntoService('C', CASH, CASH, 'EnygmaTokenExample');
+  const dec = Number(await cash.tok.decimals()); const u = (n: string) => ethers.parseUnits(n, dec);
+  out.cashDecimals = dec; r.cashResourceId = cash.rid;
+  await (await cash.tok.mint(me, u('50000000'))).wait();
+  await sleep(20000);
+  await hre.run('tokens:enygma:send-cross', { symbol: CASH, pnorigin: 'C', pndest: 'A', to: me, amount: '5000000' });
+  const cashA: any = await until('bank A receives 5,000,000 cash', async () => { const t: any = await onChain('EnygmaTokenExample', 'A', cash.rid); return t && (await t.balanceOf(me)) === u('5000000') ? t : undefined; }, 420);
+  say('C issued 50,000,000.00 cash and paid bank A 5,000,000.00 with a private transfer');
+
+  // bond: an ERC-1155 DvP token on B's chain; in the split case the holding itself stays in a token B never registers
+  let home: any;
+  if (kase === 'split') {
+    await hre.run('dvp:erc1155:deploy', { pn: 'B', name: HOME, uri: 'bond://home' });
+    await hre.run('tokens:register', { pn: 'B', tokenAddress: env(`TOKEN_${HOME}_ADDRESS`), isCustom: 'false' });
+    await hre.run('tokens:approve-pn', { pn: 'B', tokenAddress: env(`TOKEN_${HOME}_ADDRESS`) });
+    home = await ethers.getContractAt('Erc1155DvpExample', env(`TOKEN_${HOME}_ADDRESS`), new ethers.Wallet(KEY, rpc('B')));
+    await mint1155(home, 200000);
+    say("bank B holds 2,000.00 bonds in a token on its own chain only", { balance: String(await home.balanceOf(me, 1)) });
+  }
+  await hre.run('dvp:erc1155:deploy', { pn: 'B', name: BOND, uri: 'bond://' + kase });
+  const bond = await bringIntoService('B', BOND, BOND, 'Erc1155DvpExample'); const b: any = bond.tok; r.bondResourceId = bond.rid;
+  if (home) { await (await home.burn(me, 1, 10000, { gasLimit: 5000000 })).wait(); await mint1155(b, 10000); } else await mint1155(b, 200000);
+  say('bank B holds bonds in the registered token', { units: String(await b.balanceOf(me, 1)) });
   await sleep(20000);
 
   // DvP step 1: each bank moves exactly the traded amount into DvP
   await (await cashA.depositToDvp(u('98500'))).wait();
-  step('bank A deposits 98,500.00 cash into DvP', { ownBalanceAfter: String(await cashA.balanceOf(me)) });
-  await (await (bond.tok as any).depositIntoDvp(1, 100, '0x', { gasLimit: 5000000 })).wait();
-  step('bank B deposits 100 bonds into DvP');
+  await (await b.depositIntoDvp(1, 10000, '0x', { gasLimit: 5000000 })).wait();
+  say('bank A moved 98,500.00 cash and bank B 100.00 bonds into DvP', { bankAKeeps: String(await cashA.balanceOf(me)) });
   await sleep(90000);
 
   // DvP step 2: both sides call swap with the same shared id
-  const sharedId = ethers.keccak256(ethers.toUtf8Bytes('settle-without-balances-' + Date.now()));
-  out.sharedId = sharedId;
-  await (await cashA.swapWithDvpForERC1155(1, 100, bond.rid, u('98500'), ids.B, sharedId, 0, { gasLimit: 5000000 })).wait();
-  await (await (bond.tok as any).swapWithDvpForEnygma(1, 100, '0x', u('98500'), cash.rid, ids.A, sharedId, 0, { gasLimit: 5000000 })).wait();
-  step('both banks called swap', { sharedId });
+  const sharedId = ethers.keccak256(ethers.toUtf8Bytes(`settle-without-balances-${kase}-${Date.now()}`)); r.sharedId = sharedId;
+  await (await cashA.swapWithDvpForERC1155(1, 10000, bond.rid, u('98500'), ids.B, sharedId, 0, { gasLimit: 5000000 })).wait();
+  await (await b.swapWithDvpForEnygma(1, 10000, '0x', u('98500'), cash.rid, ids.A, sharedId, 0, { gasLimit: 5000000 })).wait();
+  say('both banks called swap', { sharedId });
   await sleep(120000);
 
   // DvP step 3: each side withdraws what it bought. Retried until the swap has completed on the Hub.
-  const cashB: any = await until('bank B withdraws the cash', async () => {
-    const t: any = await onChain('EnygmaTokenExample', 'B', cash.rid);
+  const withdraw = async (what: string, pn: string, kind: string, rid: string, bal: (t: any) => Promise<bigint>, want: bigint, call: (t: any) => Promise<any>) => await until(what, async () => {
+    const t: any = await onChain(kind, pn, rid);
     if (!t) return undefined;
-    if ((await t.balanceOf(me)) >= u('98500')) return t;
-    await (await t.callWithdrawFromDvp(u('98500'))).wait();
-    for (let i = 0; i < 20; i++) { await sleep(5000); if ((await t.balanceOf(me)) >= u('98500')) return t; }
+    if ((await bal(t)) >= want) return t;
+    await (await call(t)).wait();
+    for (let i = 0; i < 20; i++) { await sleep(5000); if ((await bal(t)) >= want) return t; }
     return undefined;
   }, 600);
-  step('bank B withdrew 98,500.00 cash to its own chain', { balance: String(await cashB.balanceOf(me)) });
-  const bondA: any = await until('bank A withdraws the bonds', async () => {
-    const t: any = await onChain('Erc1155DvpExample', 'A', bond.rid);
-    if (!t) return undefined;
-    if ((await t.balanceOf(me, 1)) >= 100n) return t;
-    await (await t.withdrawFromDvp(1, 100, '0x', { gasLimit: 5000000 })).wait();
-    for (let i = 0; i < 20; i++) { await sleep(5000); if ((await t.balanceOf(me, 1)) >= 100n) return t; }
-    return undefined;
-  }, 600);
-  step('bank A withdrew 100 bonds to its own chain', { balance: String(await bondA.balanceOf(me, 1)) });
+  const cashB: any = await withdraw('bank B withdraws the cash', 'B', 'EnygmaTokenExample', cash.rid, (t) => t.balanceOf(me), u('98500'), (t) => t.callWithdrawFromDvp(u('98500')));
+  const bondA: any = await withdraw('bank A withdraws the bonds', 'A', 'Erc1155DvpExample', bond.rid, (t) => t.balanceOf(me, 1), 10000n, (t) => t.withdrawFromDvp(1, 10000, '0x', { gasLimit: 5000000 }));
   await sleep(15000);
-  out.final = { bankA_cash: String(await cashA.balanceOf(me)), bankA_bonds: String(await bondA.balanceOf(me, 1)), bankB_cash: String(await cashB.balanceOf(me)), bankB_bonds: String(await (bond.tok as any).balanceOf(me, 1)) };
-  out.hubBlockAfter = await hub.getBlockNumber(); out.done = true;
-  step('done', out.final);
+  r.final = { bankA_cash: ethers.formatUnits(await cashA.balanceOf(me), dec), bankB_cash: ethers.formatUnits(await cashB.balanceOf(me), dec),
+    bankA_bonds: Number(await bondA.balanceOf(me, 1)) / 100, bankB_bonds: (Number(await b.balanceOf(me, 1)) + (home ? Number(await home.balanceOf(me, 1)) : 0)) / 100 };
+  say('settled and withdrawn', r.final);
+  return r;
 }
 main().catch((e) => { out.error = String(e?.message || e).slice(0, 1500); console.error('ERROR ' + out.error); process.exitCode = 1; })
   .finally(() => fs.writeFileSync('/tmp/trade.json', JSON.stringify(out, null, 1)));

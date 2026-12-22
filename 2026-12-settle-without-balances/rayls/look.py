@@ -16,14 +16,14 @@ PG = sys.argv[sys.argv.index("--postgres") + 1] if "--postgres" in sys.argv else
 T = json.load(open(os.path.join(OUT, "trade.json")))
 DEC = 10 ** T["cashDecimals"]
 CASH = {"issued by C": 50_000_000, "C keeps": 45_000_000, "A received": 5_000_000, "A keeps": 4_901_500, "price": 98_500}
-BOND = {"B held": 2_000, "B keeps": 1_900, "sold": 100}
+BOND = {"B held": 200_000, "B keeps": 190_000, "sold": 10_000}   # hundredths: 2,000.00 / 1,900.00 / 100.00
 def W3(port):
     w = Web3(Web3.HTTPProvider(f"http://127.0.0.1:{port}", request_kwargs={"timeout": 60}))
     w.middleware_onion.inject(ExtraDataToPOAMiddleware, layer=0)
     return w
 hub, nodes = W3(3445), {b: W3(8545 + i) for i, b in enumerate("ABCD")}
 word = lambda v: f"{v:064x}"
-R = {"cashDecimals": T["cashDecimals"], "final": T["final"]}
+R = {"cashDecimals": T["cashDecimals"], "final": {k: v["final"] for k, v in T["cases"].items()}}
 
 
 def scan(w, keep=None):
@@ -97,52 +97,78 @@ with gzip.open(os.path.join(OUT, "hub-transactions.jsonl.gz"), "wt") as f:
     R["hub"] = relabel(scan(hub, f), m)
 R["nodes"] = {b: relabel(scan(w), m) for b, w in nodes.items()}
 
-# the Hub's balance record for bank A, and who can open it
-def opening():
-    abi = [{"type": "function", "stateMutability": "view", "name": n, "inputs": [{"type": "uint256", "name": a} for a in i],
-            "outputs": [{"type": "uint256", "name": "x"}, {"type": "uint256", "name": "y"}]}
-           for n, i in (("getBalanceFinalised", ["chainId"]), ("getBalancePending", ["chainId"]), ("pedCom", ["v", "r"]))]
-    minted = Web3.keccak(text="SupplyMinted(uint256,uint256,uint256)").hex().removeprefix("0x")
-    logs = hub.eth.get_logs({"fromBlock": 0, "toBlock": "latest", "topics": ["0x" + minted]})
-    if logs:
-        c = hub.eth.contract(address=logs[-1]["address"], abi=abi)
-        cid, rec = T["chainIds"], {}
+TOPIC = lambda sig: "0x" + Web3.keccak(text=sig).hex().removeprefix("0x")
+fn = lambda n, i, o: {"type": "function", "stateMutability": "view", "name": n, "inputs": [{"type": t, "name": f"a{j}"} for j, t in enumerate(i)],
+                      "outputs": [{"type": t, "name": f"r{j}"} for j, t in enumerate(o)]}
+
+
+def hub_cash_record():
+    """The Hub's balance record for bank A (a Pedersen commitment), and who can open it with the values in its own store."""
+    abi = [fn("getBalanceFinalised", ["uint256"], ["uint256", "uint256"]), fn("getBalancePending", ["uint256"], ["uint256", "uint256"]),
+           fn("pedCom", ["uint256", "uint256"], ["uint256", "uint256"])]
+    minted = hub.eth.get_logs({"fromBlock": 0, "toBlock": "latest", "topics": [TOPIC("SupplyMinted(uint256,uint256,uint256)")]})
+    out = {}
+    for kase, log in zip(T["cases"], minted):  # one cash token per case, issued in this order
+        c, cid, rid = hub.eth.contract(address=log["address"], abi=abi), T["chainIds"], T["cases"][kase]["cashResourceId"].lower()
+        rec = {b: [list(map(str, c.functions[f](cid[b]).call())) for f in ("getBalanceFinalised", "getBalancePending")] for b in "AB"}
+        own = {}
         for b in "AB":
-            rec[b] = {"finalised": [str(x) for x in c.functions.getBalanceFinalised(cid[b]).call()], "pending": [str(x) for x in c.functions.getBalancePending(cid[b]).call()]}
-        R["hubBalanceRecord"] = {"contract": logs[-1]["address"], **rec}
-        if PG:
-            ow = {}
-            for b in "AB":
-                for rid, bal, r in enygma_rows("relayer" + b):
-                    try: bal_i, r_i = int(bal, 0), int(r, 0)
-                    except ValueError: continue
-                    ow[b] = {"ownBalance": str(bal_i), "blinding": r_i}
-            def opens(target, v, r):
-                p = [str(x) for x in c.functions.pedCom(v, r).call()]
-                return p in (rec[target]["finalised"], rec[target]["pending"])
-            want_a, want_b = CASH["A keeps"] * DEC, CASH["price"] * DEC
-            if "A" in ow and "B" in ow:
-                R["opening"] = {
-                    "A opens A's record with 4,901,500 and its own blinding value": opens("A", want_a, ow["A"]["blinding"]),
-                    "B opens A's record with the right amount but its own blinding value": opens("A", want_a, ow["B"]["blinding"]),
-                    "B opens B's record with 98,500 and its own blinding value": opens("B", want_b, ow["B"]["blinding"]),
-                    "A's store holds as its balance": str(int(ow["A"]["ownBalance"]) / DEC), "B's store holds as its balance": str(int(ow["B"]["ownBalance"]) / DEC)}
-try: opening()
-except Exception: R["openingError"] = traceback.format_exc()[-800:]
+            for r, bal, blind in enygma_rows("relayer" + b):
+                if r.lower().removeprefix("0x") == rid.removeprefix("0x"): own[b] = (int(bal, 0), int(blind, 0))
+        opens = lambda target, v, r: list(map(str, c.functions.pedCom(v, r).call())) in rec[target]
+        a, p = CASH["A keeps"] * DEC, CASH["price"] * DEC
+        out[kase] = {"contract": log["address"], "record_of_A": rec["A"][0],
+                     "own_store": {b: f"{own[b][0] / DEC:.2f}" for b in own},
+                     "A_opens_A_record": opens("A", a, own["A"][1]), "B_opens_A_record_with_right_amount_and_own_blinding": opens("A", a, own["B"][1]),
+                     "B_opens_B_record": opens("B", p, own["B"][1])}
+    return out
+
+
+def hub_bond_positions():
+    """What any member reads about bank B's bonds on the Hub: amounts put on the registered token and the balance left there."""
+    logs = hub.eth.get_logs({"fromBlock": 0, "toBlock": "latest", "topics": [TOPIC("TransferSingle(address,address,address,uint256,uint256)")]})
+    by = {}
+    for l in logs: by.setdefault(l["address"], []).append(l)
+    out, cases = {}, list(T["cases"])
+    for kase, (addr, ls) in zip(cases, by.items()):  # one bond token per case, registered in this order
+        val = lambda l: int(l["data"].hex().removeprefix("0x")[64:128], 16)
+        frm = lambda l: "0x" + l["topics"][2].hex()[-40:]; to = lambda l: "0x" + l["topics"][3].hex()[-40:]
+        holder = Web3.to_checksum_address(to(ls[0]))
+        left = hub.eth.contract(address=addr, abi=[fn("balanceOf", ["address", "uint256"], ["uint256"])]).functions.balanceOf(holder, 1).call()
+        out[kase] = {"contract": addr, "issued_on_hub": val(ls[0]) / 100, "moves": [{"from": "issue" if int(frm(l), 16) == 0 else frm(l)[:8], "to": to(l)[:8], "bonds": val(l) / 100} for l in ls],
+                     "bank_b_balance_readable_on_hub": left / 100}
+    return out
+
+
+for key, f in (("hubCashRecord", hub_cash_record), ("hubBond", hub_bond_positions)):
+    try: R[key] = f()
+    except Exception: R[key + "Error"] = traceback.format_exc()[-800:]
 if PG:
     R["stores"] = {}
-    for db in ["relayerA", "relayerB", "relayerC", "relayerD", "ctsA", "ctsB", "governance"]:
+    for db in ["relayerA", "relayerB", "relayerC", "relayerD"]:
         try: R["stores"][db] = search_store(db)
         except Exception as e: R["stores"][db] = {"rows": 0, "found": {}, "error": str(e)[:300]}
+
+# the comparison: does a bank read the other bank's remaining balance?
+hit = lambda place, key: bool(place["found"].get(key))
+if "stores" in R and "hubBond" in R:
+    b_reads = any(hit(p, "cash A keeps") or hit(p, "cash A received") for p in (R["hub"], R["nodes"]["B"], R["stores"]["relayerB"]))
+    d_reads = any(hit(p, k) for p in (R["nodes"]["D"], R["stores"]["relayerD"]) for k in ("cash A keeps", "cash A received", "cash price", "bond B held", "bond B keeps", "bond sold"))
+    R["comparison"] = {k: {"bank_b_reads_bank_a_cash": b_reads, "bank_a_reads_bank_b_bonds": R["hubBond"][k]["bank_b_balance_readable_on_hub"] == 1900.0} for k in T["cases"]}
+    R["other_bank_store_or_chain_has_any_amount"] = d_reads
 json.dump(R, open(os.path.join(OUT, "look.json"), "w"), indent=1)
+
 
 def show(title, s):
     print(title)
     for k in [("cash " + x) for x in CASH] + [("bond " + x) for x in BOND]:
         f = s["found"].get(k) or {}
-        amount = (CASH | BOND)[k[5:]]
-        print(f"   {k:16} {amount:>11,}  " + (", ".join(f"{p} x{n}" for p, n in f.items()) if f else "not found"))
+        amount = (CASH | BOND)[k[5:]] / (100 if k.startswith("bond") else 1)
+        print(f"   {k:16} {amount:>13,.2f}  " + (", ".join(f"{p} x{n}" for p, n in f.items()) if f else "not found"))
+
+
 show(f"HUB: {R['hub']['transactions']} transactions, {R['hub']['logs']} logs", R["hub"])
 for b in "ABCD": show(f"CHAIN OF {b}: {R['nodes'][b]['transactions']} transactions", R["nodes"][b])
-for k, v in R.get("stores", {}).items(): show(f"DATABASE {k}: {v['rows']} rows", v)
-print("OPENING", json.dumps(R.get("opening") or R.get("openingError"), indent=1)); print("RECORD", json.dumps(R.get("hubBalanceRecord")))
+for k, v in R.get("stores", {}).items(): show(f"STORE OF {k[-1]} (its relayer's database): {v['rows']} rows", v)
+for k in ("hubCashRecord", "hubCashRecordError", "hubBond", "hubBondError", "comparison", "other_bank_store_or_chain_has_any_amount"):
+    if k in R: print(k, json.dumps(R[k], indent=1) if not k.endswith("Error") else R[k])

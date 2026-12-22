@@ -35,4 +35,3 @@ docker cp "$C:/tmp/trade.json" "$OUT/trade.json" || true
 if ! grep -q '"done": true' "$OUT/trade.json"; then tail -30 "$OUT/trade.log" | cut -c1-600; diag 60; exit 1; fi
 docker cp "$HERE/abi_names.js" "$C:$W/abi_names_settle.js"; docker exec -w "$W" "$C" node abi_names_settle.js && docker cp "$C:/tmp/abi-names.json" "$OUT/abi-names.json" || true
 python3 "$HERE/look.py" "$OUT" --postgres "$(docker ps -q --filter name=postgres | head -1)" 2>&1 | tee "$OUT/look.log"
-docker logs --tail 40 "$(docker ps -aq --filter name=governance-listener | head -1)" > "$OUT/governance-listener.log" 2>&1 || true; tail -15 "$OUT/governance-listener.log" | cut -c1-300
