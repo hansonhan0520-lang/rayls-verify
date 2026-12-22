@@ -1,0 +1,60 @@
+  |   | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/listener/core.DecryptPayload[...]
+  |   | 	/go/src/app/cmd/listener/core/utils.go:36
+  |   | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/listener/core/handlers.(*EnygmaTeleportEventHandler).processEnygmaTransferEvent
+  |   | 	/go/src/app/cmd/listener/core/handlers/enygma_teleport_handler.go:98
+  |   | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/listener/core/handlers.(*EnygmaTeleportEventHandler).Handle
+  |   | 	/go/src/app/cmd/listener/core/handlers/enygma_teleport_handler.go:57
+  |   | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/listener/core/services.(*EventDispatcher).Run
+  |   | 	/go/src/app/cmd/listener/core/services/event_dispatcher.go:63
+  |   | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/listener/app.Run.func5
+  |   | 	/go/src/app/cmd/listener/app/app.go:181
+  |   | golang.org/x/sync/errgroup.(*Group).Go.func1
+  |   | 	/go/pkg/mod/golang.org/x/sync@v0.19.0/errgroup/errgroup.go:93
+  |   | runtime.goexit
+  |   | 	/usr/local/go/src/runtime/asm_amd64.s:1771
+  | Wraps: (4) no key could decrypt the payload
+  | Error types: (1) *withstack.withStack (2) *withstack.WithStackError (3) *withstack.withStack (4) *errors.errorString
+Wraps: (3) attached stack trace
+  -- stack trace:
+  | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/listener/core/handlers.(*EnygmaTeleportEventHandler).processEnygmaTransferEvent
+  | 	/go/src/app/cmd/listener/core/handlers/enygma_teleport_handler.go:106
+  | [...repeated from below...]
+Wraps: (4) no key could decrypt the payload
+  | (1) attached stack trace
+  |   -- stack trace:
+  |   | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/listener/core.DecryptPayload[...]
+  |   | 	/go/src/app/cmd/listener/core/utils.go:36
+  |   | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/listener/core/handlers.(*EnygmaTeleportEventHandler).processEnygmaTransferEvent
+  |   | 	/go/src/app/cmd/listener/core/handlers/enygma_teleport_handler.go:98
+  |   | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/listener/core/handlers.(*EnygmaTeleportEventHandler).Handle
+  |   | 	/go/src/app/cmd/listener/core/handlers/enygma_teleport_handler.go:57
+  |   | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/listener/core/services.(*EventDispatcher).Run
+  |   | 	/go/src/app/cmd/listener/core/services/event_dispatcher.go:63
+  |   | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/listener/app.Run.func5
+  |   | 	/go/src/app/cmd/listener/app/app.go:181
+  |   | golang.org/x/sync/errgroup.(*Group).Go.func1
+  |   | 	/go/pkg/mod/golang.org/x/sync@v0.19.0/errgroup/errgroup.go:93
+  |   | runtime.goexit
+  |   | 	/usr/local/go/src/runtime/asm_amd64.s:1771
+  | Wraps: (2) no key could decrypt the payload
+  | Error types: (1) *withstack.withStack (2) *errors.errorString
+Wraps: (5) attached stack trace
+  -- stack trace:
+  | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/listener/core.DecryptPayload[...]
+  | 	/go/src/app/cmd/listener/core/utils.go:36
+  | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/listener/core/handlers.(*EnygmaTeleportEventHandler).processEnygmaTransferEvent
+  | 	/go/src/app/cmd/listener/core/handlers/enygma_teleport_handler.go:98
+  | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/listener/core/handlers.(*EnygmaTeleportEventHandler).Handle
+  | 	/go/src/app/cmd/listener/core/handlers/enygma_teleport_handler.go:57
+  | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/listener/core/services.(*EventDispatcher).Run
+  | 	/go/src/app/cmd/listener/core/services/event_dispatcher.go:63
+  | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/listener/app.Run.func5
+  | 	/go/src/app/cmd/listener/app/app.go:181
+  | golang.org/x/sync/errgroup.(*Group).Go.func1
+  | 	/go/pkg/mod/golang.org/x/sync@v0.19.0/errgroup/errgroup.go:93
+  | runtime.goexit
+  | 	/usr/local/go/src/runtime/asm_amd64.s:1771
+Wraps: (6) no key could decrypt the payload
+Error types: (1) *withstack.withStack (2) *withstack.WithStackError (3) *withstack.withStack (4) *withstack.WithStackError (5) *withstack.withStack (6) *errors.errorString
+15:04:05 2026-12-22 go/src/app/cmd/listener/core/services/log_publisher.go:43 INFO Published contract logs |  count=73
+15:04:05 2026-12-22 go/src/app/cmd/listener/core/services/block_processor.go:84 DEBUG Reached the tip of the blockchain | 
