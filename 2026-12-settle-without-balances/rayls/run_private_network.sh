@@ -9,7 +9,7 @@ ARCH=$([ "$(uname -m)" = aarch64 ] && echo arm64 || echo amd64)
 [ -x ./rayls ] || { curl -fsSL "https://cli.rayls.com/rayls-linux-$ARCH" -o rayls; chmod +x rayls; }
 sha256sum rayls | tee "$OUT/rayls-cli.sha256"
 diag() { docker ps -a --format '{{.Names}}\t{{.Status}}' | sort; for s in contracts relayer-a relayer-b relayer-c proofs-api; do echo "--- $s"; docker logs --tail "${1:-40}" "$(docker ps -aq --filter "name=$s" | head -1)" 2>&1 | cut -c1-400 || true; done; }
-timeout 1500 ./rayls init --full --members 4 --no-blockscout < /dev/null > "$OUT/init.log" 2>&1 || { tail -40 "$OUT/init.log"; diag; exit 1; }
+timeout 1500 ./rayls init --full --members 4 --public-chain local --no-blockscout < /dev/null > "$OUT/init.log" 2>&1 || { tail -40 "$OUT/init.log"; diag; exit 1; }
 tail -5 "$OUT/init.log"
 C=$(docker ps -q --filter name=contracts | head -1)
 echo "waiting for the contracts deployment"

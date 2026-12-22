@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 : "${CANTON_HOME:?set CANTON_HOME}"
 export BESU_IMAGE="hyperledger/besu:${BESU_VERSION:-26.12.1}"
 export ENYGMA_REF=${ENYGMA_REF:-a2f3930b574609e384463b1510ef6755fcc4de03}
-mkdir -p work
+mkdir -p work data runs
 
 echo "== Enygma DvP code"; enygma/run_enygma.sh work/enygma.json 2>&1 | tee work/enygma.log | grep -vE '^\s+"|^\s*[{}\]]'
 

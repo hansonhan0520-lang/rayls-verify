@@ -38,6 +38,14 @@ def main():
              "permissions-nodes-config-file-enabled": True, "permissions-nodes-config-file": f"{P}/permissions.toml"}
         lit = lambda v: str(v).lower() if isinstance(v, bool) else str(v) if isinstance(v, int) else json.dumps(v)
         open(os.path.join(WORK, f"{name}.toml"), "w").write("".join(f"{a}={lit(b)}\n" for a, b in c.items()))
+    # Newer Besu images step down from root to their own user, so the throwaway work folder must be writable by any user.
+    for d, _, files in list(os.walk(WORK)):
+        os.chmod(d, 0o777)
+        for f in files:
+            os.chmod(os.path.join(d, f), 0o666)
+    for name in NODES:
+        os.makedirs(os.path.join(WORK, "data", name)); os.chmod(os.path.join(WORK, "data", name), 0o777)
+    os.chmod(os.path.join(WORK, "data"), 0o777)
     print("Besu network written:", ", ".join(NODES))
 
 
