@@ -1,0 +1,66 @@
+-- One delivery-versus-payment (DvP) trade between two banks, written so that the ONLY thing that changes between
+-- the two test cases is which holding each bank puts into the trade:
+--   * its full holding: the Accept choice splits it inside the trade and hands the change back, or
+--   * a holding of exactly the traded amount, split off beforehand in a separate transaction.
+module Settle where
+
+-- A tokenised holding. The issuer signs it, the owner controls it, viewers may read it.
+template Holding
+  with
+    issuer : Party
+    owner : Party
+    currency : Text
+    amount : Decimal
+    viewers : [Party]
+  where
+    ensure amount > 0.0
+    signatory issuer
+    observer owner, viewers
+
+    -- Split off `part`; returns (the part, the rest).
+    choice Split : (ContractId Holding, ContractId Holding)
+      with part : Decimal
+      controller owner
+      do
+        p <- create this with amount = part, viewers = []
+        r <- create this with amount = amount - part, viewers = []
+        pure (p, r)
+
+    choice Transfer : ContractId Holding
+      with newOwner : Party
+      controller owner
+      do create this with owner = newOwner, viewers = []
+
+    -- Let another party read this holding (the buyer must be able to see what it is buying).
+    choice Share : ContractId Holding
+      with viewer : Party
+      controller owner
+      do create this with viewers = viewer :: viewers
+
+-- The seller's offer: `assetAmount` units out of the holding `asset`, for `price` of `priceCurrency`.
+template Offer
+  with
+    seller : Party
+    buyer : Party
+    asset : ContractId Holding
+    assetAmount : Decimal
+    price : Decimal
+    priceCurrency : Text
+  where
+    signatory seller
+    observer buyer
+
+    choice Accept : (ContractId Holding, ContractId Holding)
+      with cash : ContractId Holding
+      controller buyer
+      do
+        a <- fetch asset
+        c <- fetch cash
+        assertMsg "wrong currency" (c.currency == priceCurrency)
+        assertMsg "not enough cash" (c.amount >= price)
+        assertMsg "not enough of the asset" (a.amount >= assetAmount)
+        payCid <- if c.amount == price then pure cash else fst <$> exercise cash Split with part = price
+        delCid <- if a.amount == assetAmount then pure asset else fst <$> exercise asset Split with part = assetAmount
+        toSeller <- exercise payCid Transfer with newOwner = seller
+        toBuyer <- exercise delCid Transfer with newOwner = buyer
+        pure (toSeller, toBuyer)

@@ -1,0 +1,71 @@
+// Canton part of the experiment: the same bond-for-cash trade twice on one 5-node network, with the Settle.daml
+// templates (../daml). The only difference between the two cases is the holding each bank puts into the trade:
+//   full  = its whole holding (the contract splits it inside the trade)
+//   split = a holding of exactly the traded amount, split off beforehand
+// Each case uses its own pair of parties, so neither can see the other's contracts. Prints RESULT lines.
+import com.daml.ledger.api.v2.transaction_filter.TransactionShape
+def out(k: String, v: Any): Unit = println("RESULT\t" + k + "\t" + v)
+def cid(s: String) = com.digitalasset.daml.lf.value.Value.ContractId.assertFromString(s)
+type P = com.digitalasset.canton.topology.PartyId
+type N = com.digitalasset.canton.console.LocalParticipantReference
+
+nodes.local.start()
+bootstrap.synchronizer_local()
+participants.local.foreach(_.synchronizers.connect_local(sequencer1, alias = "da"))
+participants.all.dars.upload(sys.props("dar"))
+val cashIssuerP = cashissuer.parties.enable("CashIssuer")
+val registrarP  = registrar.parties.enable("Registrar")
+val otherBankP  = otherbank.parties.enable("OtherBank")
+val pkg = bankA.packages.find_by_module("Settle").head.packageId
+def create(t: String, args: Map[String, Any]) = ledger_api_utils.create(pkg, "Settle", t, args)
+def ex(t: String, ch: String, args: Map[String, Any], c: String) = ledger_api_utils.exercise(pkg, "Settle", t, ch, args, c)
+def holding(issuer: P, owner: P, ccy: String, amount: Double) =
+  create("Holding", Map("issuer" -> issuer, "owner" -> owner, "currency" -> ccy, "amount" -> amount, "viewers" -> List()))
+def find(n: N, p: P, ccy: String, amount: Double): Option[String] =
+  n.ledger_api.state.acs.of_party(p).find(e => e.templateId.entityName == "Holding" && e.arguments.get("currency").contains(ccy) &&
+    e.arguments.get("owner").exists(_.toString == p.toProtoPrimitive) && e.arguments.get("amount").exists(_.toString.toDouble == amount)).map(_.contractId)
+def need(n: N, p: P, ccy: String, amount: Double): String = { utils.retry_until_true { find(n, p, ccy, amount).isDefined }; find(n, p, ccy, amount).get }
+def held(n: N, p: P): String = n.ledger_api.state.acs.of_party(p).filter(_.templateId.entityName == "Holding")
+  .filter(_.arguments.get("owner").exists(_.toString == p.toProtoPrimitive)).map(e => s"${e.arguments("amount")} ${e.arguments("currency")}").sorted.mkString(", ")
+
+def trade(tag: String, splitFirst: Boolean): Unit = {
+  val a = bankA.parties.enable("BankA_" + tag)   // holds cash, buys the bond
+  val b = bankB.parties.enable("BankB_" + tag)   // holds bonds, sells 100
+  cashissuer.ledger_api.commands.submit(Seq(cashIssuerP), Seq(holding(cashIssuerP, a, "USD", 5000000.0)))
+  registrar.ledger_api.commands.submit(Seq(registrarP), Seq(holding(registrarP, b, "BOND", 2000.0)))
+  var cash = need(bankA, a, "USD", 5000000.0)
+  var bond = need(bankB, b, "BOND", 2000.0)
+  out(tag + ".before.bankA", held(bankA, a)); out(tag + ".before.bankB", held(bankB, b))
+  if (splitFirst) {
+    bankA.ledger_api.commands.submit(Seq(a), Seq(ex("Holding", "Split", Map("part" -> 98500.0), cash)))
+    bankB.ledger_api.commands.submit(Seq(b), Seq(ex("Holding", "Split", Map("part" -> 100.0), bond)))
+    cash = need(bankA, a, "USD", 98500.0); bond = need(bankB, b, "BOND", 100.0)
+  }
+  // the buyer has to be able to read the holding it buys from
+  bankB.ledger_api.commands.submit(Seq(b), Seq(ex("Holding", "Share", Map("viewer" -> a), bond)))
+  bond = need(bankB, b, "BOND", if (splitFirst) 100.0 else 2000.0)
+  bankB.ledger_api.commands.submit(Seq(b), Seq(create("Offer", Map("seller" -> b, "buyer" -> a, "asset" -> cid(bond),
+    "assetAmount" -> 100.0, "price" -> 98500.0, "priceCurrency" -> "USD"))))
+  def offer = bankA.ledger_api.state.acs.of_party(a).find(_.templateId.entityName == "Offer")
+  utils.retry_until_true { offer.isDefined && bankA.ledger_api.state.acs.of_party(a).exists(_.contractId == bond) }
+  val r: String = try { bankA.ledger_api.commands.submit(Seq(a), Seq(ex("Offer", "Accept", Map("cash" -> cid(cash)), offer.get.contractId))); "settled" }
+    catch { case e: Throwable => "failed: " + e.getClass.getSimpleName }
+  out(tag + ".trade", r)
+  need(bankB, b, "USD", 98500.0); need(bankA, a, "BOND", 100.0); Thread.sleep(1500)
+  out(tag + ".after.bankA", held(bankA, a)); out(tag + ".after.bankB", held(bankB, b))
+  // everything each organisation's node ever received for its own party in this case
+  Seq((bankA, a, "bankA"), (bankB, b, "bankB")).foreach { case (n, p, name) => dump(tag + "." + name, n, p) }
+  out(tag + ".party.bankA", a.toProtoPrimitive); out(tag + ".party.bankB", b.toProtoPrimitive)
+}
+def dump(key: String, n: N, p: P): Unit = {
+  val txs = n.ledger_api.updates.transactions(Set(p), completeAfter = 1000, beginOffsetExclusive = 0L,
+    timeout = com.digitalasset.canton.config.NonNegativeDuration.ofSeconds(4), transactionShape = TransactionShape.TRANSACTION_SHAPE_LEDGER_EFFECTS)
+  out(key + ".txcount", txs.size)
+  txs.foreach(t => out(key + ".tx", t.toString.replaceAll("\\s+", " ").take(60000)))
+}
+trade("full", splitFirst = false)
+trade("split", splitFirst = true)
+dump("network.otherbank", otherbank, otherBankP)
+dump("network.cashissuer", cashissuer, cashIssuerP)
+dump("network.registrar", registrar, registrarP)
+out("done", "ok")
