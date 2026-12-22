@@ -152,7 +152,7 @@ def operator():
            "balances": [{"token": sym.get((b["resource_id"] or "").lower().removeprefix("0x")), "member": who(b["chain_id"]), "amount": b["amount"]} for b in (json.loads(l) for l in psql("governance", "select row_to_json(t) from balances t"))],
            "store": search_store("governance"), "audit_api": {}}
     for kase, c in T["cases"].items():
-        try: out["audit_api"][kase] = json.load(urllib.request.urlopen(f"http://127.0.0.1:9100/audit/transactions/dvp/{c['sharedId']}", timeout=20))
+        try: out["audit_api"][kase] = json.load(urllib.request.urlopen(f"http://127.0.0.1:9100/audit/transactions/dvp/{c['sharedId'].removeprefix('0x')}", timeout=20))
         except Exception as e: out["audit_api"][kase] = f"error: {e}"[:200]
     return out
 
