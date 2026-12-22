@@ -30,13 +30,14 @@ for i in $(seq 1 60); do n=$(docker ps --format '{{.Names}}' | grep -cE 'relayer
 GOV=$(docker exec "$C" cat /parfin/rayls-privacy-pnh-governance-api/.env | sed -n 's#^DATABASE_CONNECTIONSTRING=postgres://governance:\([^@]*\)@.*#\1#p')
 docker exec "$(docker ps -q --filter name=postgres | head -1)" psql -U governance -d governance -qc "ALTER USER governance PASSWORD '$GOV'"
 docker restart $(docker ps -aq --filter name=stack-governance-) > /dev/null
-# Members agree a pairwise secret (ML-KEM) through the Hub after start-up. Private transfers need all of them, so wait until each
-# member's key store lists the other three.
+# Members agree a pairwise secret (ML-KEM) through the Hub after start-up. A private transfer needs the sender's and the receiver's,
+# so wait until each member's key store lists the other three members; members start in parallel, and a restart makes a relayer ask again.
 PG=$(docker ps -q --filter name=postgres | head -1)
-pairs() { local o=""; for p in A B C D; do o="$o $(docker exec "$PG" psql -U governance -d "cts$p" -At -c 'select count(distinct chain_id) from plaintext_shared_secrets' 2>/dev/null || echo 0)"; done; echo "$o" | xargs; }
-ready() { for i in $(seq 1 "$1"); do pairs | grep -qE '^([3-9] ){3}[3-9]$' && return 0; sleep 10; done; return 1; }
-ready 48 || { echo "key agreement incomplete ($(pairs)), restarting the relayers once"; docker restart $(docker ps -q --filter name=stack-relayer-) > /dev/null; ready 36 || echo "still incomplete: $(pairs)"; }
-echo "pairwise secrets per member: $(pairs)"
+missing() { local i=0; for p in A B C D; do local own=$((12345 + i)); i=$((i + 1))
+  for q in 12345 12346 12347 12348; do [ "$q" = "$own" ] || docker exec "$PG" psql -U governance -d "cts$p" -At -c 'select distinct chain_id from plaintext_shared_secrets' 2>/dev/null | grep -qx "$q" || echo -n "$p-$q "; done; done; }
+ready() { for i in $(seq 1 "$1"); do [ -z "$(missing)" ] && return 0; sleep 10; done; return 1; }
+for t in 1 2 3; do ready 18 && break; echo "key agreements missing: $(missing), restarting the relayers"; docker restart $(docker ps -q --filter name=stack-relayer-) > /dev/null; done
+echo "key agreements missing: [$(missing)]"; docker exec "$PG" psql -U governance -d ctsC -At -c 'select chain_id, initial_block from plaintext_shared_secrets order by 1,2' | xargs
 sleep 30
 docker ps --format '{{.Names}}\t{{.Image}}\t{{.Status}}' | sort | tee "$OUT/containers.txt"
 docker images --digests --format '{{.Repository}}:{{.Tag}} {{.Digest}}' | sort > "$OUT/images.txt"
