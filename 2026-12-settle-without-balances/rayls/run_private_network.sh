@@ -25,11 +25,6 @@ C=$(docker ps -q --filter name=contracts | head -1)
 echo "waiting for the contracts deployment"
 for i in $(seq 1 120); do curl -sf http://127.0.0.1:7000 > /dev/null && break; sleep 10; [ "$i" = 120 ] && { diag 80; exit 1; }; done
 for i in $(seq 1 60); do n=$(docker ps --format '{{.Names}}' | grep -cE 'relayer-[abcd]' || true); [ "$n" -ge 4 ] && break; sleep 5; done
-# The operator's three services (API, listener, flagger) read their database login from the contracts image, and it differs from the
-# one the CLI gives Postgres in this version. Both are public development values; use the image's value so the services start.
-GOV=$(docker exec "$C" cat /parfin/rayls-privacy-pnh-governance-api/.env | sed -n 's#^DATABASE_CONNECTIONSTRING=postgres://governance:\([^@]*\)@.*#\1#p')
-docker exec "$(docker ps -q --filter name=postgres | head -1)" psql -U governance -d governance -qc "ALTER USER governance PASSWORD '$GOV'"
-docker restart $(docker ps -aq --filter name=stack-governance-) > /dev/null
 # Members agree a pairwise secret (ML-KEM) through the Hub after start-up. A private transfer needs the sender's and the receiver's,
 # so wait until each member's key store lists the other three members; members start in parallel, and a restart makes a relayer ask again.
 PG=$(docker ps -q --filter name=postgres | head -1)
@@ -43,11 +38,23 @@ docker ps --format '{{.Names}}\t{{.Image}}\t{{.Status}}' | sort | tee "$OUT/cont
 docker images --digests --format '{{.Repository}}:{{.Tag}} {{.Digest}}' | sort > "$OUT/images.txt"
 W=$(docker inspect -f '{{.Config.WorkingDir}}' "$C"); echo "contracts workdir: $W"
 docker cp "$HERE/trade.ts" "$C:$W/trade_settle.ts"
-docker exec -w "$W" "$C" npx hardhat run trade_settle.ts --no-compile 2>&1 | tee "$OUT/trade.log" | grep -E '^(STEP|ERROR)' || true
+docker exec -w "$W" "$C" env QUICK="${QUICK:-}" npx hardhat run trade_settle.ts --no-compile 2>&1 | tee "$OUT/trade.log" | grep -E '^(STEP|ERROR)' || true
 docker cp "$C:/tmp/trade.json" "$OUT/trade.json" || true
 if ! grep -q '"done": true' "$OUT/trade.json"; then tail -30 "$OUT/trade.log" | cut -c1-600; diag 60; exit 1; fi
-sleep 60  # let the operator's listener catch up
-docker ps --format '{{.Names}} {{.Status}}' | grep governance || true
+# The operator's side. Its three services (API, listener, flagger) read their database login from the contracts image, which differs from
+# the one this CLI version gives Postgres. Both are public development values; use the image's. Start the API alone first, so that only
+# one service creates the tables, then the other two; the listener then reads the Hub from its first block.
+gov() { docker ps -aq --filter "name=stack-governance-$1"; }
+docker stop $(gov "") > /dev/null
+GOVPW=$(docker exec "$C" cat /parfin/rayls-privacy-pnh-governance-api/.env | sed -n 's#^DATABASE_CONNECTIONSTRING=postgres://governance:\([^@]*\)@.*#\1#p')
+sqlg() { docker exec "$PG" psql -U governance -d governance -qAt -c "$1"; }
+sqlg "ALTER USER governance PASSWORD '$GOVPW'"; sqlg "DROP SCHEMA public CASCADE" 2>/dev/null; sqlg "CREATE SCHEMA public"
+docker start "$(gov api)" > /dev/null
+for i in $(seq 1 30); do sleep 4; [ "$(sqlg 'select not dirty and version >= 20260422 from schema_migrations' 2>/dev/null)" = t ] && break; done
+docker start "$(gov listener)" "$(gov flagger)" > /dev/null
+for i in $(seq 1 30); do sleep 5; n=$(sqlg 'select count(*) from transactions' 2>/dev/null || echo 0); [ "${n:-0}" -gt 0 ] && [ "$n" = "${last:-x}" ] && break; last=$n; done
+echo "operator: $n transactions decrypted; $(docker ps --format '{{.Names}} {{.Status}}' | grep governance | xargs)"
+[ -z "${QUICK:-}" ] || { sqlg 'select row_to_json(t) from transactions t'; sqlg 'select row_to_json(t) from balances t'; sqlg 'select row_to_json(t) from tokens t' | cut -c1-600; docker logs --tail 50 "$(gov listener)" 2>&1 | cut -c1-300; docker logs --tail 15 "$(gov api)" 2>&1 | cut -c1-300; curl -s "http://127.0.0.1:9100/audit/transactions" | cut -c1-1500; exit 0; }
 docker cp "$HERE/abi_names.js" "$C:$W/abi_names_settle.js"; docker exec -w "$W" "$C" node abi_names_settle.js && docker cp "$C:/tmp/abi-names.json" "$OUT/abi-names.json" || true
 python3 "$HERE/look.py" "$OUT" --postgres "$(docker ps -q --filter name=postgres | head -1)" 2>&1 | tee "$OUT/look.log"
 docker logs --tail 60 "$(docker ps -aq --filter name=stack-governance-listener | head -1)" > "$OUT/operator-listener.log" 2>&1 || true

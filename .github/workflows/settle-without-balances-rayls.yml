@@ -7,6 +7,9 @@ on:
       runner:
         description: Runner (ubuntu-24.04 = x64, ubuntu-24.04-arm = ARM64)
         default: ubuntu-24.04
+      quick:
+        description: Any text = only start the network and make one private transfer (for testing the setup)
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -23,6 +26,8 @@ jobs:
           python-version: "3.12"
       - run: pip install --quiet web3==7.16.0
       - name: Settle one trade on a local Rayls Private Network
+        env:
+          QUICK: ${{ inputs.quick }}
         run: rayls/run_private_network.sh work/rayls
       - name: Commit the logs
         if: always()

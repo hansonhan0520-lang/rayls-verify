@@ -69,7 +69,7 @@ async function main() {
   out.chainIds = ids; out.hubBlockBefore = await hub.getBlockNumber();
 
   out.cases = {};
-  for (const kase of ['full', 'split']) out.cases[kase] = await trade(kase, ids);
+  for (const kase of process.env['QUICK'] ? ['full'] : ['full', 'split']) out.cases[kase] = await trade(kase, ids);
   await sleep(15000);
   out.hubBlockAfter = await hub.getBlockNumber(); out.done = true;
   step('done');
@@ -96,6 +96,7 @@ async function trade(kase: string, ids: any) {
     catch (e) { say('transfer not delivered, C holds ' + ethers.formatUnits(await cash.tok.balanceOf(me), dec)); if (attempt === 3 || (await cash.tok.balanceOf(me)) !== u('50000000')) throw e; }
   }
   say('C issued 50,000,000.00 cash and paid bank A 5,000,000.00 with a private transfer');
+  if (process.env['QUICK']) return r; // only to test the operator's services
 
   // bond: an ERC-1155 DvP token on B's chain; in the split case the holding itself stays in a token B never registers
   let home: any;
