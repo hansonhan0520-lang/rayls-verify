@@ -25,6 +25,8 @@ assert N["full"] == {"bank_b_reads_bank_a_cash": False, "bank_a_reads_bank_b_bon
 got = RUNS[0]["canton"]["full"]["bank_b_about_bank_a_cash"]["amounts_received"]
 assert got == ["98500.00", "4901500.00"] and RUNS[0]["canton"]["split"]["bank_b_about_bank_a_cash"]["amounts_received"] == []
 LEFT = f"{float(got[1]):,.2f}"
+OPS = [n["operator"] for n in NET if "operator" in n]
+assert OPS and all({(b["token"], b["member"], b["amount"]) for b in o["balances"]} >= {("CASHSPLIT", "A", 4901500 * 10 ** 18), ("BONDSPLIT", "B", 0)} for o in OPS), "operator view"
 RED = "#FF8A7A"
 
 T = {
@@ -37,11 +39,11 @@ T = {
            "ms": "98,500.00 cash for 100.00 bonds · local test networks · 22 Dec 2026",
            "cols": ["Whole holding", "Split first"],
            "rows": [("Shared Besu chain", "ERC-20 tokens", [("YES", RED)], [("YES", RED)]),
-                    ("Canton 3.6.3", "one node per bank", [("YES", RED)], [("NO", bk.YELLOW)]),
+                    ("Canton 3.6.3", "one node per bank, my contract", [("YES", RED)], [("NO", bk.YELLOW)]),
                     ("Rayls Private Network", "four members, one Hub", [("cash NO", bk.YELLOW), ("bonds YES", RED)], [("NO", bk.YELLOW)]),
                     ("Rayls Enygma DvP code", "both assets shielded", [("refused", bk.GRAY)], [("NO *", bk.YELLOW)])],
-           "notes": ["* A public deposit still shows the starting amount.", "Not run: production deployments, or the view of an",
-                     "auditor or network operator, who see more by design."],
+           "notes": ["* A public deposit still shows the starting amount.", f"On the Rayls network, the operator can read {LEFT},",
+                     "by design. Not run: production deployments."],
            "src": "rayls-verify · 2026-12-settle-without-balances"},
     "zh": {"title": "两家银行做一笔交易，对方能不能读到", "title2": "你还剩多少？",
            "sub": "Canton 3.6.3：同一笔交易、同样的最终余额，只换了先后顺序",
@@ -52,10 +54,10 @@ T = {
            "ms": "98,500.00 现金换 100.00 债券 · 本地测试网络 · 2026-12-22",
            "cols": ["用整笔持仓", "先拆分"],
            "rows": [("共享的 Besu 链", "ERC-20 代币", [("能", RED)], [("能", RED)]),
-                    ("Canton 3.6.3", "每家机构一个节点", [("能", RED)], [("不能", bk.YELLOW)]),
+                    ("Canton 3.6.3", "每家一个节点，自写合约", [("能", RED)], [("不能", bk.YELLOW)]),
                     ("Rayls 私有网络", "四个成员，一个 Hub", [("现金 不能", bk.YELLOW), ("债券 能", RED)], [("不能", bk.YELLOW)]),
                     ("Rayls Enygma DvP 代码", "两种资产都屏蔽", [("电路拒绝", bk.GRAY)], [("不能 *", bk.YELLOW)])],
-           "notes": ["* 如果用公开存入，存入的总额仍然可见。", "没有测试：生产环境，以及审计方、网络运营方的视角", "（按设计，他们能看到更多）。"],
+           "notes": ["* 如果用公开存入，存入的总额仍然可见。", f"在 Rayls 网络上，运营方按设计能读到 {LEFT}。", "没有测试：任何生产环境。"],
            "src": "rayls-verify · 2026-12-settle-without-balances"},
 }
 
@@ -96,15 +98,15 @@ def matrix(lang):
 
 def x_image():
     rows = [("Canton, paying out of the whole holding", "YES", LEFT + " left", RED), ("Canton, exact amount split off first", "NO", "same trade, same balances", bk.YELLOW),
-            ("Rayls Private Network, cash side", "NO", "its deposit step is the split", bk.YELLOW)]
+            ("Rayls Private Network, cash side", "NO", "the operator can, by design", bk.YELLOW)]
     b = bk.text(80, 184, "I settled one trade between two test banks.", bk.WHITE, 50, 800) + bk.text(80, 242, "Can the other bank read your remaining balance?", bk.WHITE, 50, 800)
     y = 268
     for name, ans, small, col in rows:
         b += bk.rr(80, y, 1440, 90, 16, bk.BOX, col, 2.5)
-        b += bk.text(112, y + 57, name, bk.WHITE, 34, 700) + bk.text(960, y + 63, ans, col, 52, 800) + bk.text(1098, y + 56, small, bk.WHITE, 27, 700)
+        b += bk.text(112, y + 57, name, bk.WHITE, 34, 700) + bk.text(960, y + 63, ans, col, 52, 800) + bk.text(1098, y + 56, small, bk.WHITE, 26, 700)
         y += 100
     bk.render_cover(os.path.join(HERE, "x-en.png"), title="", subtitle="", body=b,
-                    footnote="Local test networks, 22 Dec 2026 · operator's and auditor's view not tested", logo_path=LOGO, title_size=50)
+                    footnote="Local test networks, 22 Dec 2026 · no production deployment was tested", logo_path=LOGO, title_size=50)
 
 
 if __name__ == "__main__":

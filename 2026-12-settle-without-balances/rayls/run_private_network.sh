@@ -41,9 +41,9 @@ docker cp "$HERE/trade.ts" "$C:$W/trade_settle.ts"
 docker exec -w "$W" "$C" env QUICK="${QUICK:-}" npx hardhat run trade_settle.ts --no-compile 2>&1 | tee "$OUT/trade.log" | grep -E '^(STEP|ERROR)' || true
 docker cp "$C:/tmp/trade.json" "$OUT/trade.json" || true
 if ! grep -q '"done": true' "$OUT/trade.json"; then tail -30 "$OUT/trade.log" | cut -c1-600; diag 60; exit 1; fi
-# The operator's side. Its three services (API, listener, flagger) read their database login from the contracts image, which differs from
-# the one this CLI version gives Postgres. Both are public development values; use the image's. Start the API alone first, so that only
-# one service creates the tables, then the other two; the listener then reads the Hub from its first block.
+# The operator's side: three services (API, listener, flagger). Give their database the login that their own settings file uses (a public
+# development value). Start the API alone first, so that only one service creates the tables, then the other two; the listener then
+# reads the Hub from its first block.
 gov() { docker ps -aq --filter "name=stack-governance-$1"; }
 docker stop $(gov "") > /dev/null
 GOVPW=$(docker exec "$C" cat /parfin/rayls-privacy-pnh-governance-api/.env | sed -n 's#^DATABASE_CONNECTIONSTRING=postgres://governance:\([^@]*\)@.*#\1#p')

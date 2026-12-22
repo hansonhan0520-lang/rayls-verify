@@ -30,6 +30,12 @@ bond = json.loads(look[look.index("hubBond ") + 8:look.index("comparison ")])
 L.append(("r", f"  bonds, whole holding registered: A reads {bond['full']['bank_b_balance_readable_on_hub']:,.2f}"))
 L.append(("y", f"  bonds, exact amount registered:  Hub shows {bond['split']['issued_on_hub']:,.2f} only"))
 
+op = look[look.index("OPERATOR'S DATABASE"):look.index("hubCashRecord")] if "OPERATOR'S DATABASE" in look else ""
+if op:
+    bal = [json.loads(l.split("balance ", 1)[1]) for l in op.splitlines() if l.strip().startswith("balance ")]
+    a = next(b for b in bal if b["token"] == "CASHSPLIT" and b["member"] == "A")
+    L.append(("w", f"  network operator reads: Bank A has {a['amount'] / 1e18:,.2f} left (by design)"))
+
 mono = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono%s.ttf"
 F, B = ImageFont.truetype(mono % "", 24), ImageFont.truetype(mono % "-Bold", 24)
 C = {"h": (150, 158, 170), "s": (180, 154, 255), "w": (235, 235, 235), "y": (236, 251, 62), "r": (255, 138, 122), "g": (170, 176, 188)}
