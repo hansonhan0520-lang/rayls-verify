@@ -1,0 +1,60 @@
+  | github.com/raylsnetwork/rayls-sovereign-pnh-governance/infrastructure/database.Connect
+  | 	/go/src/app/infrastructure/database/connection.go:42
+  | [...repeated from below...]
+Wraps: (6) Dirty database version 20251127. Fix and force version.
+  | (1) attached stack trace
+  |   -- stack trace:
+  |   | github.com/raylsnetwork/rayls-sovereign-pnh-governance/infrastructure/database.RunMigrations
+  |   | 	/go/src/app/infrastructure/database/migrations.go:67
+  |   | github.com/raylsnetwork/rayls-sovereign-pnh-governance/infrastructure/database.Connect
+  |   | 	/go/src/app/infrastructure/database/connection.go:41
+  |   | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/listener/infrastructure.SetupInfrastructure
+  |   | 	/go/src/app/cmd/listener/infrastructure/infrastructure.go:41
+  |   | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/listener/app.Run
+  |   | 	/go/src/app/cmd/listener/app/app.go:30
+  |   | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/listener/app.init.func1
+  |   | 	/go/src/app/cmd/listener/app/cmd.go:24
+  |   | github.com/spf13/cobra.(*Command).execute
+  |   | 	/go/pkg/mod/github.com/spf13/cobra@v1.8.1/command.go:985
+  |   | github.com/spf13/cobra.(*Command).ExecuteC
+  |   | 	/go/pkg/mod/github.com/spf13/cobra@v1.8.1/command.go:1117
+  |   | github.com/spf13/cobra.(*Command).Execute
+  |   | 	/go/pkg/mod/github.com/spf13/cobra@v1.8.1/command.go:1041
+  |   | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/listener/app.Execute
+  |   | 	/go/src/app/cmd/listener/app/cmd.go:38
+  |   | main.main
+  |   | 	/go/src/app/cmd/listener/main.go:6
+  |   | runtime.main
+  |   | 	/usr/local/go/src/runtime/proc.go:290
+  |   | runtime.goexit
+  |   | 	/usr/local/go/src/runtime/asm_arm64.s:1447
+  | Wraps: (2) Dirty database version 20251127. Fix and force version.
+  | Error types: (1) *withstack.withStack (2) migrate.ErrDirty
+Wraps: (7) attached stack trace
+  -- stack trace:
+  | github.com/raylsnetwork/rayls-sovereign-pnh-governance/infrastructure/database.RunMigrations
+  | 	/go/src/app/infrastructure/database/migrations.go:67
+  | github.com/raylsnetwork/rayls-sovereign-pnh-governance/infrastructure/database.Connect
+  | 	/go/src/app/infrastructure/database/connection.go:41
+  | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/listener/infrastructure.SetupInfrastructure
+  | 	/go/src/app/cmd/listener/infrastructure/infrastructure.go:41
+  | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/listener/app.Run
+  | 	/go/src/app/cmd/listener/app/app.go:30
+  | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/listener/app.init.func1
+  | 	/go/src/app/cmd/listener/app/cmd.go:24
+  | github.com/spf13/cobra.(*Command).execute
+  | 	/go/pkg/mod/github.com/spf13/cobra@v1.8.1/command.go:985
+  | github.com/spf13/cobra.(*Command).ExecuteC
+  | 	/go/pkg/mod/github.com/spf13/cobra@v1.8.1/command.go:1117
+  | github.com/spf13/cobra.(*Command).Execute
+  | 	/go/pkg/mod/github.com/spf13/cobra@v1.8.1/command.go:1041
+  | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/listener/app.Execute
+  | 	/go/src/app/cmd/listener/app/cmd.go:38
+  | main.main
+  | 	/go/src/app/cmd/listener/main.go:6
+  | runtime.main
+  | 	/usr/local/go/src/runtime/proc.go:290
+  | runtime.goexit
+  | 	/usr/local/go/src/runtime/asm_arm64.s:1447
+Wraps: (8) Dirty database version 20251127. Fix and force version.
+Error types: (1) *withstack.withStack (2) *fmt.wrapError (3) *fmt.wrapError (4) *withstack.WithStackError (5) *withstack.withStack (6) *withstack.WithStackError (7) *withstack.withStack (8) migrate.ErrDirty
