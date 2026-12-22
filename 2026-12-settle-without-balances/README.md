@@ -6,7 +6,7 @@ Each bank first splits off exactly the amount it is trading, and then the two pi
 
 ![Same trade, same ledger: what the other bank reads with and without the split](images/cover-en.png)
 
-The split matters as much as the choice of ledger. On Canton, the same trade paid straight out of a 5,000,000.00 holding showed Bank B the 4,901,500.00 that Bank A had left. When Bank A split off the 98,500.00 first, Bank B's node received no contract showing the rest.
+The split matters, not only the choice of ledger. On Canton, the same trade paid straight out of a 5,000,000.00 holding showed Bank B the 4,901,500.00 that Bank A had left. When Bank A split off the 98,500.00 first, Bank B's node received no contract showing the rest.
 
 ## Why a private ledger is not enough by itself
 
@@ -16,7 +16,7 @@ If the change is made inside the trade, the counterparty is a party to the trans
 
 ## What each bank could read
 
-The trade is the same everywhere. Bank A holds 5,000,000.00 in cash tokens and pays 98,500.00 for 100.00 of Bank B's 2,000.00 bonds. The question to each bank afterwards is what the other has left: 4,901,500.00 in cash for Bank A, 1,900.00 bonds for Bank B. I answered it from the other bank's seat, using only that bank's own node, keys and local database.
+The trade is the same everywhere. Bank A holds 5,000,000.00 in cash tokens and pays 98,500.00 for 100.00 of Bank B's 2,000.00 bonds. The question to each bank afterwards is what the other has left: 4,901,500.00 in cash for Bank A, 1,900.00 bonds for Bank B. I answered it from the other bank's seat, using only that bank's own node, keys and local database, plus the ledger that all members share.
 
 | Local test network, 22 Dec 2026 | Whole holding used in the trade | Exact amount split off first |
 |---|---|---|
@@ -77,12 +77,12 @@ Canton suits institutions that accept Daml and want need-to-know data by default
 
 There is one open item to ask about before production. On 6 December 2026 two Ethereum Foundation researchers warned: ["BN254 should now be treated as insecure, including against classical, non-quantum attackers."](https://blog.ethereum.org/2026/12/06/bn254-security-warning) BN254 is an elliptic curve that many zero-knowledge proofs run on. Rayls states that Enygma's proofs currently run on BN254, that it is moving them off, and that an update will come [in early 2027](https://www.rayls.com/blog/rayls-enygma-dvp-testnet?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan). My test shows who can read which number. It says nothing about how strong a proof system is, so a bank should ask any vendor which curve its proofs use.
 
-Other projects take the same step, going by their docs; I did not run these. [Paladin's atomic swap tutorial](https://lf-decentralized-trust-labs.github.io/paladin/head/tutorials/atomic-swap) for EVM chains has one investor lock 100 of its 1,000 asset tokens before the swap. ERC-7984 tokens keep balances encrypted, and [Dfns shows a two-party swap](https://docs.dfns.co/solutions/confidential-swap) of them on the Sepolia testnet. Solana's docs compare three privacy options and say: ["None of the three settles through the DvP program with hidden amounts."](https://solana.com/developers/docs/defi/confidential-settlement)
+Other projects, going by their docs only; I did not run these. [Paladin's atomic swap tutorial](https://lf-decentralized-trust-labs.github.io/paladin/head/tutorials/atomic-swap) for EVM chains has one investor lock 100 of its 1,000 asset tokens before the swap. ERC-7984 tokens keep balances encrypted, and [Dfns shows a two-party swap](https://docs.dfns.co/solutions/confidential-swap) of them on the Sepolia testnet. Solana's docs compare three privacy options and say: ["None of the three settles through the DvP program with hidden amounts."](https://solana.com/developers/docs/defi/confidential-settlement)
 
 ## Limits
 
 - These are test networks on single CI machines. The Rayls stack is the CLI's demo network with one public development key for the token wallets of all members, so the banks are told apart by their chains, their relayers' keys and their databases. The five Canton nodes ran in one process.
-- "Could not read" means: not in the bank's node, not with its keys, not in its database, and not in plain numbers in shared data. I did not try to break any cryptography, and I did not study timing or traffic patterns.
+- "Could not read" means: not in the bank's node, not with its keys, not in its database, and not in plain numbers in shared data. On the Rayls Private Network, "with its keys" means what Bank B's own relayer had decrypted and stored, plus the commitment check. I did not try to break any cryptography, and I did not study timing or traffic patterns.
 - One bond, one cash token and one trade size per case. The Besu tokens and the Daml contract are minimal test contracts, not audited.
 - On the Rayls Private Network only the pairing of an Enygma cash token with an ERC-1155 bond was run.
 

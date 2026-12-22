@@ -6,7 +6,7 @@
 
 ![同一笔交易、同一个账本：拆分与不拆分，对方银行读到什么](images/cover-zh.png)
 
-先拆分，和选哪种账本一样重要。在 Canton 上，同一笔交易如果直接从 5,000,000.00 的整笔持仓里付款，B 行就看到了 A 行剩下的 4,901,500.00。A 行先拆出 98,500.00 再交易，B 行的节点就没有收到任何显示其余部分的合约。
+先拆分很关键，光选对账本还不够。在 Canton 上，同一笔交易如果直接从 5,000,000.00 的整笔持仓里付款，B 行就看到了 A 行剩下的 4,901,500.00。A 行先拆出 98,500.00 再交易，B 行的节点就没有收到任何显示其余部分的合约。
 
 ## 为什么光有私有账本还不够
 
@@ -16,7 +16,7 @@
 
 ## 每家银行读到了什么
 
-四个环境里的交易完全一样。A 行有 5,000,000.00 现金代币，付 98,500.00，换 B 行 2,000.00 债券里的 100.00。交易完成后，问每家银行：对方还剩多少？正确答案是 A 行剩 4,901,500.00 现金，B 行剩 1,900.00 债券。我站在对方银行的位置上去找答案，只用这家银行自己的节点、密钥和本地数据库。
+四个环境里的交易完全一样。A 行有 5,000,000.00 现金代币，付 98,500.00，换 B 行 2,000.00 债券里的 100.00。交易完成后，问每家银行：对方还剩多少？正确答案是 A 行剩 4,901,500.00 现金，B 行剩 1,900.00 债券。我站在对方银行的位置上去找答案，只用这家银行自己的节点、密钥和本地数据库，再加上所有成员共享的账本。
 
 | 本地测试网络，2026 年 12 月 22 日 | 用整笔持仓交易 | 先拆出准确金额 |
 |---|---|---|
@@ -77,12 +77,12 @@ Rayls 公开仓库里的 [Enygma DvP](https://github.com/raylsnetwork/enygma/tre
 
 上生产之前，有一件事要问清楚。2026 年 12 月 6 日，以太坊基金会的两位研究员警告：["BN254 should now be treated as insecure, including against classical, non-quantum attackers."](https://blog.ethereum.org/2026/12/06/bn254-security-warning)（BN254 现在应视为不安全，即使面对没有量子计算机的攻击者。）BN254 是很多零知识证明使用的椭圆曲线。Rayls 说明，Enygma 的证明目前运行在 BN254 上，正在迁出，[2027 年初](https://www.rayls.com/blog/rayls-enygma-dvp-testnet?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan)会公布进展。我的测试说明的是谁能读到哪个数字，不说明证明系统有多强，所以银行应该问每一家供应商：你们的证明用的是哪条曲线。
 
-从文档看，其他项目也有同样的一步，这些我没有跑。EVM 上的 [Paladin 原子互换教程](https://lf-decentralized-trust-labs.github.io/paladin/head/tutorials/atomic-swap)，让投资者先从 1,000 个资产代币里锁定 100 个，再互换。ERC-7984 代币的余额是加密的，[Dfns 演示了两方互换](https://docs.dfns.co/solutions/confidential-swap)，跑在 Sepolia 测试网上。Solana 文档比较了三种隐私方案，结论是：["None of the three settles through the DvP program with hidden amounts."](https://solana.com/developers/docs/defi/confidential-settlement)（三种都还不能在隐藏金额的情况下通过 DvP 程序结算。）
+其他项目我只看了文档，没有跑。EVM 上的 [Paladin 原子互换教程](https://lf-decentralized-trust-labs.github.io/paladin/head/tutorials/atomic-swap)，让投资者先从 1,000 个资产代币里锁定 100 个，再互换。ERC-7984 代币的余额是加密的，[Dfns 演示了两方互换](https://docs.dfns.co/solutions/confidential-swap)，跑在 Sepolia 测试网上。Solana 文档比较了三种隐私方案，结论是：["None of the three settles through the DvP program with hidden amounts."](https://solana.com/developers/docs/defi/confidential-settlement)（三种都还不能在隐藏金额的情况下通过 DvP 程序结算。）
 
 ## 局限
 
 - 这些都是单台 CI 机器上的测试网络。Rayls 那一套是 CLI 的演示网络，所有成员的代币钱包用同一把公开的开发密钥，所以区分各家银行靠的是各自的链、各自中继器的密钥和各自的数据库。Canton 的五个节点跑在同一个进程里。
-- "读不到"的意思是：这家银行的节点里没有，用它的密钥解不出来，它的数据库里没有，共享数据里也没有明文数字。我没有尝试破解任何密码学，也没有研究时间和流量规律。
+- "读不到"的意思是：这家银行的节点里没有，用它的密钥解不出来，它的数据库里没有，共享数据里也没有明文数字。在 Rayls 私有网络上，"用它的密钥"指的是 B 行自己的中继器解密并存下来的内容，再加上那次承诺检查。我没有尝试破解任何密码学，也没有研究时间和流量规律。
 - 每种做法只跑了一种债券、一种现金代币、一个交易金额。Besu 代币和 Daml 合约都是最小的测试合约，没有经过审计。
 - 在 Rayls 私有网络上，只跑了 Enygma 现金代币配 ERC-1155 债券这一种组合。
 
