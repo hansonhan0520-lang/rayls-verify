@@ -25,7 +25,14 @@ C=$(docker ps -q --filter name=contracts | head -1)
 echo "waiting for the contracts deployment"
 for i in $(seq 1 120); do curl -sf http://127.0.0.1:7000 > /dev/null && break; sleep 10; [ "$i" = 120 ] && { diag 80; exit 1; }; done
 for i in $(seq 1 60); do n=$(docker ps --format '{{.Names}}' | grep -cE 'relayer-[abcd]' || true); [ "$n" -ge 4 ] && break; sleep 5; done
-sleep 45
+# Members agree a pairwise secret (ML-KEM) through the Hub after start-up. Private transfers need all of them, so wait until each
+# member's key store lists the other three.
+PG=$(docker ps -q --filter name=postgres | head -1)
+pairs() { local o=""; for p in A B C D; do o="$o $(docker exec "$PG" psql -U governance -d "cts$p" -At -c 'select count(distinct chain_id) from plaintext_shared_secrets' 2>/dev/null || echo 0)"; done; echo "$o" | xargs; }
+ready() { for i in $(seq 1 "$1"); do [ "$(pairs)" = "3 3 3 3" ] && return 0; sleep 10; done; return 1; }
+ready 48 || { echo "key agreement incomplete ($(pairs)), restarting the relayers once"; docker restart $(docker ps -q --filter name=stack-relayer-) > /dev/null; ready 36 || echo "still incomplete: $(pairs)"; }
+echo "pairwise secrets per member: $(pairs)"
+sleep 30
 docker ps --format '{{.Names}}\t{{.Image}}\t{{.Status}}' | sort | tee "$OUT/containers.txt"
 docker images --digests --format '{{.Repository}}:{{.Tag}} {{.Digest}}' | sort > "$OUT/images.txt"
 W=$(docker inspect -f '{{.Config.WorkingDir}}' "$C"); echo "contracts workdir: $W"
