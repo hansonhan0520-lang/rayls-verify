@@ -66,7 +66,6 @@ jobs:
           assert main_dalf(sys.argv[1]) == main_dalf(sys.argv[2]), "the committed DAR does not match daml/Settle.daml"
           print("the committed DAR matches its source")
           PY
-          rm -rf /tmp/sdk /tmp/daml-home
       - name: Download Canton ${{ inputs.canton_version }} from its GitHub release
         run: |
           V=${{ inputs.canton_version }}
