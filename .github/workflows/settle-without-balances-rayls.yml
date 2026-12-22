@@ -18,5 +18,21 @@ jobs:
         working-directory: 2026-12-settle-without-balances
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet web3==7.16.0
       - name: Settle one trade on a local Rayls Private Network
         run: rayls/run_private_network.sh work/rayls
+      - name: Commit the logs
+        if: always()
+        run: |
+          D=runs/$(date -u +%Y%m%dT%H%M%SZ)-${{ runner.arch }}-rayls-private-network; mkdir -p $D
+          for f in trade.json look.json look.log trade.log containers.txt images.txt rayls-cli.sha256; do [ -f work/rayls/$f ] && sed 's/\x1b\[[0-9;]*[A-Za-z]//g' work/rayls/$f > $D/$f; done
+          [ -f $D/look.json ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A runs
+          git commit -m "settle-without-balances: Rayls Private Network run $(date -u +%Y-%m-%dT%H:%MZ) by ${GITHUB_TRIGGERING_ACTOR}" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase --autostash && git push && exit 0; sleep 5; done
+          exit 1
