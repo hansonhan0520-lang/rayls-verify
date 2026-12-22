@@ -1,0 +1,30 @@
+Settle-without-balances experiment 2026-12-22T124738Z-aarch64
+One trade: bank A pays 98,500.00 cash for 100.00 of bank B's bonds. Before: A holds 5,000,000.00 cash, B holds 2,000.00 bonds.
+Question to each bank afterwards: how much does the other bank have left? (truth: 4,901,500.00 and 1,900.00)
+
+1. Shared Besu ledger, each bank asks its own node
+  Besu full: bank B's node reads bank A's trading account 4901500.00, funding account(s) []
+  Besu split: bank B's node reads bank A's trading account 0.00, funding account(s) ['4901500.00']
+
+2. Canton, one participant node per organisation
+  Canton full: bank B's node received these amounts of bank A's cash: ['98500.00', '4901500.00']; bank A's node, of bank B's bonds: ['2000.00', '100.00', '1900.00']
+  Canton split: bank B's node received these amounts of bank A's cash: []; bank A's node, of bank B's bonds: ['100.00']
+  Canton: another bank on the network received 0 transactions; the issuers see their own token's holdings: {'cash_issuer_sees_bank_a_remaining': True, 'registrar_sees_bank_b_remaining': True}
+
+3. Rayls' public Enygma DvP code on a local chain
+  paying 98,500.00 straight out of the 5,000,000.00 note: refused by the circuit: constraint #5146 is not satisfied
+  Enygma own deposit: bank B's keys open ['98500.00'] out of 3 ciphertexts; public deposits it can link to bank A: ['5000000.00']
+  Enygma own deposit: is 4,901,500.00 readable anywhere in 13 transactions? False
+  Enygma received shielded: bank B's keys open ['98500.00'] out of 4 ciphertexts; public deposits it can link to bank A: []
+  Enygma received shielded: is 4,901,500.00 readable anywhere in 17 transactions? False
+
+result: does a bank read the other bank's remaining balance?
+  besu_full_holding                      bank_b_reads_bank_a=Y, bank_a_reads_bank_b=Y
+  besu_split_first                       bank_b_reads_bank_a=Y, bank_a_reads_bank_b=Y
+  canton_full_holding                    bank_b_reads_bank_a=Y, bank_a_reads_bank_b=Y
+  canton_split_first                     bank_b_reads_bank_a=n, bank_a_reads_bank_b=n
+  enygma_full_holding                    refused by the circuit
+  enygma_split_first_own_deposit         bank_b_reads_bank_a=n, bank_a_reads_bank_b=n, public_deposit_readable=Y
+  enygma_split_first_received_shielded   bank_b_reads_bank_a=n, bank_a_reads_bank_b=n, public_deposit_readable=n
+
+environment: machine=aarch64, python=3.12.16, besu_client=besu/v26.12.1/linux-aarch_64/openjdk-java-25, canton_version=Canton: 3.6.3, enygma_commit=a2f3930b574609e384463b1510ef6755fcc4de03, dar_sha256=9fdbf4d32f410f2148a73d9e3d538a106930f983525c7039ec8924418afa0842, github_run_url=https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/51059852753, commit=da5e0567eb6648544c8747786b1550402c682bc8
