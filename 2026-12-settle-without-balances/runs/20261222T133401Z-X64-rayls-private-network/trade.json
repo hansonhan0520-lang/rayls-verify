@@ -1,0 +1,131 @@
+{
+ "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+ "steps": [
+  {
+   "s": 0,
+   "step": "tasks available in this image",
+   "tasks": 37
+  },
+  {
+   "s": 25,
+   "step": "CASHFULL in service",
+   "issuingChain": "C",
+   "resourceId": "0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563"
+  },
+  {
+   "s": 99,
+   "step": "[full] C issued 50,000,000.00 cash and paid bank A 5,000,000.00 with a private transfer"
+  },
+  {
+   "s": 127,
+   "step": "BONDFULL in service",
+   "issuingChain": "B",
+   "resourceId": "0xb10e2d527612073b26eecdfd717e6a320cf44b4afac2b0732d9fcbe2b7fa0cf6"
+  },
+  {
+   "s": 131,
+   "step": "[full] bank B holds bonds in the registered token",
+   "units": "200000"
+  },
+  {
+   "s": 200,
+   "step": "[full] bank A moved 98,500.00 cash and bank B 100.00 bonds into DvP",
+   "bankAKeeps": "4901500000000000000000000"
+  },
+  {
+   "s": 298,
+   "step": "[full] both banks called swap",
+   "sharedId": "0xf8ab8542b95c7e6b7cad2175410b0e7f24d33ac2dad147052e3c0af8cb728f44"
+  },
+  {
+   "s": 447,
+   "step": "[full] settled and withdrawn",
+   "bankA_cash": "4901500.0",
+   "bankB_cash": "98500.0",
+   "bankA_bonds": 100,
+   "bankB_bonds": 1900
+  },
+  {
+   "s": 475,
+   "step": "CASHSPLIT in service",
+   "issuingChain": "C",
+   "resourceId": "0x405787fa12a823e0f2b7631cc41b3ba8828b3321ca811111fa75cd3aa3bb5ace"
+  },
+  {
+   "s": 547,
+   "step": "[split] C issued 50,000,000.00 cash and paid bank A 5,000,000.00 with a private transfer"
+  },
+  {
+   "s": 564,
+   "step": "[split] bank B holds 2,000.00 bonds in a token on its own chain only",
+   "balance": "200000"
+  },
+  {
+   "s": 589,
+   "step": "BONDSPLIT in service",
+   "issuingChain": "B",
+   "resourceId": "0xc2575a0e9e593c00f959f8c92f12db2869c3395a3b0502d05e2516446f71f85b"
+  },
+  {
+   "s": 597,
+   "step": "[split] bank B holds bonds in the registered token",
+   "units": "10000"
+  },
+  {
+   "s": 665,
+   "step": "[split] bank A moved 98,500.00 cash and bank B 100.00 bonds into DvP",
+   "bankAKeeps": "4901500000000000000000000"
+  },
+  {
+   "s": 764,
+   "step": "[split] both banks called swap",
+   "sharedId": "0xd3686fdb91d25671b7480195e542b44dbdf53f63e76c9914c90a222916d3c4d8"
+  },
+  {
+   "s": 908,
+   "step": "[split] settled and withdrawn",
+   "bankA_cash": "4901500.0",
+   "bankB_cash": "98500.0",
+   "bankA_bonds": 100,
+   "bankB_bonds": 1900
+  },
+  {
+   "s": 923,
+   "step": "done"
+  }
+ ],
+ "chainIds": {
+  "A": 12345,
+  "B": 12346,
+  "C": 12347,
+  "D": 12348
+ },
+ "hubBlockBefore": 395,
+ "cases": {
+  "full": {
+   "cashResourceId": "0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563",
+   "bondResourceId": "0xb10e2d527612073b26eecdfd717e6a320cf44b4afac2b0732d9fcbe2b7fa0cf6",
+   "sharedId": "0xf8ab8542b95c7e6b7cad2175410b0e7f24d33ac2dad147052e3c0af8cb728f44",
+   "final": {
+    "bankA_cash": "4901500.0",
+    "bankB_cash": "98500.0",
+    "bankA_bonds": 100,
+    "bankB_bonds": 1900
+   }
+  },
+  "split": {
+   "cashResourceId": "0x405787fa12a823e0f2b7631cc41b3ba8828b3321ca811111fa75cd3aa3bb5ace",
+   "bondResourceId": "0xc2575a0e9e593c00f959f8c92f12db2869c3395a3b0502d05e2516446f71f85b",
+   "sharedId": "0xd3686fdb91d25671b7480195e542b44dbdf53f63e76c9914c90a222916d3c4d8",
+   "final": {
+    "bankA_cash": "4901500.0",
+    "bankB_cash": "98500.0",
+    "bankA_bonds": 100,
+    "bankB_bonds": 1900
+   }
+  }
+ },
+ "cashDecimals": 18,
+ "hubBlockAfter": 1318,
+ "done": true
+}

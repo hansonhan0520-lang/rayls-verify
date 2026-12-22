@@ -1,0 +1,287 @@
+{
+ "cashDecimals": 18,
+ "final": {
+  "full": {
+   "bankA_cash": "4901500.0",
+   "bankB_cash": "98500.0",
+   "bankA_bonds": 100,
+   "bankB_bonds": 1900
+  },
+  "split": {
+   "bankA_cash": "4901500.0",
+   "bankB_cash": "98500.0",
+   "bankA_bonds": 100,
+   "bankB_bonds": 1900
+  }
+ },
+ "hub": {
+  "blocks": 1321,
+  "transactions": 545,
+  "logs": 9828,
+  "found": {
+   "cash issued by C": {
+    "call updateSupply": 2,
+    "log EnygmaSupplyUpdated": 2,
+    "log SupplyMinted": 2
+   },
+   "cash C keeps": {},
+   "cash A received": {},
+   "cash A keeps": {},
+   "cash price": {},
+   "bond B held": {
+    "call mint": 1,
+    "log TransferSingle": 1,
+    "call receivePayload": 1,
+    "log TokenBalanceUpdated": 1
+   },
+   "bond B keeps": {},
+   "bond sold": {
+    "call addBatchHeaders": 4,
+    "call depositERC1155": 2,
+    "log TransferSingle": 3,
+    "call mint": 1,
+    "call receivePayload": 1,
+    "log TokenBalanceUpdated": 1
+   }
+  }
+ },
+ "nodes": {
+  "A": {
+   "blocks": 2310,
+   "transactions": 209,
+   "logs": 504,
+   "found": {
+    "cash issued by C": {},
+    "cash C keeps": {},
+    "cash A received": {
+     "call executeProgramData": 2,
+     "log Transfer": 2
+    },
+    "cash A keeps": {},
+    "cash price": {
+     "call depositToDvp": 2,
+     "log Transfer": 2,
+     "log EnygmaDepositToDvp": 2,
+     "call swapWithDvpForERC1155": 2,
+     "log EnygmaSwapWithDvpForERC1155": 2
+    },
+    "bond B held": {},
+    "bond B keeps": {},
+    "bond sold": {
+     "call swapWithDvpForERC1155": 2,
+     "log EnygmaSwapWithDvpForERC1155": 2,
+     "call receivePayload": 2,
+     "log TransferSingle": 2
+    }
+   }
+  },
+  "B": {
+   "blocks": 2313,
+   "transactions": 226,
+   "logs": 531,
+   "found": {
+    "cash issued by C": {},
+    "cash C keeps": {},
+    "cash A received": {},
+    "cash A keeps": {},
+    "cash price": {
+     "call swapWithDvpForEnygma": 2,
+     "log Dvp1155SwapForEnygma": 2,
+     "call callWithdrawFromDvp": 2,
+     "log EnygmaWithdrawFromDvp": 2,
+     "call receiveWithdrawFromDvp": 2,
+     "log Transfer": 2
+    },
+    "bond B held": {
+     "call mint": 2,
+     "log TransferSingle": 2,
+     "log MessageDispatched": 1,
+     "log Dvp1155Mint": 1
+    },
+    "bond B keeps": {},
+    "bond sold": {
+     "call depositIntoDvp": 2,
+     "log Dvp1155DepositIntoDvp": 2,
+     "call swapWithDvpForEnygma": 2,
+     "log Dvp1155SwapForEnygma": 2,
+     "call dvpSwapCompleted": 2,
+     "log MessageDispatched": 3,
+     "log TransferSingle": 4,
+     "call burn": 1,
+     "call mint": 1,
+     "log Dvp1155Mint": 1
+    }
+   }
+  },
+  "C": {
+   "blocks": 2318,
+   "transactions": 211,
+   "logs": 448,
+   "found": {
+    "cash issued by C": {
+     "call mint": 2,
+     "log Transfer": 2,
+     "log EnygmaMint": 2
+    },
+    "cash C keeps": {},
+    "cash A received": {
+     "call crossTransfer": 2,
+     "log Transfer": 2,
+     "log EnygmaSendTransferPNH": 2
+    },
+    "cash A keeps": {},
+    "cash price": {},
+    "bond B held": {},
+    "bond B keeps": {},
+    "bond sold": {}
+   }
+  },
+  "D": {
+   "blocks": 2336,
+   "transactions": 199,
+   "logs": 434,
+   "found": {
+    "cash issued by C": {},
+    "cash C keeps": {},
+    "cash A received": {},
+    "cash A keeps": {},
+    "cash price": {},
+    "bond B held": {},
+    "bond B keeps": {},
+    "bond sold": {}
+   }
+  }
+ },
+ "hubCashRecord": {
+  "full": {
+   "contract": "0x9467A509DA43CB50EB332187602534991Be1fEa4",
+   "record_of_A": [
+    "11764078770815471850373331037034325897329730934882027074528728925299912484560",
+    "460686489815694957798898358389005193914569101551005894532156919035124913748"
+   ],
+   "own_store": {
+    "A": "4901500.00",
+    "B": "98500.00"
+   },
+   "A_opens_A_record": true,
+   "B_opens_A_record_with_right_amount_and_own_blinding": false,
+   "B_opens_B_record": true
+  },
+  "split": {
+   "contract": "0x7bc9A7e2bDf4c4f6b1Ff8Cff272310a4b17F783d",
+   "record_of_A": [
+    "7436357383114693626909705467963911985092158142517818486148225635613916513904",
+    "11479366184251907812133103408310230870854829207571873523844244677786141954866"
+   ],
+   "own_store": {
+    "A": "4901500.00",
+    "B": "98500.00"
+   },
+   "A_opens_A_record": true,
+   "B_opens_A_record_with_right_amount_and_own_blinding": false,
+   "B_opens_B_record": true
+  }
+ },
+ "hubBond": {
+  "full": {
+   "contract": "0xd43F5E24C6b2edc1dFDE8548cDdaBeFFA6eCc822",
+   "issued_on_hub": 2000.0,
+   "moves": [
+    {
+     "from": "issue",
+     "to": "0xdc116c",
+     "bonds": 2000.0
+    },
+    {
+     "from": "0xdc116c",
+     "to": "0xca4211",
+     "bonds": 100.0
+    }
+   ],
+   "bank_b_balance_readable_on_hub": 1900.0
+  },
+  "split": {
+   "contract": "0x2e1E753d4a984F592D9De32C7e8009CE53298720",
+   "issued_on_hub": 100.0,
+   "moves": [
+    {
+     "from": "issue",
+     "to": "0xdc116c",
+     "bonds": 100.0
+    },
+    {
+     "from": "0xdc116c",
+     "to": "0xe7402c",
+     "bonds": 100.0
+    }
+   ],
+   "bank_b_balance_readable_on_hub": 0.0
+  }
+ },
+ "stores": {
+  "relayerA": {
+   "rows": 67,
+   "found": {
+    "cash price": {
+     "dvp_deposits.token_amount": 4,
+     "dvp_swaps.token_in_amount": 2,
+     "enygma_history.balance_change": 2
+    },
+    "bond sold": {
+     "dvp_deposits.token_amount": 2,
+     "dvp_swaps.token_out_amount": 2
+    },
+    "cash A keeps": {
+     "enygma.finalized_balance": 2
+    },
+    "cash A received": {
+     "enygma_history.balance_change": 2
+    }
+   }
+  },
+  "relayerB": {
+   "rows": 71,
+   "found": {
+    "bond sold": {
+     "dvp_deposits.token_amount": 5,
+     "dvp_swaps.token_in_amount": 2
+    },
+    "cash price": {
+     "dvp_deposits.token_amount": 5,
+     "dvp_swaps.token_out_amount": 2,
+     "enygma.finalized_balance": 2,
+     "enygma_history.balance_change": 2
+    }
+   }
+  },
+  "relayerC": {
+   "rows": 53,
+   "found": {
+    "cash C keeps": {
+     "enygma.finalized_balance": 2
+    },
+    "cash issued by C": {
+     "enygma_history.balance_change": 2
+    },
+    "cash A received": {
+     "enygma_history.balance_change": 2
+    }
+   }
+  },
+  "relayerD": {
+   "rows": 57,
+   "found": {}
+  }
+ },
+ "comparison": {
+  "full": {
+   "bank_b_reads_bank_a_cash": false,
+   "bank_a_reads_bank_b_bonds": true
+  },
+  "split": {
+   "bank_b_reads_bank_a_cash": false,
+   "bank_a_reads_bank_b_bonds": false
+  }
+ },
+ "other_bank_store_or_chain_has_any_amount": false
+}
