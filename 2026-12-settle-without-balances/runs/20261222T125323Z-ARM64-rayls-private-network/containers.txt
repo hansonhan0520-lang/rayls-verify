@@ -1,0 +1,26 @@
+rayls-stack-audit-explorer-1	public.ecr.aws/w0k9o1t3/rayls-demo/rayls-audit-explorer:latest	Up 46 seconds
+rayls-stack-contracts-1	public.ecr.aws/w0k9o1t3/rayls-demo/rayls-contracts:latest	Up 4 minutes (healthy)
+rayls-stack-governance-api-1	public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-api:latest	Restarting (0) 18 seconds ago
+rayls-stack-governance-flagger-1	public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-flagger:latest	Restarting (0) 18 seconds ago
+rayls-stack-governance-listener-1	public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-listener:latest	Restarting (0) 18 seconds ago
+rayls-stack-kos-a-1	public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos:latest	Up 47 seconds
+rayls-stack-kos-b-1	public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos:latest	Up 47 seconds
+rayls-stack-kos-c-1	public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos:latest	Up 47 seconds
+rayls-stack-kos-d-1	public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos:latest	Up 47 seconds
+rayls-stack-nats-1	public.ecr.aws/w0k9o1t3/rayls-demo/rayls-nats:latest	Up 5 minutes (healthy)
+rayls-stack-postgres-1	postgres:17.3-bookworm	Up 5 minutes (healthy)
+rayls-stack-privacy-node-a-1	public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest	Up 5 minutes (healthy)
+rayls-stack-privacy-node-b-1	public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest	Up 5 minutes (healthy)
+rayls-stack-privacy-node-c-1	public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest	Up 5 minutes (healthy)
+rayls-stack-privacy-node-d-1	public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest	Up 5 minutes (healthy)
+rayls-stack-private-network-hub-1	public.ecr.aws/w0k9o1t3/rayls-demo/rayls-private-network-hub:latest	Up 5 minutes (healthy)
+rayls-stack-proofs-api-1	public.ecr.aws/w0k9o1t3/rayls-demo/rayls-proof-api:latest	Up 5 minutes (healthy)
+rayls-stack-public-chain-1	public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest	Up 5 minutes (healthy)
+rayls-stack-pubrelayer-a-1	public.ecr.aws/w0k9o1t3/rayls-demo/rayls-pubrelayer:latest	Up 45 seconds
+rayls-stack-pubrelayer-b-1	public.ecr.aws/w0k9o1t3/rayls-demo/rayls-pubrelayer:latest	Up 45 seconds
+rayls-stack-pubrelayer-c-1	public.ecr.aws/w0k9o1t3/rayls-demo/rayls-pubrelayer:latest	Up 45 seconds
+rayls-stack-pubrelayer-d-1	public.ecr.aws/w0k9o1t3/rayls-demo/rayls-pubrelayer:latest	Up 45 seconds
+rayls-stack-relayer-a-1	public.ecr.aws/w0k9o1t3/rayls-demo/rayls-relayer:latest	Up 46 seconds
+rayls-stack-relayer-b-1	public.ecr.aws/w0k9o1t3/rayls-demo/rayls-relayer:latest	Up 46 seconds
+rayls-stack-relayer-c-1	public.ecr.aws/w0k9o1t3/rayls-demo/rayls-relayer:latest	Up 46 seconds
+rayls-stack-relayer-d-1	public.ecr.aws/w0k9o1t3/rayls-demo/rayls-relayer:latest	Up 46 seconds
