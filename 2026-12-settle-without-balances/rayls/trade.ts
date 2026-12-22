@@ -87,9 +87,14 @@ async function trade(kase: string, ids: any) {
   const dec = Number(await cash.tok.decimals()); const u = (n: string) => ethers.parseUnits(n, dec);
   out.cashDecimals = dec; r.cashResourceId = cash.rid;
   await (await cash.tok.mint(me, u('50000000'))).wait();
-  await sleep(20000);
-  await hre.run('tokens:enygma:send-cross', { symbol: CASH, pnorigin: 'C', pndest: 'A', to: me, amount: '5000000' });
-  const cashA: any = await until('bank A receives 5,000,000 cash', async () => { const t: any = await onChain('EnygmaTokenExample', 'A', cash.rid); return t && (await t.balanceOf(me)) === u('5000000') ? t : undefined; }, 420);
+  // The relayer proves against the Hub's balance record, so the mint has to be final there first. A refused transfer is re-minted to C.
+  let cashA: any;
+  for (let attempt = 1; !cashA; attempt++) {
+    await sleep(60000);
+    await hre.run('tokens:enygma:send-cross', { symbol: CASH, pnorigin: 'C', pndest: 'A', to: me, amount: '5000000' });
+    try { cashA = await until('bank A receives 5,000,000 cash', async () => { const t: any = await onChain('EnygmaTokenExample', 'A', cash.rid); return t && (await t.balanceOf(me)) === u('5000000') ? t : undefined; }, 200); }
+    catch (e) { say('transfer not delivered, C holds ' + ethers.formatUnits(await cash.tok.balanceOf(me), dec)); if (attempt === 3 || (await cash.tok.balanceOf(me)) !== u('50000000')) throw e; }
+  }
   say('C issued 50,000,000.00 cash and paid bank A 5,000,000.00 with a private transfer');
 
   // bond: an ERC-1155 DvP token on B's chain; in the split case the holding itself stays in a token B never registers
@@ -106,7 +111,7 @@ async function trade(kase: string, ids: any) {
   const bond = await bringIntoService('B', BOND, BOND, 'Erc1155DvpExample'); const b: any = bond.tok; r.bondResourceId = bond.rid;
   if (home) { await (await home.burn(me, 1, 10000, { gasLimit: 5000000 })).wait(); await mint1155(b, 10000); } else await mint1155(b, 200000);
   say('bank B holds bonds in the registered token', { units: String(await b.balanceOf(me, 1)) });
-  await sleep(20000);
+  await sleep(60000);
 
   // DvP step 1: each bank moves exactly the traded amount into DvP
   await (await cashA.depositToDvp(u('98500'))).wait();
