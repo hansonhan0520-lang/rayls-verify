@@ -1,4 +1,4 @@
-[中文版](README_ZH.md)
+[中文版](README_ZH.md) · [Binance Square copy (Chinese)](https://www.binance.com/zh-CN/square/post/401829851803260)
 
 # How can two banks settle tokenized assets on-chain without revealing their balances to each other?
 

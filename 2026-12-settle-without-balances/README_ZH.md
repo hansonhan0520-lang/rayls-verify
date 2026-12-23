@@ -1,4 +1,4 @@
-[English](README.md)
+[English](README.md) · [币安广场版](https://www.binance.com/zh-CN/square/post/401829851803260)
 
 # How can two banks settle tokenized assets on-chain without revealing their balances to each other?（两家银行怎么在链上结算代币化资产，又不让对方看到自己的余额？）
 
