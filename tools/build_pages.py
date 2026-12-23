@@ -170,6 +170,8 @@ def index(lang):
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT)
 open(os.path.join(OUT, "style.css"), "w").write(CSS.lstrip()); open(os.path.join(OUT, ".nojekyll"), "w").close()
+for name in os.listdir(os.path.join(ROOT, "tools", "static")):  # files served as they are, such as the search engine ownership file
+    shutil.copyfile(os.path.join(ROOT, "tools", "static", name), os.path.join(OUT, name))
 for art in ARTICLES:
     for lg in ("en", "zh"): convert(art, lg)
 for lg in ("en", "zh"): index(lg)
