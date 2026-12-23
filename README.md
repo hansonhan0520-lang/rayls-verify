@@ -12,7 +12,7 @@ Each article gets its own folder named `YYYY-MM-topic`. A folder contains the sc
 
 Every script here is read-only. It only sends `eth_call` and log queries to public RPC endpoints and explorer APIs. It needs no wallet, no private key and no API key.
 
-The December 2026 articles are also built as plain web pages in [`docs/`](docs/), in English and Chinese. [`tools/build_pages.py`](tools/build_pages.py) makes them from each folder's README and changes no wording in the articles.
+The December 2026 articles are also [web pages](https://hansonhan0520-lang.github.io/rayls-verify/), in English and Chinese. The files are in [`docs/`](docs/). [`tools/build_pages.py`](tools/build_pages.py) makes them from each folder's README and changes no wording in the articles.
 
 ### Index
 
@@ -45,7 +45,7 @@ The December 2026 articles are also built as plain web pages in [`docs/`](docs/)
 
 这里所有脚本都是只读的，只向公共 RPC 节点和浏览器接口发送 `eth_call` 和日志查询，不需要钱包、私钥或 API 密钥。
 
-2026 年 12 月的文章另有网页版，放在 [`docs/`](docs/)，中英文都有。网页由 [`tools/build_pages.py`](tools/build_pages.py) 从各文件夹的 README 生成，文章正文一字不改。
+2026 年 12 月的文章另有[网页版](https://hansonhan0520-lang.github.io/rayls-verify/zh/)，中英文都有，文件在 [`docs/`](docs/)。网页由 [`tools/build_pages.py`](tools/build_pages.py) 从各文件夹的 README 生成，文章正文一字不改。
 
 ### 目录
 
