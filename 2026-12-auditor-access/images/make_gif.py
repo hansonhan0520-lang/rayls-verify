@@ -1,7 +1,7 @@
 """Turn one run log (runs/<stamp>.log) into images/run.gif: the log appears line by line, large enough to read
 without pausing. Long hex values and JSON error bodies are shortened; the full values are in the log and data files.
 Usage: python3 images/make_gif.py runs/2026-12-08T150722Z-x86_64.log"""
-import os, re, sys
+import os, re, sys, textwrap
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -18,12 +18,16 @@ sub = [(r"0x[0-9a-fA-F]{12,}", lambda m: m.group(0)[:6] + "…" + m.group(0)[-4:
        (r"=True", "=Y"), (r"=False", "=n")]
 for pat, rep in sub:
     lines = [re.sub(pat, rep, l) for l in lines]
-lines = [l if len(l) <= 112 else l[:111] + "…" for l in lines]
+# Wrap long lines instead of cutting them, so that nothing in the animation ends in an ellipsis. A wrapped part keeps its line's colour.
+WIDTH, parts = 98, []
+for l in lines:
+    p = textwrap.wrap(l.strip(), WIDTH, initial_indent=l[:len(l) - len(l.lstrip())], subsequent_indent=" " * 8, break_on_hyphens=False) if len(l) > WIDTH else [l]
+    parts += [(x, l) for x in p]
 
-FONT = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", 17)
-BOLD = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf", 17)
-W, LH, PAD = 1260, 24, 26
-H = PAD * 2 + LH * (len(lines) + 1)
+FONT = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", 21)
+BOLD = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf", 21)
+W, LH, PAD = 1320, 29, 28
+H = PAD * 2 + LH * (len(parts) + 1)
 YEL, PUR, WHT, GRY, BG = (236, 251, 62), (180, 154, 255), (235, 235, 235), (140, 148, 160), (12, 12, 16)
 
 
@@ -37,16 +41,17 @@ def colour(l):
     return WHT, FONT
 
 
+assert all(FONT.getlength(x) <= W - 2 * PAD for x, _ in parts)
 frames, durations = [], []
-for k in range(1, len(lines) + 1):
+for k in range(1, len(parts) + 1):
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
     d.text((PAD, PAD - 6), "$ MODE=docker ./run.sh      # rayls-verify / 2026-12-auditor-access", font=FONT, fill=GRY)
-    for i, l in enumerate(lines[:k]):
+    for i, (x, l) in enumerate(parts[:k]):
         c, f = colour(l)
-        d.text((PAD, PAD + LH * (i + 1)), l, font=f, fill=c)
+        d.text((PAD, PAD + LH * (i + 1)), x, font=f, fill=c)
     frames.append(im.convert("P", palette=Image.ADAPTIVE, colors=32))
-    durations.append(1000 if re.match(r"^(T\d|result)", lines[k - 1]) else 550)
+    durations.append(1000 if re.match(r"^(T\d|result)", parts[k - 1][0]) else 550)
 durations[-1] = 7000
 out = os.path.join(HERE, "run.gif")
 frames[0].save(out, save_all=True, append_images=frames[1:], duration=durations, loop=0, optimize=True)

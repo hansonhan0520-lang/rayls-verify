@@ -12,6 +12,8 @@ Each article gets its own folder named `YYYY-MM-topic`. A folder contains the sc
 
 Every script here is read-only. It only sends `eth_call` and log queries to public RPC endpoints and explorer APIs. It needs no wallet, no private key and no API key.
 
+The December 2026 articles are also built as plain web pages in [`docs/`](docs/), in English and Chinese. [`tools/build_pages.py`](tools/build_pages.py) makes them from each folder's README and changes no wording in the articles.
+
 ### Index
 
 | Date | Question | Folder | Article |
@@ -42,6 +44,8 @@ Every script here is read-only. It only sends `eth_call` and log queries to publ
 每篇文章一个文件夹，按 `年-月-主题` 命名。文件夹里有三类东西：产出文章数字的脚本；文章和配图共用的数据文件；带时间戳的支撑证据，例如运行日志、公开响应或区块浏览器截图。文章引用的是本仓库某一次提交（commit）的固定链接，所以你打开链接看到的，就是我当时实际运行的那一版。
 
 这里所有脚本都是只读的，只向公共 RPC 节点和浏览器接口发送 `eth_call` 和日志查询，不需要钱包、私钥或 API 密钥。
+
+2026 年 12 月的文章另有网页版，放在 [`docs/`](docs/)，中英文都有。网页由 [`tools/build_pages.py`](tools/build_pages.py) 从各文件夹的 README 生成，文章正文一字不改。
 
 ### 目录
 

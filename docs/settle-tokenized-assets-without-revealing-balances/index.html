@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How can two banks settle tokenized assets on-chain without revealing their balances to each other?</title>
+<meta name="description" content="Split off the exact amount first, then swap both sides in one atomic step. One trade tested on Besu, Canton, a Rayls Private Network and Rayls&#x27; Enygma DvP code.">
+<meta name="author" content="hansonhan">
+<link rel="canonical" href="https://hansonhan0520-lang.github.io/rayls-verify/settle-tokenized-assets-without-revealing-balances/">
+<link rel="alternate" hreflang="en" href="https://hansonhan0520-lang.github.io/rayls-verify/settle-tokenized-assets-without-revealing-balances/">
+<link rel="alternate" hreflang="zh-CN" href="https://hansonhan0520-lang.github.io/rayls-verify/zh/settle-tokenized-assets-without-revealing-balances/">
+<link rel="alternate" hreflang="x-default" href="https://hansonhan0520-lang.github.io/rayls-verify/settle-tokenized-assets-without-revealing-balances/">
+<meta property="og:title" content="How can two banks settle tokenized assets on-chain without revealing their balances to each other?">
+<meta property="og:description" content="Split off the exact amount first, then swap both sides in one atomic step. One trade tested on Besu, Canton, a Rayls Private Network and Rayls&#x27; Enygma DvP code.">
+<meta property="og:url" content="https://hansonhan0520-lang.github.io/rayls-verify/settle-tokenized-assets-without-revealing-balances/">
+<meta property="og:site_name" content="rayls-verify by hansonhan">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="og:image" content="https://hansonhan0520-lang.github.io/rayls-verify/images/settle-tokenized-assets-without-revealing-balances/cover-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/hansonhan0520-lang/rayls-verify/main/2026-12-settle-without-balances/README.md">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How can two banks settle tokenized assets on-chain without revealing their balances to each other?", "description": "Split off the exact amount first, then swap both sides in one atomic step. One trade tested on Besu, Canton, a Rayls Private Network and Rayls' Enygma DvP code.", "inLanguage": "en", "datePublished": "2026-12-23", "author": {"@type": "Person", "name": "hansonhan", "url": "https://github.com/hansonhan0520-lang"}, "image": "https://hansonhan0520-lang.github.io/rayls-verify/images/settle-tokenized-assets-without-revealing-balances/cover-en.png", "mainEntityOfPage": "https://hansonhan0520-lang.github.io/rayls-verify/settle-tokenized-assets-without-revealing-balances/", "isBasedOn": "https://github.com/hansonhan0520-lang/rayls-verify/tree/main/2026-12-settle-without-balances"}</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../">rayls-verify</a><a href="../zh/settle-tokenized-assets-without-revealing-balances/" lang="zh-CN" hreflang="zh-CN">中文</a></header>
+<main>
+<article>
+<h1>How can two banks settle tokenized assets on-chain without revealing their balances to each other?</h1>
+<p class="meta">By hansonhan. Published <time datetime="2026-12-23">23 December 2026</time>, tested 22 December 2026.<br><a href="https://github.com/hansonhan0520-lang/rayls-verify/tree/main/2026-12-settle-without-balances">Code and data</a> · <a href="https://www.binance.com/zh-CN/square/post/401829851803260">Binance Square</a> · <a href="https://x.com/Hanson0520/status/2135570029324415067">Short version on X</a></p>
+<p>Each bank first splits off exactly the amount it is trading, and then the two pieces change hands in one atomic delivery-versus-payment (DvP) step on a ledger that shows each bank only its own part. In my tests on local networks on 22 December 2026, that kept both remaining balances unread on Canton, on a Rayls Private Network and in Rayls' open-source Enygma DvP code. On a shared Besu chain with ordinary ERC-20 tokens, each bank could still read the other's balance.</p>
+<p><img width="3200" height="1280" alt="Same trade, same ledger: what the other bank reads with and without the split" src="../images/settle-tokenized-assets-without-revealing-balances/cover-en.png" /></p>
+<p>A private ledger alone did not do it. On Canton, with a small contract I wrote for the test, paying straight out of a 5,000,000.00 holding showed Bank B the 4,901,500.00 that Bank A had left. When Bank A split off the 98,500.00 first, Bank B's node received no contract showing the rest.</p>
+<h2 id="why-a-private-ledger-is-not-enough-by-itself">Why a private ledger is not enough by itself</h2>
+<p>On ledgers that store value as separate pieces, a payment works like a banknote. Pay a 98,500.00 bill with a 5,000,000.00 note and the change comes back across the same counter, in front of the other bank. Canton contracts work this way, and so do the notes in Rayls' Enygma DvP code: a holding is used up whole, and what is left becomes a new piece.</p>
+<p>If the change is made inside the trade, the counterparty is a party to the transaction that creates it. If the bank gets change before the trade, only the exact amount is on the table. An ordinary ERC-20 token has no pieces at all, just one public number per account, so there is nothing to split off that would stay out of sight.</p>
+<h2 id="what-each-bank-could-read">What each bank could read</h2>
+<p>The trade is the same everywhere. Bank A holds 5,000,000.00 in cash tokens and pays 98,500.00 for 100.00 of Bank B's 2,000.00 bonds. The question to each bank afterwards is what the other has left: 4,901,500.00 in cash for Bank A, 1,900.00 bonds for Bank B. I answered it from the other bank's seat, using only that bank's own node, keys and local database, plus the ledger that all members share.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Local test network, 22 Dec 2026</th>
+<th>Whole holding used in the trade</th>
+<th>Exact amount split off first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Shared Besu chain</strong>, four validators, ERC-20 tokens</td>
+<td>Both banks read the other's balance with one <code>balanceOf</code> call</td>
+<td>Still read: the fresh trading account leads one step back to the account that funded it</td>
+</tr>
+<tr>
+<td><strong>Canton 3.6.3</strong>, one node per institution, my own test contract</td>
+<td>Both banks' nodes received the other's change: 4,901,500.00 and 1,900.00</td>
+<td>Neither bank's node received it</td>
+</tr>
+<tr>
+<td><strong>Rayls Private Network</strong>, four members, started with the Rayls CLI</td>
+<td>Cash: Bank B could not read it, because Rayls' deposit step is the split. Bonds: Bank A read 1,900.00 on the shared Hub, because Bank B had registered its whole holding there</td>
+<td>Neither bank could read the other's</td>
+</tr>
+<tr>
+<td><strong>Rayls' Enygma DvP code</strong>, local chain, both assets shielded</td>
+<td>Not possible: the proof circuit refused to pay 98,500.00 out of a 5,000,000.00 note</td>
+<td>Neither bank could read the other's. If a bank fills its shielded balance with a public deposit, that deposit stays readable</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>What was run: the open-source or demo software of each project on GitHub Actions machines, x64 and ARM64, with the same answers every time: three runs for rows 1, 2 and 4, eight for row 3. Three of the row 3 runs also read the trade as the network operator, who sees more by design (below). What was not run: any production deployment.</em></p>
+<p><img width="2160" height="2700" loading="lazy" alt="Which remaining balance the other bank could read, per setup" src="../images/settle-tokenized-assets-without-revealing-balances/matrix-en.png" /></p>
+<h3 id="on-a-shared-besu-chain-the-split-did-not-help">On a shared Besu chain, the split did not help</h3>
+<p>Four institutions each run a validator, and the node allowlist names only those four. A list like that is meant to keep outsiders away. Between members it changes nothing, because each bank's own node holds the whole state and reading the other bank's balance takes one call. Moving the exact amount to a new account first did not help on this chain: the <code>Transfer</code> event names the account it came from, and that account's balance is public to every member.</p>
+<h3 id="on-canton-the-split-decided-what-the-other-bank-received">On Canton, the split decided what the other bank received</h3>
+<p>I wrote a small <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-settle-without-balances/daml/daml/Settle.daml">Daml contract</a> with a <code>Split</code> choice and ran both versions of the trade. With the split inside the trade, Bank B's node received two amounts of Bank A's cash, 98,500.00 and 4,901,500.00. With the split done beforehand, Bank B's node received no contract showing Bank A's other cash, and Bank A's node saw only 100.00 bonds. Final balances were identical in both versions, so the only thing that changed was who learned what. Another bank on the same network, with no part in the trade, received 0 transactions.</p>
+<p>This fits Canton's rule that <a href="https://docs.canton.network/appdev/modules/m2-privacy-differences">"Contract data is visible only to signatories and observers."</a> The bank taking part in the trade is one of those parties. The two token issuers are too: in my contract, the cash issuer still saw Bank A's remaining cash and the registrar saw Bank B's remaining bonds. Canton's token standard has a contract type for the set-aside step: <a href="https://docs.canton.network/overview/reference/cip-0056">"An <code>Allocation</code> contract represents a reservation of assets to a specific leg of a settlement, backed by locked holdings."</a> I used my own minimal contract, not that standard.</p>
+<h3 id="on-a-rayls-private-network-the-cash-side-splits-itself">On a Rayls Private Network, the cash side splits itself</h3>
+<p><a href="https://www.rayls.com/?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">Rayls</a> gives each institution its own EVM chain and connects them through a shared Hub. Its docs say of trades between two institutions: <a href="https://docs.rayls.com/docs/delivery-vs-payment-on-rayls-private-networks?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">"Rayls does this with Enygma DvP, which settles both legs in a single transaction on the Hub."</a> I started a four-member network with the <a href="https://docs.rayls.com/docs/running-rayls-enygma?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">Rayls CLI</a> and settled the trade with the project's own contracts and commands.</p>
+<p>The split is built in on the cash side. Before the swap, Bank A calls <code>depositToDvp</code> for exactly 98,500.00, and a zero-knowledge proof hides the amount. I then read every transaction and log on the Hub (506 and 8,462 in run 51058100704). The 50,000,000.00 that the cash issuer minted is there in plain numbers, as the <a href="https://docs.rayls.com/docs/enygma-privacy-and-auditing?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">docs say it will be</a>. Bank A's 5,000,000.00, its remaining 4,901,500.00 and the 98,500.00 price are not. Bank B's own chain and database hold the 98,500.00 it was paid and none of Bank A's other amounts, and the fourth member's hold no amount from the trade.</p>
+<p>The Hub does keep a record of Bank A's balance, as a commitment, which works like a sealed envelope. With the secret value from Bank A's own database it opens to 4,901,500.00. When I gave Bank B the right number and Bank B's own secret, it did not open, so Bank B cannot even confirm a correct guess that way.</p>
+<p>The bond side is where the bank has to do the split itself. The bond is an ERC-1155 token, and the docs say: <a href="https://docs.rayls.com/docs/evm-privacy?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">"Issuers report changes in supply in clear, for Enygma tokens and other registered tokens alike."</a> When Bank B put all 2,000.00 into the registered token, Bank A could read the 1,900.00 left. When Bank B kept the holding in a token on its own chain and moved only 100.00 into the registered one, the Hub showed 100.00 and not the rest. All of these readings come from the CLI's demo network, not from a bank's production deployment.</p>
+<h3 id="the-rayls-network-operator-can-read-what-bank-b-cannot">The Rayls network operator can read what Bank B cannot</h3>
+<p>A compliance officer asks the opposite question: who can still check this trade? On a Rayls Private Network that is the operator, and Rayls' docs say of its view keys: <a href="https://docs.rayls.com/docs/enygma-privacy-and-auditing?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">"It can read but can't spend."</a> I started the operator's own services on the same demo network and let them read the same Hub.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>What the trade left behind</th>
+<th>Bank B</th>
+<th>Network operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bank A received 5,000,000.00 from the cash issuer</td>
+<td>not found</td>
+<td>sender, receiver and amount</td>
+</tr>
+<tr>
+<td>Bank A pays 98,500.00, Bank B delivers 100.00 bonds</td>
+<td>its own trade</td>
+<td>both legs, linked by one swap ID</td>
+</tr>
+<tr>
+<td>Bank A has 4,901,500.00 left</td>
+<td>not found</td>
+<td>listed as Bank A's balance</td>
+</tr>
+<tr>
+<td>Bank B's 1,900.00 bonds, kept in a token on its own chain</td>
+<td>its own holding</td>
+<td>not found, only the 100.00 that crossed the Hub</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Demo network, 22 December 2026, three runs. Read from the operator service's database. The last row is the split-first case.</em></p>
+<p>So the trade is hidden from the other members and open to the operator, and what never leaves a bank's own chain does not reach the operator either. For the exact scope of view keys in a real deployment, check docs.rayls.com.</p>
+<h3 id="in-rayls-enygma-dvp-code-the-circuit-insists-on-the-split">In Rayls' Enygma DvP code, the circuit insists on the split</h3>
+<p><a href="https://github.com/raylsnetwork/enygma/tree/a2f3930b574609e384463b1510ef6755fcc4de03/enygma_dvp">Enygma DvP</a> in Rayls' public repository shields the bond as well as the cash. The circuit accepts a note only if it equals the traded amount, and my attempt to pay from the full note failed with "constraint #5146 is not satisfied". After a private split the trade settled, Bank B's keys opened 98,500.00 and none of the other encrypted notes, and 4,901,500.00 appeared in no transaction.</p>
+<p>One detail to plan for: the code's README says <a href="https://github.com/raylsnetwork/enygma/blob/a2f3930b574609e384463b1510ef6755fcc4de03/enygma_dvp/README.md">"Moving assets into or out of a vault is public"</a>. If Bank A deposits 5,000,000.00 in public just before the trade, Bank B can subtract. In a second version of this case Bank A received its cash as a shielded payment instead, and no public deposit pointed to it.</p>
+<h2 id="a-checklist-two-banks-can-use">A checklist two banks can use</h2>
+<ol>
+<li>Bring the position onto the ledger privately, or well before the trade. A public mint or deposit of the full amount gives the starting number away.</li>
+<li>Split off the exact amount as a separate step, before the counterparty is involved.</li>
+<li>Offer, lock or share only that piece, and settle both legs atomically.</li>
+<li>Agree in advance who may see more, such as the issuer or the network operator.</li>
+<li>Before going live, look for your remaining balance from the other bank's seat, and check that the operator can still see what it needs. The scripts in this folder do both for the demo network.</li>
+</ol>
+<h2 id="what-the-other-bank-still-learns">What the other bank still learns</h2>
+<p>Both banks know the price, the quantity and who they traded with, as they must. Bank B also learns that Bank A had at least 98,500.00.</p>
+<p>Some third parties see more by design: the two token issuers in my Canton test, and the operator on a Rayls Private Network. Rayls' docs also give a sizing rule: <a href="https://docs.rayls.com/docs/enygma-privacy-and-auditing?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">"If participants must not learn each other's activity, plan for at least four participants in the network."</a> For the public-chain version they put it this way: <a href="https://docs.rayls.com/docs/enygma-public-who-sees-what?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">"Enygma Public shields payments from the public, not from the auditor"</a>.</p>
+<h2 id="which-one-fits">Which one fits</h2>
+<p>Canton suits institutions that accept Daml and want need-to-know data by default. Rayls suits a bank that wants to stay on Solidity and EVM tools: internal balances stay on the bank's own chain, and the payment side of a DvP is hidden from the other members. Rayls says of its DvP: <a href="https://www.rayls.com/blog/rayls-enygma-dvp-testnet?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">"It already settles trades between institutions on Rayls Private Networks."</a> Enygma Public, the version for the Rayls Public Chain, is a testnet pilot.</p>
+<p>Ask every vendor which curve its zero-knowledge proofs use. BN254 is a common one, and on 6 December 2026 two Ethereum Foundation researchers wrote: <a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning">"BN254 should now be treated as insecure, including against classical, non-quantum attackers."</a> Rayls answered in public the next day: Enygma's proofs currently run on BN254, Rayls is moving them off it, and <a href="https://www.rayls.com/blog/rayls-enygma-dvp-testnet?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">an update will come in early 2027</a>. My test shows who can read which number, and not how strong a proof is.</p>
+<p>Other projects, going by their docs only; I did not run these. <a href="https://lf-decentralized-trust-labs.github.io/paladin/head/tutorials/atomic-swap">Paladin's atomic swap tutorial</a> for EVM chains has one investor lock 100 of its 1,000 asset tokens before the swap. ERC-7984 tokens keep balances encrypted, and <a href="https://docs.dfns.co/solutions/confidential-swap">Dfns shows a two-party swap</a> of them on the Sepolia testnet. Solana's docs compare three privacy options and say: <a href="https://solana.com/developers/docs/defi/confidential-settlement">"None of the three settles through the DvP program with hidden amounts."</a></p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>These are test networks on single CI machines. The Rayls stack is the CLI's demo network with one public development key for the token wallets of all members, so the banks are told apart by their chains, their relayers' keys and their databases. The five Canton nodes ran in one process.</li>
+<li>"Could not read" means: not in the bank's node, not with its keys, not in its database, and not in plain numbers in shared data. On the Rayls Private Network, "with its keys" means what Bank B's own relayer had decrypted and stored, plus the commitment check. I did not try to break any cryptography, and I did not study timing or traffic patterns.</li>
+<li>One kind of bond, one kind of cash token and one trade size. The Besu tokens and the Daml contract are minimal test contracts, not audited.</li>
+<li>On the Rayls Private Network only the pairing of an Enygma cash token with an ERC-1155 bond was run.</li>
+</ul>
+<h2 id="run-it-yourself">Run it yourself</h2>
+<p><img width="1240" height="862" loading="lazy" alt="A rendering of run logs from this folder (real output, shortened; not a screen capture)" src="../images/settle-tokenized-assets-without-revealing-balances/run.gif" /></p>
+<p>Two workflows hold the whole test: <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/.github/workflows/settle-without-balances.yml"><code>settle-without-balances.yml</code></a> (Besu, Canton, Enygma DvP code, about 10 minutes) and <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/.github/workflows/settle-without-balances-rayls.yml"><code>settle-without-balances-rayls.yml</code></a> (Rayls Private Network, about 25 minutes). Fork the repository and start them from the Actions tab, or run <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-settle-without-balances/run.sh"><code>run.sh</code></a> and <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-settle-without-balances/rayls/run_private_network.sh"><code>rayls/run_private_network.sh</code></a> on a Linux machine with Docker. To check my results without rerunning anything, <code>python3 recheck.py</code> recounts them from the saved Canton logs and the saved Hub transactions in a few seconds; it does not use the summaries the experiment wrote, except for the rows saved from the operator's database (<a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-settle-without-balances/recheck.py"><code>recheck.py</code></a>).</p>
+<div class="table wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Machine</th>
+<th>What</th>
+<th>Result, or who looked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/51049750701">51049750701</a></td>
+<td>x64</td>
+<td>Besu 26.12.1, Canton 3.6.3, Enygma DvP</td>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-settle-without-balances/data/run-2026-12-22T115628Z-x86_64.json">data</a>, <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-settle-without-balances/runs/2026-12-22T115628Z-x86_64.log">log</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/51059852753">51059852753</a></td>
+<td>ARM64</td>
+<td>the same versions</td>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-settle-without-balances/data/run-2026-12-22T124738Z-aarch64.json">data</a>, <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-settle-without-balances/runs/2026-12-22T124738Z-aarch64.log">log</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/51059876059">51059876059</a></td>
+<td>x64</td>
+<td>Besu 26.11.3</td>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-settle-without-balances/data/run-2026-12-22T124941Z-x86_64.json">data</a>, <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-settle-without-balances/runs/2026-12-22T124941Z-x86_64.log">log</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/51058100704">51058100704</a> (<a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-settle-without-balances/runs/20261222T125323Z-ARM64-rayls-private-network/look.log">reading</a>, <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-settle-without-balances/runs/20261222T125323Z-ARM64-rayls-private-network/hub-transactions.jsonl.gz">Hub</a>), <a href="https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/51075609351">51075609351</a> (<a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-settle-without-balances/runs/20261222T143408Z-ARM64-rayls-private-network/look.log">reading</a>, <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-settle-without-balances/runs/20261222T143408Z-ARM64-rayls-private-network/hub-transactions.jsonl.gz">Hub</a>)</td>
+<td>ARM64</td>
+<td>Rayls Private Network</td>
+<td>the two banks and the fourth member</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/51065657427">51065657427</a> (<a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-settle-without-balances/runs/20261222T133401Z-X64-rayls-private-network/look.log">reading</a>, <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-settle-without-balances/runs/20261222T133401Z-X64-rayls-private-network/hub-transactions.jsonl.gz">Hub</a>), <a href="https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/51065819548">51065819548</a> (<a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-settle-without-balances/runs/20261222T133407Z-X64-rayls-private-network/look.log">reading</a>, <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-settle-without-balances/runs/20261222T133407Z-X64-rayls-private-network/hub-transactions.jsonl.gz">Hub</a>), <a href="https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/51075501582">51075501582</a> (<a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-settle-without-balances/runs/20261222T142151Z-X64-rayls-private-network/look.log">reading</a>, <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-settle-without-balances/runs/20261222T142151Z-X64-rayls-private-network/hub-transactions.jsonl.gz">Hub</a>)</td>
+<td>x64</td>
+<td>Rayls Private Network</td>
+<td>the two banks and the fourth member</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/51083974284">51083974284</a> (<a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-settle-without-balances/runs/20261222T150406Z-X64-rayls-private-network/look.log">reading</a>, <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-settle-without-balances/runs/20261222T150406Z-X64-rayls-private-network/hub-transactions.jsonl.gz">Hub</a>), <a href="https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/51090552008">51090552008</a> (<a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-settle-without-balances/runs/20261222T153046Z-X64-rayls-private-network/look.log">reading</a>, <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-settle-without-balances/runs/20261222T153046Z-X64-rayls-private-network/hub-transactions.jsonl.gz">Hub</a>)</td>
+<td>x64</td>
+<td>Rayls Private Network</td>
+<td>plus the network operator</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/51084133496">51084133496</a> (<a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-settle-without-balances/runs/20261222T150200Z-ARM64-rayls-private-network/look.log">reading</a>, <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-settle-without-balances/runs/20261222T150200Z-ARM64-rayls-private-network/hub-transactions.jsonl.gz">Hub</a>)</td>
+<td>ARM64</td>
+<td>Rayls Private Network</td>
+<td>plus the network operator</td>
+</tr>
+</tbody>
+</table></div>
+<p>Enygma code: commit <a href="https://github.com/raylsnetwork/enygma/commit/a2f3930b574609e384463b1510ef6755fcc4de03">a2f3930</a> of 5 December 2026. The Rayls container image digests are saved next to each reading. Keys are generated for each run or are public development keys, and nothing here touches a public chain. The Rayls script waits until all four members have agreed their pairwise keys; some of my starts stopped before the trade finished, for example on image download limits or before those keys were in place. Those gave no reading and stay visible in the Actions history.</p>
+<h2 id="sources">Sources</h2>
+<p>Read on 21 and 22 December 2026.</p>
+<ul>
+<li>Rayls docs: <a href="https://docs.rayls.com/docs/delivery-vs-payment-on-rayls-private-networks?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">DvP on Private Networks</a>, <a href="https://docs.rayls.com/docs/enygma-private-dvp?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">Private DvP with Enygma</a>, <a href="https://docs.rayls.com/docs/enygma-privacy-and-auditing?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">Enygma privacy and auditing</a>, <a href="https://docs.rayls.com/docs/evm-privacy?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">Privacy in a Private Network</a></li>
+<li>Rayls blog: <a href="https://www.rayls.com/blog/rayls-enygma-dvp-testnet?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">Enygma DvP on testnet</a> (27 November 2026, editor's note of 7 December), <a href="https://www.rayls.com/blog/quantum-ai-privacy-ama-recap?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">AMA recap on quantum and BN254</a> (11 December 2026)</li>
+<li>Rayls code: <a href="https://github.com/raylsnetwork/enygma">enygma</a>, <a href="https://github.com/raylsnetwork/rayls-sovereign-contracts">rayls-sovereign-contracts</a>, <a href="https://github.com/raylsnetwork/rayls-sovereign-cli">rayls-sovereign-cli</a></li>
+<li>Canton docs: <a href="https://docs.canton.network/appdev/modules/m2-privacy-differences">privacy differences</a>, <a href="https://docs.canton.network/overview/reference/cip-0056">CIP-0056 token standard</a></li>
+<li>Ethereum Foundation blog, <a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning">A security warning about the BN254 curve</a>, Justin Drake and Antonio Sanso, 6 December 2026</li>
+<li><a href="https://lf-decentralized-trust-labs.github.io/paladin/head/tutorials/atomic-swap">Paladin atomic swap</a>, <a href="https://docs.dfns.co/solutions/confidential-swap">Dfns confidential swap</a>, <a href="https://solana.com/developers/docs/defi/confidential-settlement">Solana confidential settlement</a></li>
+<li>My earlier tests: <a href="../canton-vs-ethereum-for-banks/">Canton vs Ethereum</a> (15 December 2026), <a href="../auditors-see-onchain-payments-competitors-do-not/">auditor access</a> (8 December 2026)</li>
+</ul>
+</article>
+</main>
+<footer><p>Independent work by hansonhan, a community contributor in The Rail, Rayls&#x27; contributor program, which rewards articles like these. This is not an official Rayls website. Not investment advice.</p></footer>
+</body>
+</html>

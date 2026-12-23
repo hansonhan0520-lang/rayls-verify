@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>银行用区块链会问的问题，用可以重跑的测试来回答 | rayls-verify</title>
+<meta name="description" content="每篇文章回答一个问题，列出可选方案，再用实验检验答案。代码、原始日志和保存的结果都是公开的，每个测试你都可以重跑。">
+<meta name="author" content="hansonhan">
+<link rel="canonical" href="https://hansonhan0520-lang.github.io/rayls-verify/zh/">
+<link rel="alternate" hreflang="en" href="https://hansonhan0520-lang.github.io/rayls-verify/">
+<link rel="alternate" hreflang="zh-CN" href="https://hansonhan0520-lang.github.io/rayls-verify/zh/">
+<link rel="alternate" hreflang="x-default" href="https://hansonhan0520-lang.github.io/rayls-verify/">
+<meta property="og:title" content="银行用区块链会问的问题，用可以重跑的测试来回答 | rayls-verify">
+<meta property="og:description" content="每篇文章回答一个问题，列出可选方案，再用实验检验答案。代码、原始日志和保存的结果都是公开的，每个测试你都可以重跑。">
+<meta property="og:url" content="https://hansonhan0520-lang.github.io/rayls-verify/zh/">
+<meta property="og:site_name" content="rayls-verify by hansonhan">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../zh/">rayls-verify</a><a href="../" lang="en" hreflang="en">English</a></header>
+<main>
+<h1>银行用区块链会问的问题，用可以重跑的测试来回答</h1>
+<p>每篇文章回答一个问题，列出可选方案，再用实验检验答案。代码、原始日志和保存的结果都是公开的，每个测试你都可以重跑。</p>
+<ul class="list">
+<li><h2><a href="settle-tokenized-assets-without-revealing-balances/">How can two banks settle tokenized assets on-chain without revealing their balances to each other?（两家银行怎么在链上结算代币化资产，又不让对方看到自己的余额？）</a></h2><p>先拆出准确金额，再一次性原子互换。同一笔交易在 Besu、Canton、Rayls 私有网络和 Rayls 的 Enygma DvP 代码上各测一遍，看对方银行能读到什么。</p><p><time datetime="2026-12-23">2026 年 12 月 23 日</time></p></li>
+<li><h2><a href="canton-vs-ethereum-for-banks/">Canton vs Ethereum for banks: which is better?（银行选 Canton 还是以太坊？）</a></h2><p>银行之间需要保密的交易更适合 Canton，要进入公开市场的代币更适合以太坊。同一笔债券换现金的交易两边各跑一遍，并实时读取终局时间。</p><p><time datetime="2026-12-17">2026 年 12 月 17 日</time></p></li>
+<li><h2><a href="auditors-see-onchain-payments-competitors-do-not/">公司怎样让审计方看到链上付款，同时不让竞争对手看到？</a></h2><p>别把付款放在竞争对手节点会存储的账本上，再单独给审计方一个查看入口。Besu、Canton 和 Rayls Enygma Public 的对比，附实测。</p><p><time datetime="2026-12-12">2026 年 12 月 12 日</time></p></li>
+<li><h2><a href="what-is-a-private-evm-blockchain/">什么是私有 EVM 区块链，谁在提供？</a></h2><p>私有 EVM 区块链是兼容以太坊的账本，只有获准的机构能运行节点、发送交易和读取数据。Besu、Avalanche、Prividium 和 Rayls 的对比，附实测。</p><p><time datetime="2026-12-03">2026 年 12 月 3 日</time></p></li>
+</ul>
+<p><a href="https://github.com/hansonhan0520-lang/rayls-verify">代码和数据</a></p>
+</main>
+<footer><p>由 hansonhan 独立完成。作者是 Rayls 贡献者计划 The Rail 的社区贡献者，该计划会奖励这类文章。这里不是 Rayls 官方网站。不构成投资建议。</p></footer>
+</body>
+</html>

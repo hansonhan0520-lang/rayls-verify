@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How can a company let auditors see its on-chain payments but hide them from competitors?</title>
+<meta name="description" content="Keep the payments on a ledger no competitor&#x27;s node stores, then give the auditor its own view. Besu, Canton and Rayls Enygma Public compared, with a test.">
+<meta name="author" content="hansonhan">
+<link rel="canonical" href="https://hansonhan0520-lang.github.io/rayls-verify/auditors-see-onchain-payments-competitors-do-not/">
+<link rel="alternate" hreflang="en" href="https://hansonhan0520-lang.github.io/rayls-verify/auditors-see-onchain-payments-competitors-do-not/">
+<link rel="alternate" hreflang="zh-CN" href="https://hansonhan0520-lang.github.io/rayls-verify/zh/auditors-see-onchain-payments-competitors-do-not/">
+<link rel="alternate" hreflang="x-default" href="https://hansonhan0520-lang.github.io/rayls-verify/auditors-see-onchain-payments-competitors-do-not/">
+<meta property="og:title" content="How can a company let auditors see its on-chain payments but hide them from competitors?">
+<meta property="og:description" content="Keep the payments on a ledger no competitor&#x27;s node stores, then give the auditor its own view. Besu, Canton and Rayls Enygma Public compared, with a test.">
+<meta property="og:url" content="https://hansonhan0520-lang.github.io/rayls-verify/auditors-see-onchain-payments-competitors-do-not/">
+<meta property="og:site_name" content="rayls-verify by hansonhan">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-12">
+<meta property="og:image" content="https://hansonhan0520-lang.github.io/rayls-verify/images/auditors-see-onchain-payments-competitors-do-not/cover-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/hansonhan0520-lang/rayls-verify/main/2026-12-auditor-access/README.md">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How can a company let auditors see its on-chain payments but hide them from competitors?", "description": "Keep the payments on a ledger no competitor's node stores, then give the auditor its own view. Besu, Canton and Rayls Enygma Public compared, with a test.", "inLanguage": "en", "datePublished": "2026-12-12", "author": {"@type": "Person", "name": "hansonhan", "url": "https://github.com/hansonhan0520-lang"}, "image": "https://hansonhan0520-lang.github.io/rayls-verify/images/auditors-see-onchain-payments-competitors-do-not/cover-en.png", "mainEntityOfPage": "https://hansonhan0520-lang.github.io/rayls-verify/auditors-see-onchain-payments-competitors-do-not/", "isBasedOn": "https://github.com/hansonhan0520-lang/rayls-verify/tree/main/2026-12-auditor-access"}</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../">rayls-verify</a><a href="../zh/auditors-see-onchain-payments-competitors-do-not/" lang="zh-CN" hreflang="zh-CN">中文</a></header>
+<main>
+<article>
+<h1>How can a company let auditors see its on-chain payments but hide them from competitors?</h1>
+<p class="meta">By hansonhan. Published <time datetime="2026-12-12">12 December 2026</time>, tested 8 December 2026.<br><a href="https://github.com/hansonhan0520-lang/rayls-verify/tree/main/2026-12-auditor-access">Code and data</a> · <a href="https://www.binance.com/zh-CN/square/post/398017174848777">Binance Square</a> · <a href="https://x.com/Hanson0520/status/2131667212801077613">Short version on X</a></p>
+<p>A company that pays suppliers on-chain can let its auditor read those payments, and keep competitors out, by putting the payments on a ledger that no competitor's node stores and giving the auditor a view of its own: a read-only login or a node on the company's own ledger, a viewer role on each payment (Canton), or an auditor key that decrypts shielded payments (Rayls Enygma Public, a testnet pilot). An allowlist on a shared chain does not do it: in my test on 8 December 2026, a competitor's node on a shared Hyperledger Besu chain read both of the company's payments in full.</p>
+<p><em>Written 8 December 2026 by hansonhan; quotes rechecked 11 December 2026. Every test below ran on throwaway networks with test keys and no real money. Nothing here is investment advice.</em></p>
+<p><img width="3200" height="1280" alt="How can a company let auditors see its payments but hide them from competitors?" src="../images/auditors-see-onchain-payments-competitors-do-not/cover-en.png" /></p>
+<p>Last week I tested <a href="../what-is-a-private-evm-blockchain/">what "private" means on a private EVM</a>: on one shared permissioned chain, every member's node held every member's payments. That raises the next question a finance team asks. If competitors must not see our payments, how does the auditor see them? And does the auditor end up seeing more than the audit needs?</p>
+<h2 id="the-situation-and-the-four-things-to-check">The situation, and the four things to check</h2>
+<p>The company pays two suppliers: 1,250.00 to supplier 1, a payment the auditor is checking, and 800.00 to supplier 2, which is outside the audit. For every setup I asked the same four questions:</p>
+<ol>
+<li>Does a competitor's node receive the payment at all?</li>
+<li>Does the auditor see the audited payment, and only that one?</li>
+<li>Can the auditor change anything, or only read?</li>
+<li>When the audit ends, can the company take the access back, and does the auditor keep a copy?</li>
+</ol>
+<h2 id="the-options-and-what-my-test-showed">The options, and what my test showed</h2>
+<div class="table wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>Setup</th>
+<th>Who offers it</th>
+<th>Competitor</th>
+<th>Auditor reads the audited payment</th>
+<th>Auditor also reads the other payment</th>
+<th>Auditor can change anything</th>
+<th>After access is withdrawn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One shared permissioned chain, where the competitor and the auditor are members</td>
+<td><a href="https://docs.besu-eth.org/private-networks/concepts/permissioning">Hyperledger Besu</a></td>
+<td>Reads both payments (tested)</td>
+<td>Yes (tested)</td>
+<td>Yes (tested)</td>
+<td>Not tested: on this chain the auditor runs a validator</td>
+<td>Nothing to withdraw: every member's node already holds a copy</td>
+</tr>
+<tr>
+<td>Company's own ledger, auditor gets a read-only login</td>
+<td>Besu <a href="https://docs.besu-eth.org/public-networks/how-to/use-besu-api/authenticate">RPC authentication</a></td>
+<td>HTTP 401, no login (tested)</td>
+<td>Yes (tested)</td>
+<td>Yes: the login opens the whole ledger (tested)</td>
+<td>No: sending a transaction returned HTTP 401, <code>-40100 Unauthorized</code> (tested)</td>
+<td>Login refused, and a token issued seconds before is refused too (tested)</td>
+</tr>
+<tr>
+<td>Company's own ledger, auditor runs a node</td>
+<td>Besu node allowlist</td>
+<td>Its node got 0 peers and stayed at block 0 (tested)</td>
+<td>Yes (tested)</td>
+<td>Yes: the node receives the whole history (tested)</td>
+<td>Not tested</td>
+<td>New payments stop reaching it, but it keeps its copy of the old ones (tested)</td>
+</tr>
+<tr>
+<td>Auditor listed as a viewer on each audited payment</td>
+<td><a href="https://docs.canton.network/appdev/deep-dives/privacy-model">Canton</a> (Daml contracts)</td>
+<td>Its node held 0 contracts; using the payment's contract id returned <code>CONTRACT_NOT_FOUND</code> (tested)</td>
+<td>Yes (tested)</td>
+<td>No (tested)</td>
+<td>No: <code>DAML_AUTHORIZATION_ERROR</code> on transfer and archive (tested)</td>
+<td>Not tested</td>
+</tr>
+<tr>
+<td>Payments shielded from the public, not from the auditor: a public chain with one auditor key</td>
+<td><a href="https://docs.rayls.com/docs/enygma-public-who-sees-what?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">Rayls Enygma Public</a>, a testnet pilot</td>
+<td>Sees that a payment happened, not who paid whom or how much (tested on one public payment)</td>
+<td>Yes, by design: the docs list "Every shielded transaction, decrypted" among what the auditor sees</td>
+<td>Yes, by design (docs; exact scope on docs.rayls.com)</td>
+<td>No: the auditor "can't spend or move anyone's funds" (docs)</td>
+<td>Not tested</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first row is the trap. A node allowlist decides who may join the network, and Besu's documentation says plainly that <a href="https://docs.besu-eth.org/private-networks/concepts/permissioning">"Local permissioning affects your node but not the rest of the network"</a>. Once a competitor is a member, its node executes and stores every payment, so no setting on the company's side can hide them.</p>
+<p>The other rows differ on the auditor's scope. Besu controls access per method and per node, so an auditor with read access reads the whole ledger. Canton controls it per contract, so the auditor sees the payments it is named on. Enygma Public gives one auditor per deployment a view of every shielded payment in that deployment.</p>
+<p><img width="2160" height="2700" loading="lazy" alt="Who can read the company's payments?" src="../images/auditors-see-onchain-payments-competitors-do-not/matrix-en.png" /></p>
+<h2 id="what-each-test-showed">What each test showed</h2>
+<p>All numbers below are from the run on x64 with Besu 26.11.3 (<a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-auditor-access/data/run-2026-12-08T150722Z-x86_64.json">data</a>, <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-auditor-access/runs/2026-12-08T150722Z-x86_64.log">log</a>). The ARM64 run and the run on Besu 26.10.2 gave the same result table.</p>
+<h3 id="shared-chain-the-competitor-reads-everything">Shared chain: the competitor reads everything</h3>
+<p>On a four-validator QBFT chain run by the company, a competitor, the auditor and an operator, the company paid both suppliers. The competitor's node returned each payment's sender, recipient and amount, and the supplier's balance of 125000 (1,250.00 at two decimals), both through the token's <code>balanceOf</code> and straight from contract storage with <code>eth_getStorageAt</code>. The auditor's node read exactly the same, including the payment outside the audit.</p>
+<h3 id="own-ledger-read-only-login-the-auditor-reads-everything-and-writes-nothing">Own ledger, read-only login: the auditor reads everything and writes nothing</h3>
+<p>The company ran its ledger alone, with JSON-RPC login switched on. Besu's credentials file <a href="https://docs.besu-eth.org/public-networks/how-to/use-besu-api/authenticate">"defines user details and the JSON-RPC methods they can access"</a>, so the auditor's user got 12 read methods, such as <code>eth_getTransactionByHash</code>, <code>eth_getLogs</code> and <code>eth_call</code>, and nothing else. Without a login, or with a guessed password, the node answered HTTP 401. With the auditor's login it returned both payments, and <code>eth_getLogs</code> returned all 3 token transfers (the mint and both payments). Sending a transaction, adding a peer, adding a node to the allowlist and listing peers all returned HTTP 401 with <code>-40100 Unauthorized</code>. The permissions are per method, not per payment: there is no setting that shows the auditor one payment and hides the other.</p>
+<h3 id="own-ledger-auditors-node-a-copy-that-stays">Own ledger, auditor's node: a copy that stays</h3>
+<p>Two nodes joined the company's ledger after the payments, set up identically except that only the auditor's node was on the company's node allowlist. The auditor's node connected, had synced past both payments 2 seconds after its RPC came up, and read both. The competitor's node stayed at 0 peers and block 0. Then the company called <code>perm_removeNodesFromAllowlist</code> for the auditor's node: within 15 seconds the company's node had 0 peers, the auditor's node stopped at block 34 while the ledger went on to block 53, and a third payment of 300.00 had not reached it 20 seconds later. The two earlier payments were still readable on the auditor's own node.</p>
+<h3 id="withdrawing-the-login">Withdrawing the login</h3>
+<p>The company restarted its node with the auditor removed from the credentials file. A token the auditor had obtained 8.5 seconds before the restart, which had just worked, now returned HTTP 401, and a new login was refused. Besu tokens also <a href="https://docs.besu-eth.org/public-networks/how-to/use-besu-api/authenticate">"expire five minutes after generation"</a>, so an auditor working by login has to keep logging in, and that is where withdrawal takes effect. Unlike the node, the login leaves no copy behind except what the auditor saved while reading.</p>
+<h3 id="canton-the-auditor-sees-only-the-payments-it-is-named-on">Canton: the auditor sees only the payments it is named on</h3>
+<p>I ran a Canton 3.6.3 network with one synchronizer and four participant nodes, one each for the company, the auditor, a competitor and the suppliers, using the <code>Iou</code> contract that ships with Canton (<code>signatory payer</code>, <code>observer owner</code>, <code>observer viewers</code>). The company created both payments and listed the auditor as a viewer on the first one only. The auditor's node then held 1 contract, supplier 1's 1,250.00; the company's node held 2; the competitor's node held 0. When the auditor tried to transfer or archive that payment, Canton returned <code>DAML_AUTHORIZATION_ERROR</code> naming the party whose authority was missing. When the competitor submitted a command using the payment's contract id, its own node answered <code>CONTRACT_NOT_FOUND</code>: the payment never reached it. Canton's documentation describes this auditor-as-observer pattern: <a href="https://docs.canton.network/appdev/deep-dives/privacy-model">"The auditor sees the contract and its lifecycle but cannot act on it."</a></p>
+<h3 id="enygma-public-what-anyone-can-read">Enygma Public: what anyone can read</h3>
+<p>I read one fixed, already-public shielded USDr payment on the Rayls testnet (<a href="https://testnet-explorer.rayls.com/tx/0x5a84068136fbc126a59cea8b0dc008ccf95c05de78d906395c3ed1db2190f450?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">0x5a84…f450</a>, made by another tester on 24 November) with no account. It touches 4 addresses: the Enygma relayer, Multicall3 and two Enygma vaults. It emits 2 nullifiers, 4 commitments and 4 encrypted notes, and moves 0 tokens in the clear. Neither party nor the amount appears. I cannot open the auditor's side, because on the testnet Rayls is the auditor.</p>
+<h2 id="where-rayls-fits">Where Rayls fits</h2>
+<p>Rayls offers two of these patterns, for different situations.</p>
+<h3 id="rayls-sovereign-is-the-own-ledger-pattern-for-institutions">Rayls Sovereign is the "own ledger" pattern for institutions</h3>
+<p>Rayls Sovereign is <a href="https://docs.rayls.com/docs/a-warm-introduction-rayls-sovereign?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">"a sovereign EVM-compatible chain operated by a single institution"</a>, so payments that stay inside it are visible only to whoever the institution lets in, as in my login and node tests. Payments that cross to other institutions go through a Private Network Hub. For that traffic, the introduction says <a href="https://docs.rayls.com/docs/a-warm-introduction-rayls-sovereign?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">"A designated Private Network Auditor, usually a financial regulator, holds decryption keys that give it a view of Private Network Hub data without any ability to move value"</a>. The <a href="https://docs.rayls.com/docs/evm-privacy?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">privacy page</a> adds: "Assume the other members can see when you send and how often, but not what or to whom." The same page says the Private Network operator can read cross-chain activity, so it advises choosing the operator accordingly. Private transfers between institutions use Enygma Sovereign, the edition of Rayls' privacy protocol for institutions, which the docs describe <a href="https://docs.rayls.com/docs/a-warm-introduction-to-rayls-enygma?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">"as it runs in production today"</a>. It "is not available on the Rayls Public Chain", and its network operator and supervisor "can read every Enygma transfer and can freeze a token for a participant".</p>
+<h3 id="enygma-public-is-the-shielded-payment-with-an-auditor-key-pattern-on-a-public-chain">Enygma Public is the "shielded payment with an auditor key" pattern on a public chain</h3>
+<p>Enygma Public, the edition for the public chain, is a testnet pilot and a separate product from Enygma Sovereign. Rayls' own summary is <a href="https://docs.rayls.com/docs/enygma-public-who-sees-what?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">"Enygma Public shields payments from the public, not from the auditor"</a>. The auditor sees every shielded transaction, decrypted, and cannot spend, move or freeze funds. The scope is set per deployment: "One auditor per deployment. An auditor reads only its own deployment, for example its own country's." What stays public is worth knowing: registered accounts' addresses, public keys and usernames, and the address, token and amount of money entering or leaving the shielded pool. A competitor watching the chain can see money going into and out of the shielded pool, but not whom the company pays inside it.</p>
+<p>Neither product, as documented, picks the auditor's view payment by payment the way Canton's viewer list does. In exchange, Enygma Public works on a chain anyone can join, and Sovereign keeps in-house payments behind the institution's own firewalls.</p>
+<h2 id="other-options-i-did-not-run">Other options I did not run</h2>
+<p><a href="https://docs.zksync.io/zk-stack/prividium">ZKsync Prividium</a> is a private, permissioned chain run within the institution's own infrastructure or cloud. "Full RPC and explorer access remain restricted to chain operators and internal systems", and access goes through a proxy RPC where an operator can create roles such as Trader, Auditor or Admin, with access "controlled at the contract-function level, with optional restrictions based on function arguments". That is finer than Besu's per-method login. I took this from the documentation and did not test it.</p>
+<p>On Besu itself, the <a href="https://www.lfdecentralizedtrust.org/projects/paladin">Paladin</a> project adds privacy at the application layer. I did not test it either.</p>
+<h2 id="five-questions-to-ask-before-choosing">Five questions to ask before choosing</h2>
+<ol>
+<li>Does any competitor run a node on the ledger that stores our payments? If yes, an allowlist will not hide them.</li>
+<li>Is the auditor's access per method, per contract or per deployment? That decides whether it sees one payment or all of them.</li>
+<li>Does the auditor get a copy (a node) or a view (a login, a role, a key)? Only a view can be fully taken back.</li>
+<li>Can the auditor sign, send or change anything? Test it, as above, rather than trusting the role name.</li>
+<li>Who else can read? The operator of a Prividium chain, a Canton synchronizer (which sees <a href="https://docs.canton.network/appdev/deep-dives/privacy-model">"encrypted blobs, routing metadata (which validators to deliver to), and confirmation results"</a>), a Rayls Private Network operator, or an Enygma relayer each see something different.</li>
+</ol>
+<h2 id="run-it-yourself">Run it yourself</h2>
+<p>The whole experiment runs on GitHub Actions in about four minutes. Open <strong>Actions → auditor-access → Run workflow</strong>, pick a runner (x64 or ARM64) and a Besu version. It downloads Canton 3.6.3 from <a href="https://github.com/digital-asset/canton/releases/tag/v3.6.3">its GitHub release</a>, starts the Canton network, then starts seven Besu nodes in Docker with fresh keys, and commits the data file and logs back to this folder.</p>
+<div class="table wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Machine</th>
+<th>Besu</th>
+<th>Canton</th>
+<th>Actions run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-08 15:07:22 UTC</td>
+<td>x64</td>
+<td>26.11.3</td>
+<td>3.6.3</td>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/48089272086">48089272086</a></td>
+</tr>
+<tr>
+<td>2026-12-08 15:07:34 UTC</td>
+<td>ARM64</td>
+<td>26.11.3</td>
+<td>3.6.3</td>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/48089287299">48089287299</a></td>
+</tr>
+<tr>
+<td>2026-12-08 15:07:39 UTC</td>
+<td>x64</td>
+<td>26.10.2</td>
+<td>3.6.3</td>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/48089301615">48089301615</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>All three produced the same result table. The animation below is a rendering of the first run's log, not a screen capture.</p>
+<p><img width="1320" height="1506" loading="lazy" alt="The x64 run, line by line" src="../images/auditors-see-onchain-payments-competitors-do-not/run.gif" /></p>
+<p>Three earlier runs of the first version (48087379711, 48087400294, 48087417526) gave the same results for every test, but tested the login withdrawal less cleanly; their data files were not committed because of a bug in the commit step, fixed in commit 3c08f8b.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-auditor-access/gen_network.py"><code>gen_network.py</code></a></td>
+<td>Builds the two Besu chains, the logins (company: all methods; auditor: 12 read methods) and the two late nodes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-auditor-access/experiment.py"><code>experiment.py</code></a></td>
+<td>Runs T0 to T6 and writes <code>data/run-&lt;time&gt;.json</code> and <code>runs/&lt;time&gt;.log</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-auditor-access/canton/audit.canton"><code>canton/audit.canton</code></a>, <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-auditor-access/canton/topology.conf"><code>canton/topology.conf</code></a></td>
+<td>The Canton network and the viewer test</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-auditor-access/run.sh"><code>run.sh</code></a>, <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-auditor-access/docker-compose.yml"><code>docker-compose.yml</code></a></td>
+<td>Start everything, collect node logs into <code>runs/&lt;time&gt;-nodes/</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-auditor-access/contracts/DepositToken.vy"><code>contracts/DepositToken.vy</code></a></td>
+<td>The 39-line Vyper token (2 decimals) used on Besu</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-auditor-access/images/make_images.py"><code>images/make_images.py</code></a>, <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-auditor-access/images/make_gif.py"><code>images/make_gif.py</code></a></td>
+<td>Draw the images from the data files and the animation from a run log</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="limits">Limits</h2>
+<p>These are test networks on CI machines, not production deployments. Each run made one set of payments per setup. The Canton network ran in one process on one machine; each participant node keeps its own store, but I did not test separation across physical hosts. Besu stands in for "an EVM ledger with a login"; other clients have their own access controls. I did not run Prividium or Rayls Sovereign, and I could not open the Enygma auditor view. Statements about them come from their documentation. The withdrawal tests show what happens on the company's side, not what an auditor might have saved while it had access.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Besu, <a href="https://docs.besu-eth.org/public-networks/how-to/use-besu-api/authenticate">Authenticate and authorize JSON-RPC</a> and <a href="https://docs.besu-eth.org/private-networks/concepts/permissioning">Permissioning</a>, read 8 Dec 2026, rechecked 11 Dec</li>
+<li>Canton, <a href="https://docs.canton.network/appdev/deep-dives/privacy-model">Privacy model</a> and <a href="https://docs.canton.network/appdev/modules/m7-compliance">Compliance</a>, read 8 Dec 2026, rechecked 11 Dec; <a href="https://github.com/digital-asset/canton/releases/tag/v3.6.3">Canton 3.6.3 release</a> (20 Oct 2026), whose <code>daml/CantonExamples/Iou.daml</code> defines the contract used</li>
+<li>ZKsync, <a href="https://docs.zksync.io/zk-stack/prividium">Prividium</a>, read 8 Dec 2026, rechecked 11 Dec</li>
+<li>LF Decentralized Trust, <a href="https://www.lfdecentralizedtrust.org/projects/paladin">Paladin</a></li>
+<li>Rayls, <a href="https://docs.rayls.com/docs/enygma-public-who-sees-what?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">Enygma Public: who sees what</a>, <a href="https://docs.rayls.com/docs/a-warm-introduction-rayls-sovereign?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">Rayls Sovereign introduction</a>, <a href="https://docs.rayls.com/docs/evm-privacy?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">Privacy in a Private Network</a>, <a href="https://docs.rayls.com/docs/a-warm-introduction-to-rayls-enygma?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">Enygma Sovereign</a>, read 8 Dec 2026, rechecked 11 Dec</li>
+<li>Rayls testnet explorer, <a href="https://testnet-explorer.rayls.com/tx/0x5a84068136fbc126a59cea8b0dc008ccf95c05de78d906395c3ed1db2190f450?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">the shielded payment used in T0</a></li>
+<li>My earlier tests: <a href="../what-is-a-private-evm-blockchain/">a private EVM, shared chain vs a ledger per bank</a> (3 Dec 2026) and <a href="https://github.com/hansonhan0520-lang/rayls-verify/tree/main/2026-11-private-payments">Enygma Public's auditor keys</a> (26 Nov 2026)</li>
+</ul>
+</article>
+</main>
+<footer><p>Independent work by hansonhan, a community contributor in The Rail, Rayls&#x27; contributor program, which rewards articles like these. This is not an official Rayls website. Not investment advice.</p></footer>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canton vs Ethereum for banks: which is better?</title>
+<meta name="description" content="Canton fits confidential trades between banks; Ethereum fits tokens meant for public markets. One bond-for-cash trade run on both, plus live finality readings.">
+<meta name="author" content="hansonhan">
+<link rel="canonical" href="https://hansonhan0520-lang.github.io/rayls-verify/canton-vs-ethereum-for-banks/">
+<link rel="alternate" hreflang="en" href="https://hansonhan0520-lang.github.io/rayls-verify/canton-vs-ethereum-for-banks/">
+<link rel="alternate" hreflang="zh-CN" href="https://hansonhan0520-lang.github.io/rayls-verify/zh/canton-vs-ethereum-for-banks/">
+<link rel="alternate" hreflang="x-default" href="https://hansonhan0520-lang.github.io/rayls-verify/canton-vs-ethereum-for-banks/">
+<meta property="og:title" content="Canton vs Ethereum for banks: which is better?">
+<meta property="og:description" content="Canton fits confidential trades between banks; Ethereum fits tokens meant for public markets. One bond-for-cash trade run on both, plus live finality readings.">
+<meta property="og:url" content="https://hansonhan0520-lang.github.io/rayls-verify/canton-vs-ethereum-for-banks/">
+<meta property="og:site_name" content="rayls-verify by hansonhan">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-17">
+<meta property="og:image" content="https://hansonhan0520-lang.github.io/rayls-verify/images/canton-vs-ethereum-for-banks/cover-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/hansonhan0520-lang/rayls-verify/main/2026-12-canton-vs-ethereum/README.md">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Canton vs Ethereum for banks: which is better?", "description": "Canton fits confidential trades between banks; Ethereum fits tokens meant for public markets. One bond-for-cash trade run on both, plus live finality readings.", "inLanguage": "en", "datePublished": "2026-12-17", "author": {"@type": "Person", "name": "hansonhan", "url": "https://github.com/hansonhan0520-lang"}, "image": "https://hansonhan0520-lang.github.io/rayls-verify/images/canton-vs-ethereum-for-banks/cover-en.png", "mainEntityOfPage": "https://hansonhan0520-lang.github.io/rayls-verify/canton-vs-ethereum-for-banks/", "isBasedOn": "https://github.com/hansonhan0520-lang/rayls-verify/tree/main/2026-12-canton-vs-ethereum"}</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../">rayls-verify</a><a href="../zh/canton-vs-ethereum-for-banks/" lang="zh-CN" hreflang="zh-CN">中文</a></header>
+<main>
+<article>
+<h1>Canton vs Ethereum for banks: which is better?</h1>
+<p class="meta">By hansonhan. Published <time datetime="2026-12-17">17 December 2026</time>, tested 15 December 2026.<br><a href="https://github.com/hansonhan0520-lang/rayls-verify/tree/main/2026-12-canton-vs-ethereum">Code and data</a> · <a href="https://www.binance.com/zh-CN/square/post/399885180137329">Binance Square</a> · <a href="https://x.com/hanson0520/status/2133578755327348789">Short version on X</a></p>
+<p>For trades between banks that must stay confidential, Canton is the better fit: when I ran the same bond-for-cash trade on both on 15 December 2026, another bank on the Canton network received nothing and each issuer saw only its own leg, while on Ethereum any node could read both legs and even the buyer's failed first attempt. Ethereum is the better fit when a bank wants its token to reach public markets, and some banks use both: Société Générale's SG-FORGE issued its EURCV stablecoin on Ethereum in April 2023 and is bringing it to Canton for repo and collateral between institutions, announced in May 2026.</p>
+<p><img width="3200" height="1280" alt="One DvP trade on Canton and on Ethereum: who sees it, and when it is final" src="../images/canton-vs-ethereum-for-banks/cover-en.png" /></p>
+<p>Both platforms settled both legs or neither. The other difference a bank will feel is finality: over 25 minutes of live reads on 15 December, Ethereum mainnet's finalized block trailed the newest block by 12.6 to 19.0 minutes, while Canton's documentation says <a href="https://docs.canton.network/appdev/modules/m2-network-architecture">"Finality is deterministic after confirmation"</a>.</p>
+<h2 id="which-one-fits-which-need">Which one fits which need</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>What the bank needs</th>
+<th>Better fit</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trade with other institutions without showing the trade to the rest of the network</td>
+<td>Canton</td>
+<td>In my test another bank's node got 0 transactions. Canton's docs: <a href="https://docs.canton.network/appdev/modules/m2-canton-for-ethereum-devs">"Canton default: Everything private. Visibility requires explicit declaration."</a></td>
+</tr>
+<tr>
+<td>Issue a token that any wallet, exchange or DeFi app can hold</td>
+<td>Ethereum</td>
+<td>That is the route EURCV took in 2023 (<a href="https://cointelegraph.com/news/societe-generale-launches-euro-pegged-stablecoin-on-ethereum">Cointelegraph, 20 Apr 2023</a>)</td>
+</tr>
+<tr>
+<td>Settlement that is final once confirmed, without a 15-minute wait</td>
+<td>Canton, or an EVM chain with deterministic finality</td>
+<td>Ethereum takes <a href="https://ethereum.org/en/roadmap/single-slot-finality/">"about 15 minutes"</a> (ethereum.org); 12.6 to 19.0 minutes in my 25-minute reading</td>
+</tr>
+<tr>
+<td>Reuse Solidity contracts, EVM tools and EVM developers</td>
+<td>Ethereum, or a permissioned EVM network</td>
+<td>Canton contracts are written in Daml, a different language</td>
+</tr>
+<tr>
+<td>Both legs settle, or neither</td>
+<td>Either</td>
+<td>Both passed in my test</td>
+</tr>
+</tbody>
+</table></div>
+<p>Big market infrastructure already mixes the two models. DTCC launched its Tokenization Service on 28 October 2026, and its press release says <a href="https://www.tradeweb.com/newsroom/media-center/in-the-news/dtcc-tokenization-service-goes-live-marking-major-milestone-in-the-adoption-of-digital-assets/">"The service is currently integrated with the Canton Network and DTCC's private Besu network, with additional blockchain networks to be added in 2027."</a> Besu is an Ethereum client, so in that case the EVM side runs as a private network, not on public Ethereum.</p>
+<p>A private Besu network is not the only way to keep EVM tools without public visibility. <a href="https://docs.zksync.io/zk-stack/prividium">ZKsync Prividium</a> is a private, permissioned chain that an institution runs in its own infrastructure or cloud, where "Full RPC and explorer access remain restricted to chain operators and internal systems." Rayls is another EVM route, covered below. I did not test Prividium here; I tested two private-EVM setups earlier (<a href="../what-is-a-private-evm-blockchain/">private EVM</a>, <a href="../auditors-see-onchain-payments-competitors-do-not/">auditor access</a>).</p>
+<h2 id="what-i-tested">What I tested</h2>
+<p>I ran one delivery-versus-payment (DvP) trade, 100.00 units of a bond for 98,500.00 in cash, on both platforms. Five institutions take part: a seller, a buyer, a registrar that issues the bond, a cash bank that issues the cash token, and another bank that is on the network but not in the trade. The buyer first tries to pay 98,000.00, which must fail, then pays 98,500.00.</p>
+<p>On Canton 3.6.3 (the open-source release), each institution runs its own participant node on one synchronizer, and the trade uses the <code>Iou</code> and <code>Swap</code> contract templates that ship with Canton. On Ethereum, a geth dev chain runs one small ERC-20 token per asset and a DvP contract that moves both tokens in one transaction (<a href="https://github.com/hansonhan0520-lang/rayls-verify/tree/main/2026-12-canton-vs-ethereum/contracts">Vyper source</a>). Then I asked each Canton node, and any Ethereum RPC reader, what it could see.</p>
+<p>I ran it three times on GitHub Actions: on x64 and ARM64 machines, with geth 1.16.3 and 1.17.1. All three gave the same table.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Check (15 Dec 2026, 3 runs)</th>
+<th>Canton 3.6.3</th>
+<th>Ethereum (geth dev chain)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Another bank on the network sees the trade</td>
+<td>No. Its node received 0 transactions and holds 0 contracts</td>
+<td>Yes. Any node reads both token transfers and the offer terms</td>
+</tr>
+<tr>
+<td>The cash bank sees the bond leg</td>
+<td>No. Its view of the trade is the USD transfer only</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>The registrar sees the cash leg</td>
+<td>No. Its view is the BOND transfer only</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Others see the failed attempt</td>
+<td>No. It was rejected on the buyer's own node (<code>DAML_FAILURE</code>); not even the seller's node received it</td>
+<td>Yes. A failed transaction from the buyer, with the function it called</td>
+</tr>
+<tr>
+<td>Both legs settle, or neither</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><img width="2160" height="2700" loading="lazy" alt="Who sees one DvP trade: Canton vs Ethereum" src="../images/canton-vs-ethereum-for-banks/matrix-en.png" /></p>
+<p>On Canton, the seller's and buyer's nodes received the full transaction: the accepted swap, both transfers, the new bond owned by the buyer and the new cash owned by the seller. The registrar's node received the same transaction ID but only the bond transfer, and the cash bank's node only the cash transfer. The fifth bank's node received nothing at all. Holdings after the failed attempt were unchanged on both platforms.</p>
+<p>One step Canton needed that Ethereum did not: before the trade, the seller had to share the bond with the buyer (the <code>Share</code> choice on the <code>Iou</code>). In my first try without it, the buyer's node could not see the bond and the trade failed with <code>CONTRACT_NOT_FOUND</code>. That is the "explicit declaration" from Canton's docs in practice. On Ethereum, everything is readable by default.</p>
+<h3 id="the-same-visibility-on-ethereum-mainnet-with-a-real-bank-token">The same visibility on Ethereum mainnet, with a real bank token</h3>
+<p>The DvP ran on a dev chain, so I also checked a live bank token on Ethereum mainnet: SG-FORGE's EURCV, which SG-FORGE moved to contract <code>0x5F7827FDeb7c20b443265Fc2F40845B715385Ff2</code> in October 2023 (<a href="https://www.sgforge.com/?p=2685">SG-FORGE</a>). With free public RPC endpoints and no account, I read every EURCV <code>Transfer</code> event of 14 December 2026 (00:00 to 24:00 UTC, blocks 26,624,787 to 26,631,966). There were 676 events in 360 transactions: 650 transfers between holders, 12 mints and 14 burns. The 650 transfers involved 176 addresses and moved 17,630,987.28 EURCV, and every one of them shows the sender, the receiver and the amount. The script reports only these totals and writes out no address (<a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-canton-vs-ethereum/eurcv_mainnet.py"><code>eurcv_mainnet.py</code></a>, <a href="https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/49688867304">run 49688867304</a>, <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-canton-vs-ethereum/data/eurcv-mainnet-2026-12-14_2026-12-15.json">data</a>). Any public ERC-20 works this way; it is what a bank accepts when it issues on Ethereum.</p>
+<p><img width="1320" height="1564" loading="lazy" alt="A rendering of two run logs, one DvP run and the 25-minute finality reading (real output, shortened; not a screen capture)" src="../images/canton-vs-ethereum-for-banks/run.gif" /></p>
+<h3 id="finality-read-live">Finality, read live</h3>
+<p>Inside the three runs I read the newest and the finalized block 8 times each, but the runs started together, so those 24 reads cover the same two minutes (15:32 to 15:34 UTC) and the same finalized Ethereum block. That window is too short: Ethereum finalizes once per epoch (32 slots, 6.4 minutes), so the gap rises and falls. I therefore ran a separate 25-minute reading the same day, 101 reads every 15 seconds from 17:45 to 18:10 UTC (<a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-canton-vs-ethereum/finality.py"><code>finality.py</code></a>, <a href="https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/49606278196">run 49606278196</a>, <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-canton-vs-ethereum/data/finality-2026-12-15T174514Z-x86_64.json">data</a>).</p>
+<p>On Ethereum mainnet the finalized block trailed the newest by 63 to 95 blocks, which is 756 to 1,140 seconds (12.6 to 19.0 minutes, median 15.8). The finalized block moved forward 4 times, by 31 or 32 blocks each time, about every 6.5 minutes. That matches ethereum.org, <a href="https://ethereum.org/en/roadmap/single-slot-finality/">"It takes about 15 minutes for an Ethereum block to finalize"</a>, and my October check of 12.6 to 19.2 minutes (<a href="https://github.com/hansonhan0520-lang/enygma-bench">harness</a>). I did not time Canton finality on the public Global Synchronizer; the docs line is quoted above.</p>
+<h2 id="where-rayls-fits">Where Rayls fits</h2>
+<p><a href="https://www.rayls.com/?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">Rayls</a> takes the EVM route to the same goal. Rayls Sovereign is <a href="https://docs.rayls.com/docs/a-warm-introduction-rayls-sovereign?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">"a sovereign EVM-compatible chain operated by a single institution"</a>, so a bank's own activity stays on its own ledger, much like a Canton participant node that stores only its own parties' contracts. Private transfers between institutions use Enygma Sovereign, which the docs describe <a href="https://docs.rayls.com/docs/a-warm-introduction-to-rayls-enygma?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">"as it runs in production today"</a>. It "is not available on the Rayls Public Chain", and its network operator and supervisor "can read every Enygma transfer and can freeze a token for a participant". The <a href="https://docs.rayls.com/docs/evm-privacy?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">privacy page</a> says what other members learn: "Assume the other members can see when you send and how often, but not what or to whom."</p>
+<p>On the public side, the Rayls Public Chain is an EVM chain. In all 101 reads of the 25-minute reading, its finalized block was the newest block, and it was a new block each time. Enygma Public is a testnet pilot of shielded payments for the Rayls Public Chain, and Rayls' summary is <a href="https://docs.rayls.com/docs/enygma-public-who-sees-what?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">"Enygma Public shields payments from the public, not from the auditor"</a>.</p>
+<p>So against Canton, Rayls keeps Solidity and EVM tools, and on its public chain the newest block was already final in my reads, while Canton gives each issuer its own leg of one atomic trade out of the box. I did not run a DvP on Rayls, so this test does not show what a Rayls registrar would see of the cash leg; for that, check docs.rayls.com.</p>
+<h2 id="what-canton-costs-you">What Canton costs you</h2>
+<p>Canton's privacy has its own trust points. Its docs say <a href="https://docs.canton.network/appdev/modules/m2-privacy-differences">"Your hosting validator sees all your party's data"</a> and compare that choice to picking a bank or custodian. The synchronizer that orders transactions sees, in the docs' words, <a href="https://docs.canton.network/appdev/deep-dives/privacy-model">"encrypted blobs, routing metadata (which validators to deliver to), and confirmation results"</a>. Contracts are written in Daml, and there is no global RPC to read the whole ledger, which is the point but also means a new toolchain. Ethereum's costs are the mirror image: state is public, and on mainnet a pending transaction <a href="https://docs.canton.network/overview/understand/the-problem">"enters the mempool (visible to everyone)"</a> before it is included.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>These are test networks on CI machines, not bank deployments. All five Canton nodes ran in one process with a private synchronizer (one sequencer, one mediator), not the Global Synchronizer. Each node keeps its own store, but I did not test separation across physical hosts, and I did not inspect what the synchronizer stored.</li>
+<li>The DvP ran on an Ethereum dev chain, not mainnet. The EURCV check shows the same visibility for a live bank token on mainnet, and finality was read from mainnet, in one 25-minute window on one day plus my October check.</li>
+<li>One trade, one pair of templates, three runs on one day. My DvP contract is a minimal test contract, not audited. Token standards used by banks (for example allowlisted tokens) can limit who may hold a token, but the transfers they emit are still public on Ethereum.</li>
+<li>Privacy options on the EVM side, such as a private Besu network, Prividium or Rayls, change the Ethereum column; I did not run them in this test.</li>
+</ul>
+<h2 id="run-it-yourself">Run it yourself</h2>
+<p>The folder holds everything: <a href="https://github.com/hansonhan0520-lang/rayls-verify/tree/main/2026-12-canton-vs-ethereum/canton"><code>canton/</code></a> (topology and the trade script), <a href="https://github.com/hansonhan0520-lang/rayls-verify/tree/main/2026-12-canton-vs-ethereum/contracts"><code>contracts/</code></a> (Vyper tokens and DvP, with compiled output), <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-canton-vs-ethereum/eth_dvp.py"><code>eth_dvp.py</code></a>, <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-canton-vs-ethereum/experiment.py"><code>experiment.py</code></a>, <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-canton-vs-ethereum/run.sh"><code>run.sh</code></a>, and the workflow <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/.github/workflows/canton-vs-ethereum.yml"><code>canton-vs-ethereum.yml</code></a>. The longer finality reading and the mainnet EURCV check have their own scripts and workflows: <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-canton-vs-ethereum/finality.py"><code>finality.py</code></a> with <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/.github/workflows/canton-vs-ethereum-finality.yml"><code>canton-vs-ethereum-finality.yml</code></a>, and <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-canton-vs-ethereum/eurcv_mainnet.py"><code>eurcv_mainnet.py</code></a> with <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/.github/workflows/canton-vs-ethereum-mainnet.yml"><code>canton-vs-ethereum-mainnet.yml</code></a>. Both use the Python standard library only. It needs Java 21, Python 3.12 with <code>web3</code> and <code>vyper</code>, the Canton open-source release and a geth binary.</p>
+<pre><code>CANTON_HOME=/path/to/canton-open-source-3.6.3 GETH=/path/to/geth ./run.sh
+</code></pre>
+<p>Each run writes <code>data/run-&lt;time&gt;-&lt;machine&gt;.json</code> and <code>runs/&lt;time&gt;-&lt;machine&gt;.log</code>, plus the raw Canton and geth logs. The runs behind this article:</p>
+<div class="table wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Machine</th>
+<th>geth / what</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/49576605949">49576605949</a></td>
+<td>x64</td>
+<td>1.16.3</td>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-canton-vs-ethereum/data/run-2026-12-15T153146Z-x86_64.json">run-2026-12-15T153146Z-x86_64.json</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/49576589481">49576589481</a></td>
+<td>ARM64</td>
+<td>1.17.1</td>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-canton-vs-ethereum/data/run-2026-12-15T153152Z-aarch64.json">run-2026-12-15T153152Z-aarch64.json</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/49576643116">49576643116</a></td>
+<td>x64</td>
+<td>1.17.1</td>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-canton-vs-ethereum/data/run-2026-12-15T153215Z-x86_64.json">run-2026-12-15T153215Z-x86_64.json</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/49606278196">49606278196</a></td>
+<td>x64</td>
+<td>25-minute finality reading</td>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-canton-vs-ethereum/data/finality-2026-12-15T174514Z-x86_64.json">finality-2026-12-15T174514Z-x86_64.json</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/49688867304">49688867304</a></td>
+<td>x64</td>
+<td>EURCV on mainnet, 14 Dec</td>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-canton-vs-ethereum/data/eurcv-mainnet-2026-12-14_2026-12-15.json">eurcv-mainnet-2026-12-14_2026-12-15.json</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The images are drawn from those files by <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-canton-vs-ethereum/images/make_images.py"><code>images/make_images.py</code></a>, which stops if the runs disagree. The run uses no keys and no accounts outside the test chains; the only outside reads are public RPC calls for finality.</p>
+<h2 id="sources">Sources</h2>
+<p>Read on 15 December 2026; the SG-FORGE EURCV page, the Canton privacy-model deep dive and the Prividium page on 16 December.</p>
+<ul>
+<li>Canton docs: <a href="https://docs.canton.network/appdev/modules/m2-canton-for-ethereum-devs">Canton for blockchain developers</a>, <a href="https://docs.canton.network/appdev/modules/m2-network-architecture">network architecture</a>, <a href="https://docs.canton.network/appdev/modules/m2-privacy-differences">privacy differences</a>, <a href="https://docs.canton.network/overview/learn/privacy-model">privacy model</a>, <a href="https://docs.canton.network/appdev/deep-dives/privacy-model">privacy model deep dive</a>, <a href="https://docs.canton.network/overview/understand/the-problem">the problem</a></li>
+<li>Canton 3.6.3 open-source release: <a href="https://github.com/digital-asset/canton/releases/tag/v3.6.3">github.com/digital-asset/canton</a></li>
+<li>ethereum.org, <a href="https://ethereum.org/en/roadmap/single-slot-finality/">Single slot finality</a></li>
+<li>DTCC press release, 28 Oct 2026, <a href="https://www.tradeweb.com/newsroom/media-center/in-the-news/dtcc-tokenization-service-goes-live-marking-major-milestone-in-the-adoption-of-digital-assets/">via Tradeweb</a></li>
+<li>SG-FORGE, <a href="https://www.sgforge.com/sg-tokenized-finance-and-bring-coinvertible-to-canton/">CoinVertible to Canton</a> (13 May 2026), <a href="https://www.sgforge.com/?p=2685">EURCV contract address</a>; Cointelegraph, <a href="https://cointelegraph.com/news/societe-generale-launches-euro-pegged-stablecoin-on-ethereum">EURCV on Ethereum</a> (20 Apr 2023)</li>
+<li>ZKsync, <a href="https://docs.zksync.io/zk-stack/prividium">Prividium</a></li>
+<li>Rayls docs: <a href="https://docs.rayls.com/docs/a-warm-introduction-rayls-sovereign?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">Rayls Sovereign</a>, <a href="https://docs.rayls.com/docs/a-warm-introduction-to-rayls-enygma?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">Enygma Sovereign</a>, <a href="https://docs.rayls.com/docs/evm-privacy?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">Privacy in a Private Network</a>, <a href="https://docs.rayls.com/docs/enygma-public-who-sees-what?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">Enygma Public: who sees what</a></li>
+<li>My earlier tests: <a href="../what-is-a-private-evm-blockchain/">private EVM</a> (3 Dec 2026), <a href="../auditors-see-onchain-payments-competitors-do-not/">auditor access</a> (8 Dec 2026), <a href="https://github.com/hansonhan0520-lang/enygma-bench">Ethereum and Rayls finality</a> (Oct 2026)</li>
+</ul>
+</article>
+</main>
+<footer><p>Independent work by hansonhan, a community contributor in The Rail, Rayls&#x27; contributor program, which rewards articles like these. This is not an official Rayls website. Not investment advice.</p></footer>
+</body>
+</html>

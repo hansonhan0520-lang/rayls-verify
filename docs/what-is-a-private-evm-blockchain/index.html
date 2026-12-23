@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is a private EVM blockchain, and who offers one?</title>
+<meta name="description" content="A private EVM blockchain is an Ethereum-compatible ledger where only approved organisations run nodes, send and read. Besu, Avalanche, Prividium and Rayls compared.">
+<meta name="author" content="hansonhan">
+<link rel="canonical" href="https://hansonhan0520-lang.github.io/rayls-verify/what-is-a-private-evm-blockchain/">
+<link rel="alternate" hreflang="en" href="https://hansonhan0520-lang.github.io/rayls-verify/what-is-a-private-evm-blockchain/">
+<link rel="alternate" hreflang="zh-CN" href="https://hansonhan0520-lang.github.io/rayls-verify/zh/what-is-a-private-evm-blockchain/">
+<link rel="alternate" hreflang="x-default" href="https://hansonhan0520-lang.github.io/rayls-verify/what-is-a-private-evm-blockchain/">
+<meta property="og:title" content="What is a private EVM blockchain, and who offers one?">
+<meta property="og:description" content="A private EVM blockchain is an Ethereum-compatible ledger where only approved organisations run nodes, send and read. Besu, Avalanche, Prividium and Rayls compared.">
+<meta property="og:url" content="https://hansonhan0520-lang.github.io/rayls-verify/what-is-a-private-evm-blockchain/">
+<meta property="og:site_name" content="rayls-verify by hansonhan">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<meta property="og:image" content="https://hansonhan0520-lang.github.io/rayls-verify/images/what-is-a-private-evm-blockchain/cover-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/hansonhan0520-lang/rayls-verify/main/2026-12-private-evm/README.md">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "What is a private EVM blockchain, and who offers one?", "description": "A private EVM blockchain is an Ethereum-compatible ledger where only approved organisations run nodes, send and read. Besu, Avalanche, Prividium and Rayls compared.", "inLanguage": "en", "datePublished": "2026-12-03", "author": {"@type": "Person", "name": "hansonhan", "url": "https://github.com/hansonhan0520-lang"}, "image": "https://hansonhan0520-lang.github.io/rayls-verify/images/what-is-a-private-evm-blockchain/cover-en.png", "mainEntityOfPage": "https://hansonhan0520-lang.github.io/rayls-verify/what-is-a-private-evm-blockchain/", "isBasedOn": "https://github.com/hansonhan0520-lang/rayls-verify/tree/main/2026-12-private-evm"}</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../">rayls-verify</a><a href="../zh/what-is-a-private-evm-blockchain/" lang="zh-CN" hreflang="zh-CN">中文</a></header>
+<main>
+<article>
+<h1>What is a private EVM blockchain, and who offers one?</h1>
+<p class="meta">By hansonhan. Published <time datetime="2026-12-03">3 December 2026</time>, tested 3 December 2026.<br><a href="https://github.com/hansonhan0520-lang/rayls-verify/tree/main/2026-12-private-evm">Code and data</a> · <a href="https://www.binance.com/zh-CN/square/post/394796709084775">Binance Square</a> · <a href="https://x.com/Hanson0520/status/2128367860657631391">Short version on X</a></p>
+<p>A private EVM blockchain is an Ethereum-compatible ledger where only approved organisations can run nodes, send transactions and read data, so Solidity contracts and standard tools work but the public sees nothing. Hyperledger Besu, Avalanche L1s, ZKsync Prividium and Rayls Sovereign all offer one, and they differ on a question most comparisons skip: whether the other members of the network can read your payments.</p>
+<p><em>Written 3 December 2026 by hansonhan. The test below ran on a throwaway network with test keys and no real money. Nothing here is investment advice.</em></p>
+<p><img width="3200" height="1280" alt="What is a private EVM, and who offers one?" src="../images/what-is-a-private-evm-blockchain/cover-en.png" /></p>
+<h2 id="two-kinds-of-private">Two kinds of "private"</h2>
+<p>"Private" can mean two different things, and a bank needs to know which one it is buying.</p>
+<ul>
+<li><strong>Private from outsiders.</strong> Only allowlisted nodes can join and only allowlisted accounts can send transactions. The public internet sees nothing.</li>
+<li><strong>Private from the other members.</strong> Bank B cannot read bank A's payments even though both are on the same network.</li>
+</ul>
+<p>A shared permissioned chain gives the first. Every validator has to execute every transaction to agree on the next block, so on one shared ledger each member's node holds every member's data. The second needs a different design: separate ledgers, or a privacy layer on top.</p>
+<h2 id="who-offers-a-private-evm">Who offers a private EVM</h2>
+<div class="table wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>Offering</th>
+<th>How it is private</th>
+<th>Can other members read your transactions?</th>
+<th>Status (3 Dec 2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://docs.besu-eth.org/private-networks/concepts/permissioning">Hyperledger Besu</a> (open source, LF Decentralized Trust)</td>
+<td>Node and account allowlists on a permissioned chain</td>
+<td>Yes on a shared chain, measured below. Built-in private transactions (Tessera) were removed in <a href="https://github.com/besu-eth/besu/releases/tag/25.6.0">release 25.6.0</a>; app-layer privacy now comes from <a href="https://www.lfdecentralizedtrust.org/projects/paladin">Paladin</a></td>
+<td>Live; docs updated 23 Nov 2026</td>
+</tr>
+<tr>
+<td><a href="https://build.avax.network/docs/avalanche-l1s/evm-configuration/permissions">Avalanche L1</a> (Ava Labs)</td>
+<td>Transaction AllowList and Deployer AllowList decide who can send and who can deploy</td>
+<td>The allowlists control who can act; the permissions docs do not describe hiding data from validators</td>
+<td>Live</td>
+</tr>
+<tr>
+<td><a href="https://docs.zksync.io/zk-stack/prividium">ZKsync Prividium</a> (Matter Labs)</td>
+<td>Runs inside the institution's own infrastructure; a proxy RPC checks each user's role</td>
+<td>"Full RPC and explorer access remain restricted to chain operators and internal systems"; other users see what their role allows. "Only the state roots and zero-knowledge proofs are posted to Ethereum"</td>
+<td>Live; bank deployments are vendor-reported</td>
+</tr>
+<tr>
+<td><a href="https://docs.rayls.com/docs/a-warm-introduction-rayls-sovereign?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">Rayls Sovereign</a></td>
+<td>"A sovereign EVM-compatible chain operated by a single institution", behind its own firewalls</td>
+<td>Not inside your own ledger, since each institution has its own. Cross-institution messages are encrypted: peers see metadata, the network operator can read them (details below)</td>
+<td>Live; moved to the Axyl consensus in July 2026, phased so institutions kept running</td>
+</tr>
+<tr>
+<td>GoQuorum (Consensys)</td>
+<td>Permissioned Ethereum client</td>
+<td>n/a</td>
+<td>"No longer actively maintained"; <a href="https://www.kaleido.io/blockchain-blog/migrating-from-quorum-to-hyperledger-besu">Kaleido</a> recommends moving to Besu (Jan 2024)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Canton Network often appears in the same lists, but its contracts are written in Daml, <a href="https://docs.canton.network/appdev/modules/m2-canton-for-ethereum-devs">"Canton's smart contract language"</a>, not Solidity on the EVM, so it is outside this question.</p>
+<h2 id="what-i-tested-who-can-read-one-125000-payment">What I tested: who can read one 1,250.00 payment</h2>
+<p>I built the two designs side by side with Hyperledger Besu and asked the same question of each: after bank A pays its client 1,250.00 in a tokenized deposit, what can everyone else read with ordinary JSON-RPC calls on their own node?</p>
+<p><strong>Setup.</strong> Eight Besu nodes in Docker on a GitHub Actions runner, with new keys and accounts generated on every run (<a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-private-evm/gen_network.py"><code>gen_network.py</code></a>):</p>
+<ul>
+<li><strong>One shared chain</strong> (chain 7001): four QBFT validators run by bank A, bank B, bank C and an operator, with a node allowlist and an account allowlist.</li>
+<li><strong>A ledger per bank</strong> (chains 7101 and 7102): bank A and bank B each run their own one-validator chain. Bank A's RPC needs a login.</li>
+<li><strong>Two late nodes</strong> that join the shared chain after the payment, with the same genesis file and the same settings. The only difference is that the members' node allowlist includes the observer and not the outsider. That is the controlled variable.</li>
+<li><strong>A public-chain control</strong>: one fixed, already-public transfer on the Rayls testnet, <a href="https://testnet-explorer.rayls.com/tx/0x74ea2ef5269beb130229d087b91a2f517815e2b0dd97d0bcf3901da377d12338?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">an unshield of 0.01 USDr</a>, read with no account and no login.</li>
+</ul>
+<p>The token is a 39-line Vyper contract with two decimals (<a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-private-evm/contracts/DepositToken.vy"><code>contracts/DepositToken.vy</code></a>), so 1,250.00 is stored as 125000. The workflow recompiles it and checks it matches the committed artifact before every run.</p>
+<p><strong>Runs.</strong> Three runs of the full test on 3 December 2026, all with identical results:</p>
+<div class="table wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Machine</th>
+<th>Besu</th>
+<th>Log</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-private-evm/data/run-2026-12-03T052733Z-x86_64.json"><code>run-2026-12-03T052733Z-x86_64</code></a></td>
+<td>x64</td>
+<td>26.11.3</td>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/47042623191">Actions run</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-private-evm/data/run-2026-12-03T0523Z.json"><code>run-2026-12-03T0523Z</code></a></td>
+<td>ARM64</td>
+<td>26.11.3</td>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/47042200791">Actions run</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-private-evm/data/run-2026-12-03T0524Z.json"><code>run-2026-12-03T0524Z</code></a></td>
+<td>x64</td>
+<td>26.10.2</td>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/47042212250">Actions run</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Four earlier runs the same day, before I added the late joiner, match these on every other row: <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-private-evm/data/run-2026-12-03T0345Z.json"><code>0345Z</code></a>, <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-private-evm/data/run-2026-12-03T0348Z.json"><code>0348Z</code></a>, <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-private-evm/data/run-2026-12-03T0351Z.json"><code>0351Z</code></a> and <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-private-evm/data/run-2026-12-03T0516Z.json"><code>0516Z</code></a>, the last one started by hand from the Actions page.</p>
+<p><img width="2160" height="2700" loading="lazy" alt="Who can read bank A's payment?" src="../images/what-is-a-private-evm-blockchain/matrix-en.png" /></p>
+<div class="table wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>Observer</th>
+<th>Setup</th>
+<th>Payment exists</th>
+<th>Sender</th>
+<th>Recipient</th>
+<th>Amount</th>
+<th>Client's balance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anyone</td>
+<td>Rayls public testnet (control)</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>not checked</td>
+</tr>
+<tr>
+<td>Outsider node, not allowlisted</td>
+<td>One shared chain</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Late joiner on the allowlist</td>
+<td>One shared chain</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Bank B's own node</td>
+<td>One shared chain</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Bank C's own node</td>
+<td>One shared chain</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Operator's node</td>
+<td>One shared chain</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Bank B's own node</td>
+<td>A ledger per bank</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Bank A, logged in</td>
+<td>A ledger per bank</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="what-each-test-showed">What each test showed</h3>
+<p><strong>On one shared chain, every member reads everything.</strong> Bank B, bank C and the operator each found the payment on their own node with <code>eth_getTransactionByHash</code>, decoded the sender, recipient and 125000 from the transaction input and the <code>Transfer</code> event, and read the client's balance of 125000 with <code>balanceOf</code>. They also read the same 125000 straight from contract storage with <code>eth_getStorageAt</code>, without the token's ABI. All four nodes reported the same block hash for the payment's block in every run: one ledger, held in full by every member.</p>
+<p><strong>The node allowlist decides who gets in, and getting in means getting the history.</strong> Both late nodes started after the payment. After 45 seconds the outsider had 0 peers, was still at block 0 and could not find the payment, and none of the four members listed it as a peer. The observer, set up the same way but on the allowlist, had 4 peers, had caught up to the chain's head (block 33 to 35 depending on the run) and read the whole payment from block 6 or 7, which was mined before it existed. Since allowlist membership is the only setting that differs between the two, it is what kept the outsider out, and admission came with the full past ledger. A funded account that is not on the account allowlist was refused by bank A's node and by bank B's node with error -32007, "Sender account not authorized to send transactions"; an allowlisted account sending the same kind of transaction through bank C's node was accepted, so the refusal comes from the allowlist and not from a broken transaction.</p>
+<p><strong>A ledger per bank keeps bank B out.</strong> On the separate-ledger setup bank A made the same payment. Bank B's node returned <code>null</code> for the transaction hash and 0 bytes of code at the token's address. Calling bank A's RPC without a login returned HTTP 401. Bank B's node accepted an <code>admin_addPeer</code> request for bank A's node, but neither node had a peer 20 seconds later. Two things stand in the way: bank A's node allowlists only itself, and the two ledgers have different genesis files. This test does not separate the two. Bank A, logged in, read the payment and the balance in full.</p>
+<p>One detail that looks odd but is expected: the token has the same address on the shared chain and on bank A's ledger within a run, because the same deployer account deployed it with the same nonce. They are different contracts on different chains.</p>
+<p><img width="1320" height="1477" loading="lazy" alt="The run, as the workflow printed it" src="../images/what-is-a-private-evm-blockchain/run.gif" /></p>
+<h2 id="what-this-means-when-choosing-one">What this means when choosing one</h2>
+<p>A shared permissioned EVM is private from the public, not from its members, and that includes members admitted later, who receive the full history. That is fine when members are meant to see each other's activity, such as one group's subsidiaries or a market where full transparency between participants is the rule. It is a problem when competing banks share the ledger. Besu's own documentation is direct about this: "Local permissioning affects your node but not the rest of the network", and if one member decides not to follow the rules, the other nodes "cannot prevent the bad actor from allowing access to the chain".</p>
+<p>Separate ledgers keep data with its owner, but two banks still need to settle with each other. Each offering answers that differently:</p>
+<ul>
+<li><strong>Besu</strong> leaves it to the application layer, with Paladin as the open-source project for that.</li>
+<li><strong>ZKsync Prividium</strong> keeps data with the operator, controls reading by role, and posts proofs to Ethereum.</li>
+<li><strong>Rayls</strong> pairs a Sovereign ledger per institution with a shared Private Network Hub. The ledger "holds plaintext balances, counterparties and contract state"; what leaves is "an encrypted payload accompanied by a Merkle proof" (<a href="https://docs.rayls.com/docs/rayls-sovereign-architecture?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">architecture</a>).</li>
+</ul>
+<p>Rayls's <a href="https://docs.rayls.com/docs/evm-privacy?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">privacy page</a> states the trade-offs itself:</p>
+<ul>
+<li>Anyone who can read the Hub, including other participants, sees metadata such as which participant submitted each batch and when, but not the content, the receiver or, for Enygma transfers, the amounts. Mints and burns are public on the Hub.</li>
+<li>Each participant's view key is encrypted to the Private Network operator when it registers, so the operator can read cross-Hub messages, Enygma transfers and DvP terms. It "doesn't see activity inside a participant's chain that never crosses the Hub". A view key can only read: "it can't sign or spend".</li>
+<li>For Enygma transfers between institutions, the receiver is hidden among up to six participants; the sender is not hidden.</li>
+<li>A designated Private Network Auditor, usually a financial regulator, can view Hub data through decryption keys but cannot move value (<a href="https://docs.rayls.com/docs/a-warm-introduction-rayls-sovereign?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">introduction</a>). Cross-institution activity is shielded from the public, not from the auditor.</li>
+</ul>
+<p>So on Rayls the answer to "can other members read my payments?" is no for activity inside your own ledger, and partly for cross-institution transfers: peers see metadata, and the operator, usually a central bank, a clearing house or the parent of a banking group (<a href="https://docs.rayls.com/docs/enygma-privacy-and-auditing?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan">who sees what</a>), can read the contents. My separate-ledger test reproduces the first half of that design, one ledger per bank, with Besu rather than Rayls's own software. The Hub and Enygma were not part of the test.</p>
+<h2 id="five-questions-to-ask-before-choosing-a-private-evm">Five questions to ask before choosing a private EVM</h2>
+<ol>
+<li><strong>Does every member's node hold my transactions, and does a new member get my history?</strong> Ask a peer to look up one of your transaction hashes on its own node. On a shared chain it will find it, and so will any node admitted later.</li>
+<li><strong>Is access enforced by the network or by each node's settings?</strong> Local allowlists bind only the node that sets them.</li>
+<li><strong>Who holds view or decryption keys, and can they move money?</strong> Look for keys that can read but not sign.</li>
+<li><strong>What leaves my ledger when I settle with another institution?</strong> Content, metadata, proofs, or nothing.</li>
+<li><strong>Can I reproduce the vendor's privacy claim myself?</strong> The test in this folder took about three minutes per run on GitHub Actions.</li>
+</ol>
+<h2 id="run-it-yourself">Run it yourself</h2>
+<ul>
+<li><strong>On GitHub:</strong> Actions → <code>private-evm</code> → Run workflow. Pick a Besu version and an x64 or ARM64 runner. The data and logs are committed back to this folder.</li>
+<li><strong>On your own machine</strong> (Docker and Python 3.12): <code>pip install web3==7.16.0 vyper==0.4.3</code>, then <code>MODE=docker ./run.sh</code>.</li>
+</ul>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-private-evm/gen_network.py"><code>gen_network.py</code></a></td>
+<td>Makes the three chains, new keys, allowlists and the login for bank A's ledger</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-private-evm/run.sh"><code>run.sh</code></a>, <a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-private-evm/docker-compose.yml"><code>docker-compose.yml</code></a></td>
+<td>Start the eight nodes, run the test, keep the last 200 lines of each node's log</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/blob/main/2026-12-private-evm/experiment.py"><code>experiment.py</code></a></td>
+<td>Tests T0 to T4 (T2 includes the late joiner); every cell of the result table comes from values saved per run in <code>data/</code> (JSON-RPC answers, and the explorer API for the public control)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/tree/main/2026-12-private-evm/contracts"><code>contracts/</code></a></td>
+<td>The token source, its build script and the compiled artifact</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hansonhan0520-lang/rayls-verify/tree/main/2026-12-private-evm/data"><code>data/</code></a>, <a href="https://github.com/hansonhan0520-lang/rayls-verify/tree/main/2026-12-private-evm/runs"><code>runs/</code></a></td>
+<td>One JSON file and one log per run, plus node logs</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>A test network on a CI runner, not a production deployment. It shows what the protocol makes visible; real networks add their own access controls, monitoring and contracts.</li>
+<li>Besu stands in for a shared permissioned EVM. Avalanche L1s and Prividium were not run.</li>
+<li>I did not run Rayls Sovereign. Statements about Rayls come from its documentation, linked above.</li>
+<li>The first four runs did not include the late joiner; I added it as a positive control for the outsider test.</li>
+<li>Each run used one payment on one token. The result is a property of how a shared ledger works, so I would expect the same for other transaction types, but I tested only this one.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Rayls docs, A warm introduction to Rayls Sovereign: https://docs.rayls.com/docs/a-warm-introduction-rayls-sovereign?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan</li>
+<li>Rayls docs, Rayls Sovereign architecture and components: https://docs.rayls.com/docs/rayls-sovereign-architecture?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan</li>
+<li>Rayls docs, Privacy in a Private Network: https://docs.rayls.com/docs/evm-privacy?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan</li>
+<li>Rayls docs, Who sees what: privacy and oversight (Enygma Sovereign): https://docs.rayls.com/docs/enygma-privacy-and-auditing?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan</li>
+<li>Rayls testnet explorer, control transaction: https://testnet-explorer.rayls.com/tx/0x74ea2ef5269beb130229d087b91a2f517815e2b0dd97d0bcf3901da377d12338?utm_source=github&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=hansonhan</li>
+<li>Besu docs, Permissioning (updated 23 Nov 2026): https://docs.besu-eth.org/private-networks/concepts/permissioning</li>
+<li>Besu release 25.6.0, "Remove Tessera Privacy feature #8369": https://github.com/besu-eth/besu/releases/tag/25.6.0</li>
+<li>LF Decentralized Trust, Sunsetting Tessera and Simplifying Besu (24 Sep 2024): https://www.lfdecentralizedtrust.org/blog/sunsetting-tessera-and-simplifying-hyperledger-besu</li>
+<li>LF Decentralized Trust, Paladin: https://www.lfdecentralizedtrust.org/projects/paladin</li>
+<li>Avalanche docs, permissions for EVM L1s: https://build.avax.network/docs/avalanche-l1s/evm-configuration/permissions</li>
+<li>ZKsync docs, Prividium: https://docs.zksync.io/zk-stack/prividium</li>
+<li>Kaleido, Migrating from Quorum to Hyperledger Besu (31 Jan 2024): https://www.kaleido.io/blockchain-blog/migrating-from-quorum-to-hyperledger-besu</li>
+<li>Canton docs, Canton for Ethereum developers: https://docs.canton.network/appdev/modules/m2-canton-for-ethereum-devs</li>
+<li>Test code, data and logs: this folder</li>
+</ul>
+</article>
+</main>
+<footer><p>Independent work by hansonhan, a community contributor in The Rail, Rayls&#x27; contributor program, which rewards articles like these. This is not an official Rayls website. Not investment advice.</p></footer>
+</body>
+</html>
