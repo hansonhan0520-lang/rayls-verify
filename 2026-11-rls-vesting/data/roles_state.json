@@ -1,5 +1,5 @@
 {
- "run_utc": "2026-12-23 06:32 UTC",
+ "run_utc": "2026-12-23 14:20 UTC",
  "rayls_role_holders": {
   "DEFAULT_ADMIN": [
    "0x0e301beef8daad28f8e38d9fce09112b78fe3161",
@@ -92,15 +92,15 @@
   }
  },
  "eth_locked_in_adapter": {
-  "publicnode": "1,607,745,088.918236",
-  "tenderly": "1,607,745,088.918236"
+  "publicnode": "1,607,843,192.209390",
+  "tenderly": "1,607,843,192.209390"
  },
  "eth_rls_total_supply": {
   "publicnode": "9,919,119,410.114719",
   "tenderly": "9,919,119,410.114719"
  },
  "eth_rls_implementation_slot": "0x0000000000000000000000000000000000000000",
- "rayls_rls_supply": "1,405,051,205.940254",
+ "rayls_rls_supply": "1,405,149,309.231408",
  "bsc_rls_supply": "202,693,721.629231",
  "hub_locked_minus_rayls_and_bsc": "161.348751",
  "eth_role_holders_among_rayls_holders": {
