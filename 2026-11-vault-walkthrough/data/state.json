@@ -1,7 +1,7 @@
 {
- "run_utc": "2026-12-24 22:54:22 UTC",
- "block": 17141691,
- "block_time": "2026-12-24 22:53:33 UTC",
+ "run_utc": "2026-12-25 03:07:21 UTC",
+ "block": 17153463,
+ "block_time": "2026-12-25 03:06:14 UTC",
  "vault": {
   "name": "Rayls Token One 02",
   "symbol": "RLSTKONE02",
@@ -33,7 +33,7 @@
   "idle_on_chain": 5.0,
   "deployed_reported": 259150.12673717013,
   "reported_at": "2026-12-24 12:11:08 UTC",
-  "report_age_hours": 10.71,
+  "report_age_hours": 14.92,
   "max_report_age_hours": 24.0,
   "max_report_change_bps": 1000,
   "paused": false
