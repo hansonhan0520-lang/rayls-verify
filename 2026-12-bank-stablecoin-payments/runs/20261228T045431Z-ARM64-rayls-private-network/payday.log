@@ -1,0 +1,306 @@
+🔨 Running forge build...
+
+⏱️  Compilation Timing Summary:
+   1. Forge build:           0.19s (no changes)
+   2. Artifact conversion:   skipped (cached)
+   3. TypeChain generation:  skipped (cached)
+   ────────────────────────────────────
+   Total:                    0.21s
+
+Deploying ProductionEnygmaToken token on D...
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/[?25hToken Deployed At Address 0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057
+Stored TOKEN_BANKUSD_ADDRESS=0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057 in /parfin/rayls-privacy-contracts/.env
+Next step — register the token:
+npx hardhat tokens:register --pn D --token-address 0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057
+🔨 Running forge build...
+
+⏱️  Compilation Timing Summary:
+   1. Forge build:           0.18s (no changes)
+   2. Artifact conversion:   skipped (cached)
+   3. TypeChain generation:  skipped (cached)
+   ────────────────────────────────────
+   Total:                    0.19s
+
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|[?25h i [04:38:46] ✅ Token successfully registered on TokenRegistry!
+ i [04:38:46] 📄 Transaction Hash: 0xde9df7ed44f4ee612e96b5245df83b21189b6634d86dbd73d6597a07163fa48e
+ i [04:38:46] 🏪 Private Address: 0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057
+ i [04:38:46] 📛 Token Name: BANKUSD
+ i [04:38:46] 🔤 Token Symbol: BANKUSD
+ i [04:38:46] 📊 Token Standard: enygma (4)
+ i [04:38:46] ✅ Token Exists: true
+🔨 Running forge build...
+
+⏱️  Compilation Timing Summary:
+   1. Forge build:           0.18s (no changes)
+   2. Artifact conversion:   skipped (cached)
+   3. TypeChain generation:  skipped (cached)
+   ────────────────────────────────────
+   Total:                    0.19s
+
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|[?25h i [04:38:51] ✅ Token status successfully updated!
+ i [04:38:51] 📄 Transaction Hash: 0x7c03929690752e7484cbb642698e6d83ef017b68b55e94e8ac325400aac85b00
+ i [04:38:51] 🏪 Token Address: 0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057
+ i [04:38:51] 📛 Token Name: BANKUSD (BANKUSD)
+ i [04:38:51] ⏰ Updated: 2026-12-28T04:38:43.000Z
+ i [04:38:51] 
+ i [04:38:51] 🚀 Token is now AUTHORIZED on the Privacy Node.
+ i [04:38:51] ℹ️  Nothing is cross-chain yet — no hub or public-chain action is triggered automatically.
+ i [04:38:51] 📋 Next, depending on the use case (the two paths are independent — pick either or both):
+ i [04:38:51]    • Private cross-chain (PN <-> PNH): `submitTokenToHub`, then the PNH operator approves via `tokens:approve-hub`.
+ i [04:38:51]      $ npx hardhat submitTokenToHub --pn D --token-address 0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057
+ i [04:38:51]    • Public-chain bridging: `submitTokenToPublicChain`, then the relayer deploys on the public chain.
+ i [04:38:51]      $ npx hardhat submitTokenToPublicChain --pn D --token-address 0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057
+🔨 Running forge build...
+
+⏱️  Compilation Timing Summary:
+   1. Forge build:           0.19s (no changes)
+   2. Artifact conversion:   skipped (cached)
+   3. TypeChain generation:  skipped (cached)
+   ────────────────────────────────────
+   Total:                    0.20s
+
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|[?25h i [04:38:55] ✅ Token submitted to the Private Hub!
+ i [04:38:55] 📄 Transaction Hash: 0xdd0dd20adb6b31330a52ab9ca4725643c00c089efb888ae9ea08bcb96710d7ed
+ i [04:38:55] 🏪 Private Address: 0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057
+ i [04:38:55] 📛 Token Name: BANKUSD (BANKUSD)
+ i [04:38:55] 📊 hubStatus is now WAITING_APPROVAL (1)
+ i [04:38:55] 
+ i [04:38:55] 📋 Next steps (hub path):
+ i [04:38:55] 
+ i [04:38:55] 1) Once the relayer has registered the token on the Private Hub, fetch its resourceId from the hub:
+ i [04:38:55]      npx hardhat tokens:check-resource-id --symbol BANKUSD
+ i [04:38:55]    Add the printed TOKEN_BANKUSD_RESOURCE_ID=0x... line to your .env.
+ i [04:38:55] 
+ i [04:38:55] 2) The PNH operator approves the token on the Private Hub:
+ i [04:38:55]      npx hardhat tokens:approve-hub --symbol BANKUSD
+ i [04:38:55] 
+ i [04:38:55] Once approved, the PNH callback sets hubStatus = AUTHORIZED (2) and private cross-chain operations are enabled.
+✅ The token with resourceId 0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563 got approved!
+STEP {"s":28,"step":"BANKUSD in service","issuingChain":"D","resourceId":"0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563"}
+STEP {"s":32,"step":"bank D issued the stablecoin","amount":"40000000.00"}
+Setting up signer...
+Fetching token...
+Transaction details:
+  pnorigin: D
+  destinations: [ '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266' ]
+  amounts: [ 10000000000000000000000000n ]
+  chainIds: [ 12345 ]
+  callables: [ [] ]
+Checking balance...
+Signer address: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Signer balance: 40000000.0
+Sending transaction...
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|Transaction successful!
+Hash: 0xf777ad6f7801b291cb644e7534af91147f4abe5d5eacef6c27d0bab297e58052
+[?25hSTEP {"s":139,"step":"opening balance of bank A paid in","from":"D","to":"A","amount":"10000000.00","attempts":1,"secondsToArrive":7}
+Setting up signer...
+Fetching token...
+Transaction details:
+  pnorigin: D
+  destinations: [ '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266' ]
+  amounts: [ 8000000000000000000000000n ]
+  chainIds: [ 12346 ]
+  callables: [ [] ]
+Checking balance...
+Signer address: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Signer balance: 30000000.0
+Sending transaction...
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|Transaction successful!
+Hash: 0x5ad4b18b9f3a45ee257132df1d1d4ad31fde1e3b323a01a83c88d3c1b46292a3
+[?25hSTEP {"s":190,"step":"opening balance of bank B paid in","from":"D","to":"B","amount":"8000000.00","attempts":1,"secondsToArrive":10}
+Setting up signer...
+Fetching token...
+Transaction details:
+  pnorigin: D
+  destinations: [ '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266' ]
+  amounts: [ 6000000000000000000000000n ]
+  chainIds: [ 12347 ]
+  callables: [ [] ]
+Checking balance...
+Signer address: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Signer balance: 22000000.0
+Sending transaction...
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|Transaction successful!
+Hash: 0xa5e04dc61d54e434c3c02a5db0762823213decbf385c9576ac6bc19e5233835e
+[?25hSTEP {"s":240,"step":"opening balance of bank C paid in","from":"D","to":"C","amount":"6000000.00","attempts":1,"secondsToArrive":10}
+Setting up signer...
+Fetching token...
+Transaction details:
+  pnorigin: A
+  destinations: [ '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266' ]
+  amounts: [ 4250310250000000000000000n ]
+  chainIds: [ 12346 ]
+  callables: [ [] ]
+Checking balance...
+Signer address: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Signer balance: 10000000.0
+Sending transaction...
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|Transaction successful!
+Hash: 0xf97fca4805dc4466fc5ebac3bebe9a41d3e78bfd0e62d8110e0ea158f00b0772
+[?25hSTEP {"s":290,"step":"payment 1","from":"A","to":"B","amount":"4250310.25","attempts":1,"secondsToArrive":10}
+Setting up signer...
+Fetching token...
+Transaction details:
+  pnorigin: C
+  destinations: [ '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266' ]
+  amounts: [ 1180450100000000000000000n ]
+  chainIds: [ 12348 ]
+  callables: [ [] ]
+Checking balance...
+Signer address: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Signer balance: 6000000.0
+Sending transaction...
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|Transaction successful!
+Hash: 0xaecf35708b90157dccae5ac688804a9a4336a9f94d8819e112fde5105f5c69e5
+[?25hSTEP {"s":340,"step":"payment 2","from":"C","to":"D","amount":"1180450.10","attempts":1,"secondsToArrive":10}
+Setting up signer...
+Fetching token...
+Transaction details:
+  pnorigin: B
+  destinations: [ '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266' ]
+  amounts: [ 2905120750000000000000000n ]
+  chainIds: [ 12347 ]
+  callables: [ [] ]
+Checking balance...
+Signer address: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Signer balance: 12250310.25
+Sending transaction...
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|Transaction successful!
+Hash: 0x0c691cdd28f04c2fa7523e6676c6ae3d74fab8a6a8e156a04cb96b4e515493cc
+[?25hSTEP {"s":391,"step":"payment 3","from":"B","to":"C","amount":"2905120.75","attempts":1,"secondsToArrive":10}
+Setting up signer...
+Fetching token...
+Transaction details:
+  pnorigin: D
+  destinations: [ '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266' ]
+  amounts: [ 3640200400000000000000000n ]
+  chainIds: [ 12345 ]
+  callables: [ [] ]
+Checking balance...
+Signer address: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Signer balance: 17180450.1
+Sending transaction...
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|Transaction successful!
+Hash: 0xe3ae0e6d4cfe5894c7e23e0d85313a5323d596c353e4ca9232f4df4752aa0337
+[?25hSTEP {"s":441,"step":"payment 4","from":"D","to":"A","amount":"3640200.40","attempts":1,"secondsToArrive":10}
+Setting up signer...
+Fetching token...
+Transaction details:
+  pnorigin: A
+  destinations: [ '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266' ]
+  amounts: [ 975330550000000000000000n ]
+  chainIds: [ 12347 ]
+  callables: [ [] ]
+Checking balance...
+Signer address: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Signer balance: 9389890.15
+Sending transaction...
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|Transaction successful!
+Hash: 0x861baf3044fa4ef0b477a5df1763e8665c5629c5d2099498c7e1355d9b30fd1a
+[?25hSTEP {"s":492,"step":"payment 5","from":"A","to":"C","amount":"975330.55","attempts":1,"secondsToArrive":10}
+Setting up signer...
+Fetching token...
+Transaction details:
+  pnorigin: B
+  destinations: [ '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266' ]
+  amounts: [ 1520615300000000000000000n ]
+  chainIds: [ 12348 ]
+  callables: [ [] ]
+Checking balance...
+Signer address: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Signer balance: 9345189.5
+Sending transaction...
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|Transaction successful!
+Hash: 0x4caa60fd13bee522113ed9e037371fbd318a7a4eba76be65b2b5b3c73973ddb0
+[?25hSTEP {"s":542,"step":"payment 6","from":"B","to":"D","amount":"1520615.30","attempts":1,"secondsToArrive":10}
+Setting up signer...
+Fetching token...
+Transaction details:
+  pnorigin: C
+  destinations: [ '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266' ]
+  amounts: [ 2310740650000000000000000n ]
+  chainIds: [ 12345 ]
+  callables: [ [] ]
+Checking balance...
+Signer address: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Signer balance: 8700001.2
+Sending transaction...
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|Transaction successful!
+Hash: 0x8dd715ca5dab51a4b872687f0348688d2d8dd7eb37ecbdc9792817de070a21ea
+[?25hSTEP {"s":592,"step":"payment 7","from":"C","to":"A","amount":"2310740.65","attempts":1,"secondsToArrive":10}
+Setting up signer...
+Fetching token...
+Transaction details:
+  pnorigin: D
+  destinations: [ '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266' ]
+  amounts: [ 4815905200000000000000000n ]
+  chainIds: [ 12346 ]
+  callables: [ [] ]
+Checking balance...
+Signer address: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Signer balance: 15060865.0
+Sending transaction...
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|Transaction successful!
+Hash: 0xbbbec95e071ee751b0e7fe3ed157dadb09ccf9bc4ca8b24506d23b1055de3066
+[?25hSTEP {"s":643,"step":"payment 8","from":"D","to":"B","amount":"4815905.20","attempts":1,"secondsToArrive":10}
+Setting up signer...
+Fetching token...
+Transaction details:
+  pnorigin: A
+  destinations: [ '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266' ]
+  amounts: [ 3120860350000000000000000n ]
+  chainIds: [ 12348 ]
+  callables: [ [] ]
+Checking balance...
+Signer address: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Signer balance: 10725300.25
+Sending transaction...
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|Transaction successful!
+Hash: 0x0804db848af8ef3803a8a43a09ee8516193e41b73d5350968f6d03235595eb99
+[?25hSTEP {"s":690,"step":"payment 9","from":"A","to":"D","amount":"3120860.35","attempts":1,"secondsToArrive":7}
+Setting up signer...
+Fetching token...
+Transaction details:
+  pnorigin: C
+  destinations: [ '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266' ]
+  amounts: [ 865245900000000000000000n ]
+  chainIds: [ 12346 ]
+  callables: [ [] ]
+Checking balance...
+Signer address: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Signer balance: 6389260.55
+Sending transaction...
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|Transaction successful!
+Hash: 0xa1d8250f43cfdef6f205202d0597e583fc4420fbbb00dfd60a0baef1139bba15
+[?25hSTEP {"s":740,"step":"payment 10","from":"C","to":"B","amount":"865245.90","attempts":1,"secondsToArrive":10}
+Setting up signer...
+Fetching token...
+Transaction details:
+  pnorigin: D
+  destinations: [ '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266' ]
+  amounts: [ 2060575450000000000000000n ]
+  chainIds: [ 12347 ]
+  callables: [ [] ]
+Checking balance...
+Signer address: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Signer balance: 13365820.15
+Sending transaction...
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|Transaction successful!
+Hash: 0x985e0458451ab34bb84ac7e212039a877b3f281a6966a3960ac4f24d9991289c
+[?25hSTEP {"s":788,"step":"payment 11","from":"D","to":"C","amount":"2060575.45","attempts":1,"secondsToArrive":7}
+Setting up signer...
+Fetching token...
+Transaction details:
+  pnorigin: B
+  destinations: [ '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266' ]
+  amounts: [ 1745980700000000000000000n ]
+  chainIds: [ 12345 ]
+  callables: [ [] ]
+Checking balance...
+Signer address: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Signer balance: 13505725.3
+Sending transaction...
+[?25l-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|Transaction successful!
+Hash: 0x87112c39f62d7383a3666778fd47c7aaf508bb07ed60f5a8308d69a68d5f047f
+[?25hSTEP {"s":838,"step":"payment 12","from":"B","to":"A","amount":"1745980.70","attempts":1,"secondsToArrive":10}
+STEP {"s":868,"step":"done","A":"9350420.6","B":"11759744.6","C":"7584590.1","D":"11305244.7"}
