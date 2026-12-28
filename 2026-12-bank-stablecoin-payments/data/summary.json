@@ -1,0 +1,170 @@
+{
+ "payments": 12,
+ "gross": 29391335.6,
+ "net": 5344334.7,
+ "prefunding_one_by_one": 11361226.35,
+ "besu": {
+  "own_payments_found": "24 of 24",
+  "outside_payments_read": {
+   "A": [
+    2,
+    3,
+    6,
+    8,
+    10,
+    11
+   ],
+   "B": [
+    2,
+    4,
+    5,
+    7,
+    9,
+    11
+   ],
+   "C": [
+    1,
+    4,
+    6,
+    8,
+    9,
+    12
+   ],
+   "D": [
+    1,
+    3,
+    5,
+    7,
+    10,
+    12
+   ]
+  },
+  "by_banks_that_do_not_issue": "18 of 18",
+  "by_the_issuing_bank": "6 of 6"
+ },
+ "canton": {
+  "own_payments_found": "24 of 24",
+  "outside_payments_read": {
+   "A": [],
+   "B": [],
+   "C": [],
+   "D": [
+    1,
+    3,
+    5,
+    7,
+    10,
+    12
+   ]
+  },
+  "by_banks_that_do_not_issue": "0 of 18",
+  "by_the_issuing_bank": "6 of 6"
+ },
+ "runs_besu_canton": [
+  {
+   "run": "https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/52220624895",
+   "machine": "x86_64",
+   "besu": "v26.12.1",
+   "canton": "Canton: 3.6.3"
+  },
+  {
+   "run": "https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/52221212459",
+   "machine": "aarch64",
+   "besu": "v26.12.1",
+   "canton": "Canton: 3.6.3"
+  },
+  {
+   "run": "https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/52221215820",
+   "machine": "x86_64",
+   "besu": "v26.11.3",
+   "canton": "Canton: 3.6.3"
+  }
+ ],
+ "rayls_private_network": [
+  {
+   "folder": "20261228T041738Z-ARM64-rayls-private-network",
+   "hub_transactions": 552,
+   "hub_logs": 10013,
+   "private_transfers_by_member": {
+    "D": 14,
+    "A": 6,
+    "C": 6,
+    "B": 6
+   },
+   "attempts": 12,
+   "seconds_to_arrive": [
+    7,
+    10
+   ],
+   "score": {
+    "own_payments_found": "24 of 24",
+    "outside_payments_read": {
+     "A": [],
+     "B": [],
+     "C": [],
+     "D": []
+    },
+    "by_banks_that_do_not_issue": "0 of 18",
+    "by_the_issuing_bank": "0 of 6",
+    "closing_balances_of_others_found": 0
+   }
+  }
+ ],
+ "finality_sessions": [
+  {
+   "start": "2026-12-28T035800",
+   "minutes": 25.0,
+   "run": "https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/52220626830"
+  }
+ ],
+ "finality": {
+  "Ethereum": {
+   "readings": 101,
+   "newest_was_final": 0,
+   "seconds_min": 768,
+   "seconds_median": 948,
+   "seconds_max": 1140,
+   "blocks_max": 95
+  },
+  "Base": {
+   "readings": 101,
+   "newest_was_final": 0,
+   "seconds_min": 847,
+   "seconds_median": 1049,
+   "seconds_max": 1244,
+   "blocks_max": 6218
+  },
+  "Arc": {
+   "readings": 101,
+   "newest_was_final": 97,
+   "seconds_min": 0,
+   "seconds_median": 0,
+   "seconds_max": 1,
+   "blocks_max": 2
+  },
+  "Tempo": {
+   "readings": 101,
+   "newest_was_final": 101,
+   "seconds_min": 0,
+   "seconds_median": 0,
+   "seconds_max": 0,
+   "blocks_max": 0
+  },
+  "Rayls Public Chain": {
+   "readings": 101,
+   "newest_was_final": 101,
+   "seconds_min": 0,
+   "seconds_median": 0,
+   "seconds_max": 0,
+   "blocks_max": 0
+  },
+  "Solana": {
+   "readings": 101,
+   "newest_was_final": 0,
+   "seconds_min": 0.22,
+   "seconds_median": 0.22,
+   "seconds_max": 0.43,
+   "blocks_max": 2
+  }
+ }
+}

@@ -32,7 +32,8 @@ missing() { local i=0; for p in A B C D; do local own=$((12345 + i)); i=$((i + 1
   for q in 12345 12346 12347 12348; do [ "$q" = "$own" ] || docker exec "$PG" psql -U governance -d "cts$p" -At -c 'select distinct chain_id from plaintext_shared_secrets' 2>/dev/null | grep -qx "$q" || echo -n "$p-$q "; done; done; }
 ready() { for i in $(seq 1 "$1"); do [ -z "$(missing)" ] && return 0; sleep 10; done; return 1; }
 for t in 1 2 3; do ready 18 && break; echo "key agreements missing: $(missing), restarting the relayers"; docker restart $(docker ps -q --filter name=stack-relayer-) > /dev/null; done
-echo "key agreements missing: [$(missing)]"; docker exec "$PG" psql -U governance -d ctsC -At -c 'select chain_id, initial_block from plaintext_shared_secrets order by 1,2' | xargs
+echo "key agreements missing: [$(missing)]"; [ -z "$(missing)" ] || { echo "stopped: without every pairwise key the payments cannot all be made; start again"; exit 1; }
+docker exec "$PG" psql -U governance -d ctsC -At -c 'select chain_id, initial_block from plaintext_shared_secrets order by 1,2' | xargs
 sleep 30
 docker ps --format '{{.Names}}\t{{.Image}}\t{{.Status}}' | sort | tee "$OUT/containers.txt"
 docker images --digests --format '{{.Repository}}:{{.Tag}} {{.Digest}}' | sort > "$OUT/images.txt"
