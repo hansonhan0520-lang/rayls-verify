@@ -1,0 +1,283 @@
+{
+ "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+ "steps": [
+  {
+   "s": 25,
+   "step": "BANKUSD in service",
+   "issuingChain": "D",
+   "resourceId": "0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563"
+  },
+  {
+   "s": 29,
+   "step": "bank D issued the stablecoin",
+   "amount": "40000000.00"
+  },
+  {
+   "s": 140,
+   "step": "opening balance of bank A paid in",
+   "from": "D",
+   "to": "A",
+   "amount": "10000000.00",
+   "attempts": 1,
+   "secondsToArrive": 10
+  },
+  {
+   "s": 187,
+   "step": "opening balance of bank B paid in",
+   "from": "D",
+   "to": "B",
+   "amount": "8000000.00",
+   "attempts": 1,
+   "secondsToArrive": 7
+  },
+  {
+   "s": 234,
+   "step": "opening balance of bank C paid in",
+   "from": "D",
+   "to": "C",
+   "amount": "6000000.00",
+   "attempts": 1,
+   "secondsToArrive": 7
+  },
+  {
+   "s": 285,
+   "step": "payment 1",
+   "from": "A",
+   "to": "B",
+   "amount": "4250310.25",
+   "attempts": 1,
+   "secondsToArrive": 10
+  },
+  {
+   "s": 335,
+   "step": "payment 2",
+   "from": "C",
+   "to": "D",
+   "amount": "1180450.10",
+   "attempts": 1,
+   "secondsToArrive": 10
+  },
+  {
+   "s": 385,
+   "step": "payment 3",
+   "from": "B",
+   "to": "C",
+   "amount": "2905120.75",
+   "attempts": 1,
+   "secondsToArrive": 10
+  },
+  {
+   "s": 433,
+   "step": "payment 4",
+   "from": "D",
+   "to": "A",
+   "amount": "3640200.40",
+   "attempts": 1,
+   "secondsToArrive": 7
+  },
+  {
+   "s": 483,
+   "step": "payment 5",
+   "from": "A",
+   "to": "C",
+   "amount": "975330.55",
+   "attempts": 1,
+   "secondsToArrive": 10
+  },
+  {
+   "s": 533,
+   "step": "payment 6",
+   "from": "B",
+   "to": "D",
+   "amount": "1520615.30",
+   "attempts": 1,
+   "secondsToArrive": 10
+  },
+  {
+   "s": 584,
+   "step": "payment 7",
+   "from": "C",
+   "to": "A",
+   "amount": "2310740.65",
+   "attempts": 1,
+   "secondsToArrive": 10
+  },
+  {
+   "s": 634,
+   "step": "payment 8",
+   "from": "D",
+   "to": "B",
+   "amount": "4815905.20",
+   "attempts": 1,
+   "secondsToArrive": 10
+  },
+  {
+   "s": 684,
+   "step": "payment 9",
+   "from": "A",
+   "to": "D",
+   "amount": "3120860.35",
+   "attempts": 1,
+   "secondsToArrive": 10
+  },
+  {
+   "s": 735,
+   "step": "payment 10",
+   "from": "C",
+   "to": "B",
+   "amount": "865245.90",
+   "attempts": 1,
+   "secondsToArrive": 10
+  },
+  {
+   "s": 782,
+   "step": "payment 11",
+   "from": "D",
+   "to": "C",
+   "amount": "2060575.45",
+   "attempts": 1,
+   "secondsToArrive": 7
+  },
+  {
+   "s": 829,
+   "step": "payment 12",
+   "from": "B",
+   "to": "A",
+   "amount": "1745980.70",
+   "attempts": 1,
+   "secondsToArrive": 7
+  },
+  {
+   "s": 860,
+   "step": "done",
+   "A": "9350420.6",
+   "B": "11759744.6",
+   "C": "7584590.1",
+   "D": "11305244.7"
+  }
+ ],
+ "opening": [
+  {
+   "from": "D",
+   "to": "A",
+   "amount": "10000000.00",
+   "attempts": 1,
+   "secondsToArrive": 10
+  },
+  {
+   "from": "D",
+   "to": "B",
+   "amount": "8000000.00",
+   "attempts": 1,
+   "secondsToArrive": 7
+  },
+  {
+   "from": "D",
+   "to": "C",
+   "amount": "6000000.00",
+   "attempts": 1,
+   "secondsToArrive": 7
+  }
+ ],
+ "payments": [
+  {
+   "from": "A",
+   "to": "B",
+   "amount": "4250310.25",
+   "attempts": 1,
+   "secondsToArrive": 10
+  },
+  {
+   "from": "C",
+   "to": "D",
+   "amount": "1180450.10",
+   "attempts": 1,
+   "secondsToArrive": 10
+  },
+  {
+   "from": "B",
+   "to": "C",
+   "amount": "2905120.75",
+   "attempts": 1,
+   "secondsToArrive": 10
+  },
+  {
+   "from": "D",
+   "to": "A",
+   "amount": "3640200.40",
+   "attempts": 1,
+   "secondsToArrive": 7
+  },
+  {
+   "from": "A",
+   "to": "C",
+   "amount": "975330.55",
+   "attempts": 1,
+   "secondsToArrive": 10
+  },
+  {
+   "from": "B",
+   "to": "D",
+   "amount": "1520615.30",
+   "attempts": 1,
+   "secondsToArrive": 10
+  },
+  {
+   "from": "C",
+   "to": "A",
+   "amount": "2310740.65",
+   "attempts": 1,
+   "secondsToArrive": 10
+  },
+  {
+   "from": "D",
+   "to": "B",
+   "amount": "4815905.20",
+   "attempts": 1,
+   "secondsToArrive": 10
+  },
+  {
+   "from": "A",
+   "to": "D",
+   "amount": "3120860.35",
+   "attempts": 1,
+   "secondsToArrive": 10
+  },
+  {
+   "from": "C",
+   "to": "B",
+   "amount": "865245.90",
+   "attempts": 1,
+   "secondsToArrive": 10
+  },
+  {
+   "from": "D",
+   "to": "C",
+   "amount": "2060575.45",
+   "attempts": 1,
+   "secondsToArrive": 7
+  },
+  {
+   "from": "B",
+   "to": "A",
+   "amount": "1745980.70",
+   "attempts": 1,
+   "secondsToArrive": 7
+  }
+ ],
+ "chainIds": {
+  "A": 12345,
+  "B": 12346,
+  "C": 12347,
+  "D": 12348
+ },
+ "decimals": 18,
+ "resourceId": "0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563",
+ "closing": {
+  "A": "9350420.6",
+  "B": "11759744.6",
+  "C": "7584590.1",
+  "D": "11305244.7"
+ },
+ "done": true
+}

@@ -1,0 +1,9 @@
+Rayls Private Network, 4 members: 12 payments settled; closing balances: A 9350420.60, B 11759744.60, C 7584590.10, D 11305244.70
+Hub: 552 transactions, 9877 logs. Payment amounts found: 0 of 12. Issued supply found: yes
+Private transfers on the Hub by submitting member: {'transactions': 32, 'by_submitting_member': {'D': 14, 'A': 6, 'C': 6, 'B': 6}}
+bank A: own chain has payments [1, 4, 5, 7, 9, 12], own database has [1, 4, 5, 7, 9, 12]; payments between other banks read: 0 of 6
+bank B: own chain has payments [1, 3, 6, 8, 10, 12], own database has [1, 3, 6, 8, 10, 12]; payments between other banks read: 0 of 6
+bank C: own chain has payments [2, 3, 5, 7, 10, 11], own database has [2, 3, 5, 7, 10, 11]; payments between other banks read: 0 of 6
+bank D: own chain has payments [2, 4, 6, 8, 9, 11], own database has [2, 4, 6, 8, 9, 11]; payments between other banks read: 0 of 6
+score {"own_payments_found": "24 of 24", "outside_payments_read": {"A": [], "B": [], "C": [], "D": []}, "by_banks_that_do_not_issue": "0 of 18", "by_the_issuing_bank": "0 of 6", "closing_balances_of_others_found": 0}
+operator {"rows": 16, "payments_read_with_payer_payee_and_amount": "12 of 12"}
