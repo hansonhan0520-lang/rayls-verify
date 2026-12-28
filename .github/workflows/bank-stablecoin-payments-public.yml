@@ -1,0 +1,41 @@
+name: bank-stablecoin-payments-public
+# Two read-only checks on public chains for 2026-12-bank-stablecoin-payments: how far the finalized block trails the newest one,
+# and what anyone can compute from the public record of a bank-issued stablecoin. No keys, no accounts.
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: Length of the finality reading in minutes (0 = skip)
+        default: "25"
+      positions:
+        description: Any text = also rebuild the EURCV positions for the fixed week
+        default: ""
+permissions:
+  contents: write
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: 2026-12-bank-stablecoin-payments
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild the positions of a bank-issued stablecoin
+        if: inputs.positions != ''
+        run: python3 eurcv_positions.py
+      - name: Read newest and finalized blocks
+        if: inputs.minutes != '0'
+        run: python3 finality.py --minutes "${{ inputs.minutes }}" --every 15
+      - name: Commit data and logs
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A data runs
+          git commit -m "bank-stablecoin-payments: public chain reading $(date -u +%Y-%m-%dT%H:%MZ) by ${GITHUB_TRIGGERING_ACTOR}" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase --autostash && git push && exit 0; sleep 5; done
+          exit 1

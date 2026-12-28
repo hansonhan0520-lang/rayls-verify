@@ -21,9 +21,12 @@ def exact(b: String, v: BigDecimal): String = { utils.retry_until_true { holding
 // lines "open <bank> <amount>" and "pay <from> <to> <amount>", written by experiment.py from plan.json
 val plan = scala.io.Source.fromFile(sys.props("plan")).getLines().map(_.split(" ")).toList
 plan.filter(_(0) == "open").foreach { l =>
-  node("D").ledger_api.commands.submit(Seq(party("D")), Seq(ledger_api_utils.create(pkg, "Settle", "Holding",
-    Map("issuer" -> party("D"), "owner" -> party(l(1)), "currency" -> "USD", "amount" -> l(2).toDouble, "viewers" -> List()))))
-  exact(l(1), BigDecimal(l(2)))
+  val v = BigDecimal(l(2))
+  // The console writes a number of 10,000,000 or more as 1.0E7, which the ledger refuses, so a larger opening balance is issued in two halves.
+  val parts = if (v >= 10000000) Seq(v / 2, v / 2) else Seq(v)
+  parts.foreach(x => node("D").ledger_api.commands.submit(Seq(party("D")), Seq(ledger_api_utils.create(pkg, "Settle", "Holding",
+    Map("issuer" -> party("D"), "owner" -> party(l(1)), "currency" -> "USD", "amount" -> x.toDouble, "viewers" -> List())))))
+  utils.retry_until_true { holdings(l(1)).map(_._2).sum == v }
 }
 plan.filter(_(0) == "pay").zipWithIndex.foreach { case (l, i) =>
   val (from, to, v) = (l(1), l(2), BigDecimal(l(3)))
