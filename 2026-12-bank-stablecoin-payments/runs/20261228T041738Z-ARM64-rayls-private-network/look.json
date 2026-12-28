@@ -1,0 +1,502 @@
+{
+ "decimals": 18,
+ "closing": {
+  "A": "9350420.60",
+  "B": "11759744.60",
+  "C": "7584590.10",
+  "D": "11305244.70"
+ },
+ "payments": [
+  {
+   "from": "A",
+   "to": "B",
+   "amount": "4250310.25",
+   "attempts": 1,
+   "secondsToArrive": 10
+  },
+  {
+   "from": "C",
+   "to": "D",
+   "amount": "1180450.10",
+   "attempts": 1,
+   "secondsToArrive": 10
+  },
+  {
+   "from": "B",
+   "to": "C",
+   "amount": "2905120.75",
+   "attempts": 1,
+   "secondsToArrive": 7
+  },
+  {
+   "from": "D",
+   "to": "A",
+   "amount": "3640200.40",
+   "attempts": 1,
+   "secondsToArrive": 7
+  },
+  {
+   "from": "A",
+   "to": "C",
+   "amount": "975330.55",
+   "attempts": 1,
+   "secondsToArrive": 10
+  },
+  {
+   "from": "B",
+   "to": "D",
+   "amount": "1520615.30",
+   "attempts": 1,
+   "secondsToArrive": 10
+  },
+  {
+   "from": "C",
+   "to": "A",
+   "amount": "2310740.65",
+   "attempts": 1,
+   "secondsToArrive": 7
+  },
+  {
+   "from": "D",
+   "to": "B",
+   "amount": "4815905.20",
+   "attempts": 1,
+   "secondsToArrive": 10
+  },
+  {
+   "from": "A",
+   "to": "D",
+   "amount": "3120860.35",
+   "attempts": 1,
+   "secondsToArrive": 10
+  },
+  {
+   "from": "C",
+   "to": "B",
+   "amount": "865245.90",
+   "attempts": 1,
+   "secondsToArrive": 7
+  },
+  {
+   "from": "D",
+   "to": "C",
+   "amount": "2060575.45",
+   "attempts": 1,
+   "secondsToArrive": 7
+  },
+  {
+   "from": "B",
+   "to": "A",
+   "amount": "1745980.70",
+   "attempts": 1,
+   "secondsToArrive": 10
+  }
+ ],
+ "hub": {
+  "transactions": 552,
+  "logs": 10013,
+  "found": {
+   "issued": {
+    "call updateSupply": 1,
+    "log EnygmaSupplyUpdated": 1,
+    "log SupplyMinted": 1
+   }
+  },
+  "private_transfers": {
+   "transactions": 32,
+   "by_submitting_member": {
+    "D": 14,
+    "A": 6,
+    "C": 6,
+    "B": 6
+   }
+  }
+ },
+ "nodes": {
+  "A": {
+   "transactions": 206,
+   "found": {
+    "opening A": {
+     "call executeProgramData": 1,
+     "log Transfer": 1
+    },
+    "payment 1": {
+     "call crossTransfer": 1,
+     "log Transfer": 1,
+     "log EnygmaSendTransferPNH": 1
+    },
+    "payment 4": {
+     "call executeProgramData": 1,
+     "log Transfer": 1
+    },
+    "payment 5": {
+     "call crossTransfer": 1,
+     "log Transfer": 1,
+     "log EnygmaSendTransferPNH": 1
+    },
+    "payment 7": {
+     "call executeProgramData": 1,
+     "log Transfer": 1
+    },
+    "payment 9": {
+     "call crossTransfer": 1,
+     "log Transfer": 1,
+     "log EnygmaSendTransferPNH": 1
+    },
+    "payment 12": {
+     "call executeProgramData": 1,
+     "log Transfer": 1
+    }
+   }
+  },
+  "B": {
+   "transactions": 205,
+   "found": {
+    "opening B": {
+     "call executeProgramData": 1,
+     "log Transfer": 1
+    },
+    "payment 1": {
+     "call executeProgramData": 1,
+     "log Transfer": 1
+    },
+    "payment 3": {
+     "call crossTransfer": 1,
+     "log Transfer": 1,
+     "log EnygmaSendTransferPNH": 1
+    },
+    "payment 6": {
+     "call crossTransfer": 1,
+     "log Transfer": 1,
+     "log EnygmaSendTransferPNH": 1
+    },
+    "payment 8": {
+     "call executeProgramData": 1,
+     "log Transfer": 1
+    },
+    "payment 10": {
+     "call executeProgramData": 1,
+     "log Transfer": 1
+    },
+    "payment 12": {
+     "call crossTransfer": 1,
+     "log Transfer": 1,
+     "log EnygmaSendTransferPNH": 1
+    }
+   }
+  },
+  "C": {
+   "transactions": 205,
+   "found": {
+    "opening C": {
+     "call executeProgramData": 1,
+     "log Transfer": 1
+    },
+    "payment 2": {
+     "call crossTransfer": 1,
+     "log Transfer": 1,
+     "log EnygmaSendTransferPNH": 1
+    },
+    "payment 3": {
+     "call executeProgramData": 1,
+     "log Transfer": 1
+    },
+    "payment 5": {
+     "call executeProgramData": 1,
+     "log Transfer": 1
+    },
+    "payment 7": {
+     "call crossTransfer": 1,
+     "log Transfer": 1,
+     "log EnygmaSendTransferPNH": 1
+    },
+    "payment 10": {
+     "call crossTransfer": 1,
+     "log Transfer": 1,
+     "log EnygmaSendTransferPNH": 1
+    },
+    "payment 11": {
+     "call executeProgramData": 1,
+     "log Transfer": 1
+    }
+   }
+  },
+  "D": {
+   "transactions": 212,
+   "found": {
+    "issued": {
+     "call mint": 1,
+     "log Transfer": 1,
+     "log EnygmaMint": 1
+    },
+    "opening A": {
+     "call crossTransfer": 1,
+     "log Transfer": 1,
+     "log EnygmaSendTransferPNH": 1
+    },
+    "opening B": {
+     "call crossTransfer": 1,
+     "log Transfer": 1,
+     "log EnygmaSendTransferPNH": 1
+    },
+    "opening C": {
+     "call crossTransfer": 1,
+     "log Transfer": 1,
+     "log EnygmaSendTransferPNH": 1
+    },
+    "payment 2": {
+     "call executeProgramData": 1,
+     "log Transfer": 1
+    },
+    "payment 4": {
+     "call crossTransfer": 1,
+     "log Transfer": 1,
+     "log EnygmaSendTransferPNH": 1
+    },
+    "payment 6": {
+     "call executeProgramData": 1,
+     "log Transfer": 1
+    },
+    "payment 8": {
+     "call crossTransfer": 1,
+     "log Transfer": 1,
+     "log EnygmaSendTransferPNH": 1
+    },
+    "payment 9": {
+     "call executeProgramData": 1,
+     "log Transfer": 1
+    },
+    "payment 11": {
+     "call crossTransfer": 1,
+     "log Transfer": 1,
+     "log EnygmaSendTransferPNH": 1
+    }
+   }
+  }
+ },
+ "stores": {
+  "A": {
+   "rows": 94,
+   "found": {
+    "closing A": {
+     "enygma.finalized_balance": 1
+    },
+    "opening A": {
+     "enygma_history.balance_change": 1
+    },
+    "payment 1": {
+     "enygma_history.balance_change": 1
+    },
+    "payment 4": {
+     "enygma_history.balance_change": 1
+    },
+    "payment 5": {
+     "enygma_history.balance_change": 1
+    },
+    "payment 7": {
+     "enygma_history.balance_change": 1
+    },
+    "payment 9": {
+     "enygma_history.balance_change": 1
+    },
+    "payment 12": {
+     "enygma_history.balance_change": 1
+    }
+   }
+  },
+  "B": {
+   "rows": 94,
+   "found": {
+    "closing B": {
+     "enygma.finalized_balance": 1
+    },
+    "opening B": {
+     "enygma_history.balance_change": 1
+    },
+    "payment 1": {
+     "enygma_history.balance_change": 1
+    },
+    "payment 3": {
+     "enygma_history.balance_change": 1
+    },
+    "payment 6": {
+     "enygma_history.balance_change": 1
+    },
+    "payment 8": {
+     "enygma_history.balance_change": 1
+    },
+    "payment 10": {
+     "enygma_history.balance_change": 1
+    },
+    "payment 12": {
+     "enygma_history.balance_change": 1
+    }
+   }
+  },
+  "C": {
+   "rows": 94,
+   "found": {
+    "closing C": {
+     "enygma.finalized_balance": 1
+    },
+    "opening C": {
+     "enygma_history.balance_change": 1
+    },
+    "payment 2": {
+     "enygma_history.balance_change": 1
+    },
+    "payment 3": {
+     "enygma_history.balance_change": 1
+    },
+    "payment 5": {
+     "enygma_history.balance_change": 1
+    },
+    "payment 7": {
+     "enygma_history.balance_change": 1
+    },
+    "payment 10": {
+     "enygma_history.balance_change": 1
+    },
+    "payment 11": {
+     "enygma_history.balance_change": 1
+    }
+   }
+  },
+  "D": {
+   "rows": 88,
+   "found": {
+    "closing D": {
+     "enygma.finalized_balance": 1
+    },
+    "issued": {
+     "enygma_history.balance_change": 1
+    },
+    "opening A": {
+     "enygma_history.balance_change": 1
+    },
+    "opening B": {
+     "enygma_history.balance_change": 1
+    },
+    "opening C": {
+     "enygma_history.balance_change": 1
+    },
+    "payment 2": {
+     "enygma_history.balance_change": 1
+    },
+    "payment 4": {
+     "enygma_history.balance_change": 1
+    },
+    "payment 6": {
+     "enygma_history.balance_change": 1
+    },
+    "payment 8": {
+     "enygma_history.balance_change": 1
+    },
+    "payment 9": {
+     "enygma_history.balance_change": 1
+    },
+    "payment 11": {
+     "enygma_history.balance_change": 1
+    }
+   }
+  }
+ },
+ "score": {
+  "own_payments_found": "24 of 24",
+  "outside_payments_read": {
+   "A": [],
+   "B": [],
+   "C": [],
+   "D": []
+  },
+  "by_banks_that_do_not_issue": "0 of 18",
+  "by_the_issuing_bank": "0 of 6",
+  "closing_balances_of_others_found": 0
+ },
+ "operator": {
+  "rows": 16,
+  "payments_read_with_payer_payee_and_amount": "12 of 12",
+  "transfers": [
+   [
+    "D",
+    "D",
+    "40000000.00"
+   ],
+   [
+    "D",
+    "A",
+    "10000000.00"
+   ],
+   [
+    "D",
+    "B",
+    "8000000.00"
+   ],
+   [
+    "D",
+    "C",
+    "6000000.00"
+   ],
+   [
+    "A",
+    "B",
+    "4250310.25"
+   ],
+   [
+    "C",
+    "D",
+    "1180450.10"
+   ],
+   [
+    "B",
+    "C",
+    "2905120.75"
+   ],
+   [
+    "D",
+    "A",
+    "3640200.40"
+   ],
+   [
+    "A",
+    "C",
+    "975330.55"
+   ],
+   [
+    "B",
+    "D",
+    "1520615.30"
+   ],
+   [
+    "C",
+    "A",
+    "2310740.65"
+   ],
+   [
+    "D",
+    "B",
+    "4815905.20"
+   ],
+   [
+    "A",
+    "D",
+    "3120860.35"
+   ],
+   [
+    "C",
+    "B",
+    "865245.90"
+   ],
+   [
+    "D",
+    "C",
+    "2060575.45"
+   ],
+   [
+    "B",
+    "A",
+    "1745980.70"
+   ]
+  ]
+ }
+}
