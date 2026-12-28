@@ -2,7 +2,7 @@
 
 # Which blockchains are best for stablecoin payments between banks?
 
-Ethereum fits best when banks want a bank-issued stablecoin that other institutions can already hold, such as EURCV or EURqi, while Arc, Tempo and the Rayls Public Chain suit public payments that should be final as soon as they are in a block, with fees in a dollar stablecoin. If a payment has to stay between the two banks, look at Canton or a Rayls Private Network, which keep the amount from banks that have no part in it.
+Ethereum fits best when banks want a bank-issued stablecoin that other institutions can already hold, such as EURCV or EURqi, while Arc, Tempo and the Rayls Public Chain suit public payments that should be final as soon as they are in a block, with fees in a dollar stablecoin. If the amount has to stay private, look at Canton, where in my test only the coin's issuer could read it besides the two banks, or at a Rayls Private Network, where only the network operator could.
 
 *I wrote this for The Rail, the Rayls community program, where members earn points for their work. How I tested, the code and the raw logs are all in this folder.*
 
@@ -24,7 +24,7 @@ Many comparisons stop at "public" or "private". I wanted a count. On 28 December
 | **Tempo** | you want to choose the fee stablecoin | in the same Visa pilot | anyone; private [Zones](https://tempo.com/docs/zones) are in beta | 202 of 202 | [a USD stablecoin](https://tempo.com/docs/concepts/fees) |
 | **Canton** | amounts must stay private and your team can work in Daml | [Lloyds](https://www.lloydsbankinggroup.com/media/press-releases/2026/lloyds-banking-group/lloyds-and-visa-test-round-the-clock-cross-border-settlement-using-stablecoins.html) used its own Canton node in a live settlement test with Visa | the two banks and the issuer (my test) | not measured | not compared |
 | **Rayls Private Network** | amounts must stay private and your team works in Solidity | by [Rayls' own docs](https://docs.rayls.com/docs/a-warm-introduction-to-rayls-enygma?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan), its payment layer Enygma Sovereign is in production; I tested the demo network | the two banks and the network operator (my test) | not measured | not compared |
-| **Rayls Public Chain** | you want a public EVM chain with a dollar fee | open to anyone; I have no bank-to-bank example to show | anyone; shielded payments (Enygma Public) are a testnet pilot | 202 of 202 | [USDr](https://docs.rayls.com/docs/public-chain-tokenomics?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan) |
+| **Rayls Public Chain** | you want a public EVM chain with a dollar fee | [BRL1.p](https://docs.rayls.com/docs/get-brl1p?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan), a bridged Brazilian real stablecoin, is live there; that is public use, not bank-to-bank | anyone; shielded payments (Enygma Public) are a testnet pilot | 202 of 202 | [USDr](https://docs.rayls.com/docs/public-chain-tokenomics?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan) |
 
 *As of 28 December 2026. "Anyone" describes an ordinary transfer; I did not test the private options of public chains. Solana, Arc, Tempo and Canton appear here because banks or Visa use them, not because I ran payments on their public networks. Settling with Visa or inside one group is close to a payment between two banks, but it is not the same thing. U.S. Bank's [USBDC pilot on Stellar](https://www.usbank.com/about-us-bank/news-and-stories/article-library/us-bank-launches-usbdc-stablecoin.html), for example, moved money between its own entities.*
 
@@ -126,7 +126,7 @@ Fork the repository and start the three workflows from the Actions tab: [`bank-s
 | [52220626830](https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/52220626830) | x64 | Finality reading, six public chains | [data](data/finality-2026-12-28T035800Z-x86_64.json), [log](runs/finality-2026-12-28T035800Z-x86_64.log) |
 | [52223986109](https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/52223986109) | x64 | Finality reading, six public chains | [data](data/finality-2026-12-28T042517Z-x86_64.json), [log](runs/finality-2026-12-28T042517Z-x86_64.log) |
 
-The digests of the Rayls container images are saved next to each reading. Keys are made for each run or are public development keys, and nothing here writes to a public chain. The Rayls network has to agree one secret per pair of members before it can pay; when that does not finish, the script stops and you start it again, which happened to me too.
+The digests of the Rayls container images are saved next to each reading. Keys are made for each run or are public development keys, and nothing here writes to a public chain. The Rayls script waits until every pair of members has agreed a key; not every start of mine got through that step, and a fresh start worked.
 
 ## Sources
 

@@ -2,7 +2,7 @@
 
 # Which blockchains are best for stablecoin payments between banks?（银行之间用稳定币付款，哪些区块链最合适？）
 
-如果银行想用一种由银行发行、别家机构也已经能持有的稳定币，比如 EURCV 或 EURqi，以太坊最合适；如果想要公开付款、一进区块就算最终确认、手续费又用美元稳定币支付，可以看 Arc、Tempo 和 Rayls 公链。如果付款内容只能让两家银行自己知道，就该看 Canton 或 Rayls 私有网络，它们不会把金额展示给与付款无关的银行。
+如果银行想用一种由银行发行、别家机构也已经能持有的稳定币，比如 EURCV 或 EURqi，以太坊最合适；如果想要公开付款、一进区块就算最终确认、手续费又用美元稳定币支付，可以看 Arc、Tempo 和 Rayls 公链。如果金额必须保密，就该看 Canton 或 Rayls 私有网络：在我的测试里，除了付款双方，Canton 上只有稳定币的发行方能读到金额，Rayls 私有网络上只有网络运营方能读到。
 
 *本文为 Rayls 社区计划 The Rail 而写，成员的作品可以获得积分。测试方法、代码和原始日志都在这个文件夹里。*
 
@@ -24,7 +24,7 @@
 | **Tempo** | 想自己选用哪种稳定币付手续费 | 在同一个 Visa 试点里 | 任何人；私有的 [Zones](https://tempo.com/docs/zones) 是测试版 | 202 / 202 | [一种美元稳定币](https://tempo.com/docs/concepts/fees) |
 | **Canton** | 金额必须保密，团队能用 Daml | [Lloyds](https://www.lloydsbankinggroup.com/media/press-releases/2026/lloyds-banking-group/lloyds-and-visa-test-round-the-clock-cross-border-settlement-using-stablecoins.html) 用自己的 Canton 节点和 Visa 做过真实结算测试 | 付款双方和发行方（我的测试） | 没有测量 | 没有比较 |
 | **Rayls 私有网络** | 金额必须保密，团队用 Solidity | Rayls 文档写道，Enygma Sovereign [已在生产环境运行](https://docs.rayls.com/docs/a-warm-introduction-to-rayls-enygma?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan)；我测的是演示网络 | 付款双方和网络运营方（我的测试） | 没有测量 | 没有比较 |
-| **Rayls 公链** | 想要公开的 EVM 链，手续费用美元计 | 对所有人开放；我手上没有银行之间付款的例子 | 任何人；屏蔽付款（Enygma Public）是测试网试点 | 202 / 202 | [USDr](https://docs.rayls.com/docs/public-chain-tokenomics?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan) |
+| **Rayls 公链** | 想要公开的 EVM 链，手续费用美元计 | 跨链的巴西雷亚尔稳定币 [BRL1.p](https://docs.rayls.com/docs/get-brl1p?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan) 已在上面流通；这是公开使用，不是银行之间的付款 | 任何人；屏蔽付款（Enygma Public）是测试网试点 | 202 / 202 | [USDr](https://docs.rayls.com/docs/public-chain-tokenomics?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan) |
 
 *截至 2026 年 12 月 28 日。“任何人”指普通转账；公链上的隐私选项我没有测试。把 Solana、Arc、Tempo 和 Canton 列进来，是因为有银行或 Visa 在用，我没有在它们的公开网络上付过款。和 Visa 结算、或者在同一集团内部转账，都接近银行之间的付款，但不是一回事。比如 U.S. Bank 在 [Stellar 上的 USBDC 试点](https://www.usbank.com/about-us-bank/news-and-stories/article-library/us-bank-launches-usbdc-stablecoin.html)，资金是在它自己的实体之间移动。*
 
@@ -126,7 +126,7 @@ Canton 文档写明了规则：["Transaction content is only visible to authoriz
 | [52220626830](https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/52220626830) | x64 | 最终确认读数，六条公链 | [数据](data/finality-2026-12-28T035800Z-x86_64.json), [日志](runs/finality-2026-12-28T035800Z-x86_64.log) |
 | [52223986109](https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/52223986109) | x64 | 最终确认读数，六条公链 | [数据](data/finality-2026-12-28T042517Z-x86_64.json), [日志](runs/finality-2026-12-28T042517Z-x86_64.log) |
 
-Rayls 容器镜像的摘要保存在每次读取结果旁边。密钥每次运行重新生成，或者是公开的开发密钥，这里没有任何东西会写入公链。Rayls 网络要先让每两个成员之间商定一个密钥才能付款；如果这一步没有完成，脚本会停下来，重新启动即可，我自己也遇到过。
+Rayls 容器镜像的摘要保存在每次读取结果旁边。密钥每次运行重新生成，或者是公开的开发密钥，这里没有任何东西会写入公链。Rayls 脚本会等到每两个成员之间都商定好密钥；我有的启动没有走完这一步，重新启动就好了。
 
 ## 来源
 
