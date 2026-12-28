@@ -1,0 +1,18 @@
+{
+ "about": "One payment day between four banks: every bank pays every other bank once. All amounts are invented and in hundredths (cents). Bank D issues the stablecoin.",
+ "opening": {"A": 1000000000, "B": 800000000, "C": 600000000, "D": 1600000000},
+ "payments": [
+  ["A", "B", 425031025],
+  ["C", "D", 118045010],
+  ["B", "C", 290512075],
+  ["D", "A", 364020040],
+  ["A", "C",  97533055],
+  ["B", "D", 152061530],
+  ["C", "A", 231074065],
+  ["D", "B", 481590520],
+  ["A", "D", 312086035],
+  ["C", "B",  86524590],
+  ["D", "C", 206057545],
+  ["B", "A", 174598070]
+ ]
+}

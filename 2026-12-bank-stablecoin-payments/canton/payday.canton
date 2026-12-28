@@ -1,0 +1,45 @@
+// Canton part: the payment day of plan.json on a four-bank network, with the Holding template of Settle.daml (../daml).
+// Bank D issues the stablecoin, so it signs every holding. A payer splits off the exact amount, then transfers that part.
+// Afterwards each bank's node writes out everything it ever received for its own party. Prints RESULT lines.
+import com.daml.ledger.api.v2.transaction_filter.TransactionShape
+def out(k: String, v: Any): Unit = println("RESULT\t" + k + "\t" + v)
+type P = com.digitalasset.canton.topology.PartyId
+type N = com.digitalasset.canton.console.LocalParticipantReference
+
+nodes.local.start()
+bootstrap.synchronizer_local()
+participants.local.foreach(_.synchronizers.connect_local(sequencer1, alias = "da"))
+participants.all.dars.upload(sys.props("dar"))
+val node: Map[String, N] = Map("A" -> bankA, "B" -> bankB, "C" -> bankC, "D" -> bankD)
+val party: Map[String, P] = node.map { case (k, n) => k -> n.parties.enable("Bank" + k) }
+val pkg = bankA.packages.find_by_module("Settle").head.packageId
+def ex(ch: String, args: Map[String, Any], c: String) = ledger_api_utils.exercise(pkg, "Settle", "Holding", ch, args, c)
+def holdings(b: String): Seq[(String, BigDecimal)] = node(b).ledger_api.state.acs.of_party(party(b)).filter(_.templateId.entityName == "Holding")
+  .filter(_.arguments.get("owner").exists(_.toString == party(b).toProtoPrimitive)).map(e => (e.contractId, BigDecimal(e.arguments("amount").toString)))
+def exact(b: String, v: BigDecimal): String = { utils.retry_until_true { holdings(b).exists(_._2 == v) }; holdings(b).find(_._2 == v).get._1 }
+
+// lines "open <bank> <amount>" and "pay <from> <to> <amount>", written by experiment.py from plan.json
+val plan = scala.io.Source.fromFile(sys.props("plan")).getLines().map(_.split(" ")).toList
+plan.filter(_(0) == "open").foreach { l =>
+  node("D").ledger_api.commands.submit(Seq(party("D")), Seq(ledger_api_utils.create(pkg, "Settle", "Holding",
+    Map("issuer" -> party("D"), "owner" -> party(l(1)), "currency" -> "USD", "amount" -> l(2).toDouble, "viewers" -> List()))))
+  exact(l(1), BigDecimal(l(2)))
+}
+plan.filter(_(0) == "pay").zipWithIndex.foreach { case (l, i) =>
+  val (from, to, v) = (l(1), l(2), BigDecimal(l(3)))
+  val big = holdings(from).maxBy(_._2)
+  node(from).ledger_api.commands.submit(Seq(party(from)), Seq(ex("Split", Map("part" -> l(3).toDouble), big._1)))
+  node(from).ledger_api.commands.submit(Seq(party(from)), Seq(ex("Transfer", Map("newOwner" -> party(to)), exact(from, v))))
+  exact(to, v)
+  out("paid", s"${i + 1} $from $to ${l(3)}")
+}
+Thread.sleep(1500)
+node.keys.toSeq.sorted.foreach { b =>
+  out("closing." + b, holdings(b).map(_._2).sum)
+  out("party." + b, party(b).toProtoPrimitive)
+  val txs = node(b).ledger_api.updates.transactions(Set(party(b)), completeAfter = 1000, beginOffsetExclusive = 0L,
+    timeout = com.digitalasset.canton.config.NonNegativeDuration.ofSeconds(6), transactionShape = TransactionShape.TRANSACTION_SHAPE_LEDGER_EFFECTS)
+  out("txcount." + b, txs.size)
+  txs.foreach(t => out("tx." + b, t.toString.replaceAll("\\s+", " ").take(60000)))
+}
+out("done", "ok")

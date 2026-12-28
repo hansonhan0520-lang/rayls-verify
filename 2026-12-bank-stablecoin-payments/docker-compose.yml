@@ -1,0 +1,12 @@
+# Four Besu validators on the host network, one per bank (config files made by gen_network.py).
+x-besu: &besu
+  image: ${BESU_IMAGE:-hyperledger/besu:26.12.1}
+  network_mode: host
+  user: root
+  working_dir: /work
+  volumes: ["./work/besu:/work"]
+services:
+  bank-a:      { <<: *besu, command: ["--config-file=/work/bank-a.toml"] }
+  bank-b:      { <<: *besu, command: ["--config-file=/work/bank-b.toml"] }
+  bank-c:      { <<: *besu, command: ["--config-file=/work/bank-c.toml"] }
+  bank-d:      { <<: *besu, command: ["--config-file=/work/bank-d.toml"] }
