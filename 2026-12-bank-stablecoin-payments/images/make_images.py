@@ -75,7 +75,7 @@ def matrix(lang):
 def table_zh():
     rows = [("以太坊", "想要别家也能持有的银行稳定币", "任何人", f"约 {mins} 分钟"), ("Solana", "和 Visa 用 USDC 结算", "任何人", "约 0.2 秒"),
             ("Arc", "用 USDC 付手续费", "任何人", "1 秒以内"), ("Tempo", "用美元稳定币付手续费", "任何人", "出块即确认"),
-            ("Canton", "金额要保密，能接受 Daml", "双方和发行方", "没有测量"), ("Rayls 私有网络", "金额要保密，想继续用 Solidity", "双方和运营方", "没有测量"),
+            ("Canton", "金额要保密，能接受 Daml", "双方、发行方；运营方未测", "没有测量"), ("Rayls 私有网络", "金额要保密，想继续用 Solidity", "双方和运营方", "没有测量"),
             ("Rayls 公链", "公开付款，手续费用美元稳定币 USDr", "任何人", "出块即确认")]
     b = bk.text(90, 236, "银行该怎么选？", bk.WHITE, 54, 800) + bk.text(92, 286, "谁能读到付款 · 多久算最终确认（中位数）· 2026-12-28", bk.PURPLE, 26, 700)
     y = 318
@@ -88,7 +88,7 @@ def table_zh():
 
 
 def x_image():
-    rows = [("One shared EVM ledger", "24 of 24", "everyone reads everything", RED), ("Canton", "6 of 24", "all 6 by the issuing bank", bk.YELLOW),
+    rows = [("One shared EVM ledger", "24 of 24", "every bank reads all 12", RED), ("Canton", "6 of 24", "all 6 by the issuing bank", bk.YELLOW),
             ("Rayls Private Network", "0 of 24", "the operator can read all 12", bk.YELLOW)]
     b = bk.text(80, 184, "Four test banks paid each other 12 times.", bk.WHITE, 50, 800) + bk.text(80, 242, "How many payments between other banks can a bank read?", bk.WHITE, 44, 800)
     y = 268

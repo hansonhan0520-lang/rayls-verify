@@ -2,7 +2,7 @@
 
 # Which blockchains are best for stablecoin payments between banks?（银行之间用稳定币付款，哪些区块链最合适？）
 
-如果银行想用一种由银行发行、别家机构也已经能持有的稳定币，比如 EURCV 或 EURqi，以太坊最合适；如果想要公开付款、一进区块就算最终确认、手续费又用美元稳定币支付，可以看 Arc、Tempo 和 Rayls 公链。如果金额必须保密，就该看 Canton 或 Rayls 私有网络：在我的测试里，除了付款双方，Canton 上只有稳定币的发行方能读到金额，Rayls 私有网络上只有网络运营方能读到。
+如果银行想用一种由银行发行、别家机构也已经能持有的稳定币，比如 EURCV 或 EURqi，以太坊最合适；如果想要公开付款、一进区块就算最终确认、手续费又用美元稳定币支付，可以看 Arc、Tempo 和 Rayls 公链。如果金额必须保密，就该看 Canton 或 Rayls 私有网络：在我的测试里，Canton 上能读到金额的局外银行只有稳定币的发行方；Rayls 私有网络上没有一家局外银行能读到，只有网络运营方可以。
 
 *本文为 Rayls 社区计划 The Rail 而写，成员的作品可以获得积分。测试方法、代码和原始日志都在这个文件夹里。*
 
@@ -21,8 +21,8 @@
 | **以太坊** | 想要银行发行、接受面广的稳定币 | 法国兴业银行旗下 SG-FORGE 的 [EURCV](https://www.sgforge.com/product/coinvertible/)；37 家银行共有的 [EURqi](https://qivalis.eu/press/news/qivalis-begins-phased-rollout-of-its-euro-denominated-e-money-token)，12 月 8 日起先向选定伙伴发行 | 任何人 | 0 / 202；落后 15.8 分钟（中位数） | ETH |
 | **Solana** | 用 USDC 和 Visa 结算 | [Cross River Bank 和 Lead Bank](https://corporate.visa.com/en/sites/visa-perspectives/newsroom/visa-launches-stablecoin-settlement-in-the-united-states.html) 从 2025 年 12 月起这样和 Visa 结算 | 任何人 | 1 / 202；落后 0.2 秒（中位数） | SOL |
 | **Arc** | 付款和手续费都想用 USDC | [4 月起加入 Visa 的结算试点](https://corporate.visa.com/en/sites/visa-perspectives/newsroom/visa-expands-stablecoin-settlement-adds-five-blockchains.html)；主网 [9 月 16 日上线](https://www.circle.com/pressroom/circle-launches-arc-mainnet-an-economic-operating-system-for-the-internet) | 任何人；隐私选项[还在开发者网络](https://docs.arc.io/arc/concepts/opt-in-privacy) | 196 / 202；其余最多落后 2 个区块 | [USDC](https://docs.arc.io/arc/concepts/stablecoin-native-model) |
-| **Tempo** | 想自己选用哪种稳定币付手续费 | 在同一个 Visa 试点里 | 任何人；私有的 [Zones](https://tempo.com/docs/zones) 是测试版 | 202 / 202 | [一种美元稳定币](https://tempo.com/docs/concepts/fees) |
-| **Canton** | 金额必须保密，团队能用 Daml | [Lloyds](https://www.lloydsbankinggroup.com/media/press-releases/2026/lloyds-banking-group/lloyds-and-visa-test-round-the-clock-cross-border-settlement-using-stablecoins.html) 用自己的 Canton 节点和 Visa 做过真实结算测试 | 付款双方和发行方（我的测试） | 没有测量 | 没有比较 |
+| **Tempo** | 想自己选用哪种稳定币付手续费 | [在同一个 Visa 试点里](https://corporate.visa.com/en/sites/visa-perspectives/newsroom/visa-expands-stablecoin-settlement-adds-five-blockchains.html) | 任何人；私有的 [Zones](https://tempo.com/docs/zones) 是测试版 | 202 / 202 | [一种美元稳定币](https://tempo.com/docs/concepts/fees) |
+| **Canton** | 金额必须保密，团队能用 Daml | [Lloyds](https://www.lloydsbankinggroup.com/media/press-releases/2026/lloyds-banking-group/lloyds-and-visa-test-round-the-clock-cross-border-settlement-using-stablecoins.html) 用自己的 Canton 节点和 Visa 做过真实结算测试 | 付款双方和发行方（我的测试；网络运营方没有测试） | 没有测量 | 没有比较 |
 | **Rayls 私有网络** | 金额必须保密，团队用 Solidity | Rayls 文档写道，Enygma Sovereign [已在生产环境运行](https://docs.rayls.com/docs/a-warm-introduction-to-rayls-enygma?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan)；我测的是演示网络 | 付款双方和网络运营方（我的测试） | 没有测量 | 没有比较 |
 | **Rayls 公链** | 想要公开的 EVM 链，手续费用美元计 | 跨链的巴西雷亚尔稳定币 [BRL1.p](https://docs.rayls.com/docs/get-brl1p?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan) 已在上面流通；这是公开使用，不是银行之间的付款 | 任何人；屏蔽付款（Enygma Public）是测试网试点 | 202 / 202 | [USDr](https://docs.rayls.com/docs/public-chain-tokenomics?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan) |
 
@@ -46,7 +46,7 @@ D 行发行测试美元，先给每家银行一笔期初余额。然后每家银
 
 ![两家银行之间的付款还有谁能读到：三种设置下的其他银行、发行银行和网络运营方](images/matrix-zh.png)
 
-### 在共享账本上，能加入就能读
+### 在我的共享 Besu 账本上，能加入就能读
 
 这条 Besu 链只允许四家银行加入。这能挡住外人，但成员之间没有任何变化，因为每家银行的节点都保存着整本账。付款日结束后，C 行可以列出 A 和 B 之间的每一笔付款，也能读到两家各剩多少：9,350,420.60 和 11,759,744.60。这等于竞争对手的流动性头寸，每出一个区块就更新一次。
 
@@ -70,7 +70,7 @@ Canton 文档写明了规则：["Transaction content is only visible to authoriz
 
 ## 收款银行什么时候可以把钱当作最终到账？
 
-2026 年 12 月 28 日，分 2 段、每段 25 分钟（03:58、04:25 UTC 开始），我每 15 秒向六条公链询问一次最新区块和最终确认的区块。
+2026 年 12 月 28 日，分 2 段、每段 25 分钟（03:58、04:25 UTC 开始），我每 15 秒向六条公链询问一次最新区块和最终确认的区块。Base 是以太坊的二层网络，也[在 Visa 的试点里](https://corporate.visa.com/en/sites/visa-perspectives/newsroom/visa-expands-stablecoin-settlement-adds-five-blockchains.html)。
 
 | 链 | 最新区块已经最终确认 | 最终区块落后多少 |
 |---|---|---|

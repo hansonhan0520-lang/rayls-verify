@@ -2,7 +2,7 @@
 
 # Which blockchains are best for stablecoin payments between banks?
 
-Ethereum fits best when banks want a bank-issued stablecoin that other institutions can already hold, such as EURCV or EURqi, while Arc, Tempo and the Rayls Public Chain suit public payments that should be final as soon as they are in a block, with fees in a dollar stablecoin. If the amount has to stay private, look at Canton, where in my test only the coin's issuer could read it besides the two banks, or at a Rayls Private Network, where only the network operator could.
+Ethereum fits best when banks want a bank-issued stablecoin that other institutions can already hold, such as EURCV or EURqi, while Arc, Tempo and the Rayls Public Chain suit public payments that should be final as soon as they are in a block, with fees in a dollar stablecoin. If the amount has to stay private, look at Canton, where in my test the coin's issuer was the only outside bank that could read it, or at a Rayls Private Network, where no outside bank could, only the network operator.
 
 *I wrote this for The Rail, the Rayls community program, where members earn points for their work. How I tested, the code and the raw logs are all in this folder.*
 
@@ -21,8 +21,8 @@ Many comparisons stop at "public" or "private". I wanted a count. On 28 December
 | **Ethereum** | the coin should be bank-issued and widely accepted | [EURCV](https://www.sgforge.com/product/coinvertible/) from Societe Generale-FORGE; [EURqi](https://qivalis.eu/press/news/qivalis-begins-phased-rollout-of-its-euro-denominated-e-money-token), owned by 37 banks, for selected partners since 8 December | anyone | 0 of 202; 15.8 minutes behind (median) | ETH |
 | **Solana** | you settle with Visa in USDC | [Cross River Bank and Lead Bank](https://corporate.visa.com/en/sites/visa-perspectives/newsroom/visa-launches-stablecoin-settlement-in-the-united-states.html) have settled with Visa this way since December 2025 | anyone | 1 of 202; 0.2 seconds behind (median) | SOL |
 | **Arc** | you want USDC for the payment and the fee | [in Visa's settlement pilot since April](https://corporate.visa.com/en/sites/visa-perspectives/newsroom/visa-expands-stablecoin-settlement-adds-five-blockchains.html); mainnet [since 16 September](https://www.circle.com/pressroom/circle-launches-arc-mainnet-an-economic-operating-system-for-the-internet) | anyone; the private option [is on a developer network](https://docs.arc.io/arc/concepts/opt-in-privacy) | 196 of 202; otherwise at most 2 blocks behind | [USDC](https://docs.arc.io/arc/concepts/stablecoin-native-model) |
-| **Tempo** | you want to choose the fee stablecoin | in the same Visa pilot | anyone; private [Zones](https://tempo.com/docs/zones) are in beta | 202 of 202 | [a USD stablecoin](https://tempo.com/docs/concepts/fees) |
-| **Canton** | amounts must stay private and your team can work in Daml | [Lloyds](https://www.lloydsbankinggroup.com/media/press-releases/2026/lloyds-banking-group/lloyds-and-visa-test-round-the-clock-cross-border-settlement-using-stablecoins.html) used its own Canton node in a live settlement test with Visa | the two banks and the issuer (my test) | not measured | not compared |
+| **Tempo** | you want to choose the fee stablecoin | [in the same Visa pilot](https://corporate.visa.com/en/sites/visa-perspectives/newsroom/visa-expands-stablecoin-settlement-adds-five-blockchains.html) | anyone; private [Zones](https://tempo.com/docs/zones) are in beta | 202 of 202 | [a USD stablecoin](https://tempo.com/docs/concepts/fees) |
+| **Canton** | amounts must stay private and your team can work in Daml | [Lloyds](https://www.lloydsbankinggroup.com/media/press-releases/2026/lloyds-banking-group/lloyds-and-visa-test-round-the-clock-cross-border-settlement-using-stablecoins.html) used its own Canton node in a live settlement test with Visa | the two banks and the issuer (my test; I did not test the network operator) | not measured | not compared |
 | **Rayls Private Network** | amounts must stay private and your team works in Solidity | by [Rayls' own docs](https://docs.rayls.com/docs/a-warm-introduction-to-rayls-enygma?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan), its payment layer Enygma Sovereign is in production; I tested the demo network | the two banks and the network operator (my test) | not measured | not compared |
 | **Rayls Public Chain** | you want a public EVM chain with a dollar fee | [BRL1.p](https://docs.rayls.com/docs/get-brl1p?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan), a bridged Brazilian real stablecoin, is live there; that is public use, not bank-to-bank | anyone; shielded payments (Enygma Public) are a testnet pilot | 202 of 202 | [USDr](https://docs.rayls.com/docs/public-chain-tokenomics?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=hansonhan) |
 
@@ -46,7 +46,7 @@ Bank D issues a test dollar and pays every bank an opening balance. Then every b
 
 ![Who can read a payment between two other banks: other banks, issuing bank and network operator on three setups](images/matrix-en.png)
 
-### On a shared ledger, joining means reading
+### On my shared Besu ledger, joining means reading
 
 The Besu chain admits only the four banks. That keeps strangers out and changes nothing among members, because each bank's node holds the whole ledger. When the day was over, bank C could list every payment between A and B and read what each had left, 9,350,420.60 and 11,759,744.60. That is a competitor's liquidity position, updated with every block.
 
@@ -70,7 +70,7 @@ An address is not a name, and I did not try to attach any. But a bank you have p
 
 ## When can the receiving bank treat the money as final?
 
-On 28 December 2026, in two sessions of 25 minutes (starting 03:58 and 04:25 UTC), I asked six public networks for their newest block and their final block, every 15 seconds.
+On 28 December 2026, in two sessions of 25 minutes (starting 03:58 and 04:25 UTC), I asked six public networks for their newest block and their final block, every 15 seconds. Base is an Ethereum layer 2 and also [in Visa's pilot](https://corporate.visa.com/en/sites/visa-perspectives/newsroom/visa-expands-stablecoin-settlement-adds-five-blockchains.html).
 
 | Chain | Newest block was already final | How far the final block was behind |
 |---|---|---|
