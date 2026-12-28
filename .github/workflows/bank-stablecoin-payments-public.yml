@@ -10,6 +10,8 @@ on:
       positions:
         description: Any text = also rebuild the EURCV positions for the fixed week
         default: ""
+  schedule:
+    - cron: "7 2 29 12 *"   # one more reading on the next day, 29 December 2026
 permissions:
   contents: write
 jobs:
@@ -29,7 +31,7 @@ jobs:
         run: python3 eurcv_positions.py
       - name: Read newest and finalized blocks
         if: inputs.minutes != '0'
-        run: python3 finality.py --minutes "${{ inputs.minutes }}" --every 15
+        run: python3 finality.py --minutes "${{ inputs.minutes || '25' }}" --every 15
       - name: Commit data and logs
         if: always()
         run: |
