@@ -108,60 +108,142 @@
     "by_the_issuing_bank": "0 of 6",
     "closing_balances_of_others_found": 0
    }
+  },
+  {
+   "folder": "20261228T045431Z-ARM64-rayls-private-network",
+   "hub_transactions": 551,
+   "hub_logs": 9824,
+   "private_transfers_by_member": {
+    "D": 14,
+    "A": 6,
+    "C": 6,
+    "B": 6
+   },
+   "attempts": 12,
+   "seconds_to_arrive": [
+    7,
+    10
+   ],
+   "score": {
+    "own_payments_found": "24 of 24",
+    "outside_payments_read": {
+     "A": [],
+     "B": [],
+     "C": [],
+     "D": []
+    },
+    "by_banks_that_do_not_issue": "0 of 18",
+    "by_the_issuing_bank": "0 of 6",
+    "closing_balances_of_others_found": 0
+   }
+  },
+  {
+   "folder": "20261228T045533Z-X64-rayls-private-network",
+   "hub_transactions": 552,
+   "hub_logs": 9877,
+   "private_transfers_by_member": {
+    "D": 14,
+    "A": 6,
+    "C": 6,
+    "B": 6
+   },
+   "attempts": 12,
+   "seconds_to_arrive": [
+    7,
+    10
+   ],
+   "score": {
+    "own_payments_found": "24 of 24",
+    "outside_payments_read": {
+     "A": [],
+     "B": [],
+     "C": [],
+     "D": []
+    },
+    "by_banks_that_do_not_issue": "0 of 18",
+    "by_the_issuing_bank": "0 of 6",
+    "closing_balances_of_others_found": 0
+   }
   }
  ],
+ "eurcv": {
+  "token": "EURCV",
+  "contract": "0x5F7827FDeb7c20b443265Fc2F40845B715385Ff2",
+  "window": [
+   "2026-12-21T00:00:00Z",
+   "2026-12-28T00:00:00Z"
+  ],
+  "blocks": [
+   26675037,
+   26725105
+  ],
+  "read_utc": "2026-12-28T04:27:58Z",
+  "transfers_between_holders": 3849,
+  "amount_moved_between_holders": 129327745.3270269,
+  "minted": 8151057.93,
+  "burned": 7537256.41,
+  "supply_at_end": 639683486.35,
+  "addresses_that_moved_EURCV": 377,
+  "position_rebuilt_and_equal_to_balance_record": 377,
+  "github_run_url": "https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/52223838582"
+ },
  "finality_sessions": [
   {
    "start": "2026-12-28T035800",
    "minutes": 25.0,
    "run": "https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/52220626830"
+  },
+  {
+   "start": "2026-12-28T042517",
+   "minutes": 25.0,
+   "run": "https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/52223986109"
   }
  ],
  "finality": {
   "Ethereum": {
-   "readings": 101,
+   "readings": 202,
    "newest_was_final": 0,
-   "seconds_min": 768,
+   "seconds_min": 756,
    "seconds_median": 948,
    "seconds_max": 1140,
    "blocks_max": 95
   },
   "Base": {
-   "readings": 101,
+   "readings": 202,
    "newest_was_final": 0,
-   "seconds_min": 847,
-   "seconds_median": 1049,
+   "seconds_min": 838,
+   "seconds_median": 1044,
    "seconds_max": 1244,
    "blocks_max": 6218
   },
   "Arc": {
-   "readings": 101,
-   "newest_was_final": 97,
+   "readings": 202,
+   "newest_was_final": 196,
    "seconds_min": 0,
    "seconds_median": 0,
    "seconds_max": 1,
    "blocks_max": 2
   },
   "Tempo": {
-   "readings": 101,
-   "newest_was_final": 101,
+   "readings": 202,
+   "newest_was_final": 202,
    "seconds_min": 0,
    "seconds_median": 0,
    "seconds_max": 0,
    "blocks_max": 0
   },
   "Rayls Public Chain": {
-   "readings": 101,
-   "newest_was_final": 101,
+   "readings": 202,
+   "newest_was_final": 202,
    "seconds_min": 0,
    "seconds_median": 0,
    "seconds_max": 0,
    "blocks_max": 0
   },
   "Solana": {
-   "readings": 101,
-   "newest_was_final": 0,
-   "seconds_min": 0.22,
+   "readings": 202,
+   "newest_was_final": 1,
+   "seconds_min": 0.0,
    "seconds_median": 0.22,
    "seconds_max": 0.43,
    "blocks_max": 2

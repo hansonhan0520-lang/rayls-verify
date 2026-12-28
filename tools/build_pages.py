@@ -36,11 +36,11 @@ T = {
     "en": {"lang": "en", "site": "rayls-verify", "tag": "Questions about blockchains for banks, answered with tests you can rerun", "published": "Published", "tested": "tested", "by": "By",
            "code": "Code and data", "other": "中文", "binance": "Binance Square", "x": "Short version on X", "all": "All articles",
            "intro": "Each article answers one question, names the options, and checks the answer with an experiment. The code, the raw logs and the saved results are public, so you can repeat every test.",
-           "foot": "Independent work by hansonhan, a community contributor in The Rail, Rayls' contributor program, which rewards articles like these. This is not an official Rayls website. Not investment advice."},
+           "foot": "Written by hansonhan for The Rail, the Rayls community program, where members earn points for their work. This is not an official Rayls website. Not investment advice."},
     "zh": {"lang": "zh-CN", "site": "rayls-verify", "tag": "银行用区块链会问的问题，用可以重跑的测试来回答", "published": "发布于", "tested": "测试于", "by": "作者",
            "code": "代码和数据", "other": "English", "binance": "币安广场版", "x": "X 上的短版", "all": "全部文章",
            "intro": "每篇文章回答一个问题，列出可选方案，再用实验检验答案。代码、原始日志和保存的结果都是公开的，每个测试你都可以重跑。",
-           "foot": "由 hansonhan 独立完成。作者是 Rayls 贡献者计划 The Rail 的社区贡献者，该计划会奖励这类文章。这里不是 Rayls 官方网站。不构成投资建议。"},
+           "foot": "作者 hansonhan，为 Rayls 社区计划 The Rail 而写，成员的作品可以获得积分。这里不是 Rayls 官方网站。不构成投资建议。"},
 }
 MONTHS = "January February March April May June July August September October November December".split()
 DIRS = {a["dir"]: a for a in ARTICLES}

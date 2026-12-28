@@ -38,6 +38,9 @@ for d in G("runs/*-rayls-private-network"):
         for i, (p, q, _) in enumerate(PAYMENTS):
             here = any(f"payment {i + 1}" in z["found"] for z in (L["nodes"][x], L["stores"][x])); assert here == (x in (p, q))
     assert L["operator"]["payments_read_with_payer_payee_and_amount"] == "12 of 12"
+    # every private transfer on the Hub carries one message event for each of the four members, so none stands out as the receiver
+    batches = [t for t in hub if t["input"][:8] == "8bcafc40"]; assert len(batches) == L["hub"]["private_transfers"]["transactions"]
+    assert all(max(collections.Counter(l["topics"][0] for l in t["logs"]).values()) == 4 for t in batches)
     want = collections.Counter(p for p, *_ in PAYMENTS); by = L["hub"]["private_transfers"]["by_submitting_member"]
     assert set(by) == set(BANKS) and all(by[b] >= want[b] for b in BANKS), "a submitting member could not be named"
     net.append({"folder": os.path.basename(d), "hub_transactions": len(hub), "hub_logs": sum(len(t["logs"]) for t in hub), "private_transfers_by_member": by,
