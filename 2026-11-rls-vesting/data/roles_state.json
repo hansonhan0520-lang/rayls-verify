@@ -1,5 +1,5 @@
 {
- "run_utc": "2026-12-28 07:23 UTC",
+ "run_utc": "2026-12-28 22:58 UTC",
  "rayls_role_holders": {
   "DEFAULT_ADMIN": [
    "0x0e301beef8daad28f8e38d9fce09112b78fe3161",
@@ -100,8 +100,8 @@
   "tenderly": "9,919,119,410.114719"
  },
  "eth_rls_implementation_slot": "0x0000000000000000000000000000000000000000",
- "rayls_rls_supply": "1,405,997,435.292753",
- "bsc_rls_supply": "203,423,969.557560",
+ "rayls_rls_supply": "1,406,065,482.680553",
+ "bsc_rls_supply": "203,355,922.169760",
  "hub_locked_minus_rayls_and_bsc": "161.348751",
  "eth_role_holders_among_rayls_holders": {
   "DEFAULT_ADMIN": [],
