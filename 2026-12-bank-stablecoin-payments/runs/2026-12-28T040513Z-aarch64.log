@@ -1,0 +1,16 @@
+Payment-day experiment 2026-12-28T040513Z-aarch64
+Four banks, 12 payments, 29,391,335.60 in total. Every bank pays every other bank once. Bank D issues the stablecoin.
+Question to each bank afterwards: which payments between OTHER banks can you read?
+
+1. One shared ledger (Hyperledger Besu, 4 validators). Each bank asks its own node.
+  12 payments settled; closing balances: A 9350420.60, B 11759744.60, C 7584590.10, D 11305244.70
+
+2. Canton, one participant node per bank. Each bank reads all its node ever received.
+  12 payments settled; closing balances: A 9350420.60, B 11759744.60, C 7584590.10, D 11305244.70
+
+result: payments between other banks that a bank can read
+  shared Besu ledger   banks A, B, C: 18 of 18   issuing bank D: 6 of 6   (control, own payments found: 24 of 24)
+  Canton               banks A, B, C: 0 of 18    issuing bank D: 6 of 6   (control, own payments found: 24 of 24)
+  closing balances of the other banks read on the shared ledger: 12 of 12
+
+environment: machine=aarch64, python=3.12.16, besu_client=besu/v26.12.1/linux-aarch_64/openjdk-java-25, canton_version=Canton: 3.6.3, dar_sha256=9fdbf4d32f410f2148a73d9e3d538a106930f983525c7039ec8924418afa0842, github_run_url=https://github.com/hansonhan0520-lang/rayls-verify/actions/runs/52221212459, commit=ade89c063ffd008f4ebb0f2d02e3fcabc0b8ab7e
