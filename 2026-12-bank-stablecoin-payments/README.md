@@ -2,7 +2,7 @@
 
 # Which blockchains are best for stablecoin payments between banks?
 
-Ethereum fits best when banks want a bank-issued stablecoin that other institutions can already hold, such as EURCV or EURqi, while Arc, Tempo and the Rayls Public Chain suit public payments that should be final as soon as they are in a block, with fees in a dollar stablecoin. If the amount has to stay private, look at Canton, where in my test the coin's issuer was the only outside bank that could read it, or at a Rayls Private Network, where no outside bank could, only the network operator.
+Ethereum fits best when banks want a bank-issued stablecoin that other institutions can already hold, such as EURCV or EURqi, while Arc, Tempo and the Rayls Public Chain suit public payments that should be final as soon as they are in a block, with fees in a dollar stablecoin. If the amount has to stay private, look at Canton or a Rayls Private Network and check how it is set up, because the set-up decides who can read a payment: in my local tests the coin's issuer was the only outside bank that could on Canton, and on the Rayls Private Network no outside bank could, only the network operator.
 
 *I wrote this for The Rail, the Rayls community program, where members earn points for their work. How I tested, the code and the raw logs are all in this folder.*
 
@@ -32,6 +32,8 @@ Many comparisons stop at "public" or "private". I wanted a count. On 28 December
 
 Bank D issues a test dollar and pays every bank an opening balance. Then every bank pays every other bank once: 12 payments, 29,391,335.60 in total. No two amounts are equal, so finding an amount identifies the payment ([`plan.json`](plan.json)). Afterwards I sat in each bank's seat and searched everything that bank has, meaning its own node, its own database and whatever all members share.
 
+Three roles are worth keeping apart in the table. The *other banks* are A, B and C whenever they are not part of a payment. The *issuer* is bank D, which created the coin. The *network operator* runs the part of the network that all members share.
+
 | Local test networks, 28 December 2026 | Shared Besu ledger | Canton 3.6.3 | Rayls Private Network |
 |---|---|---|---|
 | Set-up | one chain, four validators, an ERC-20 coin | one node per bank, my own small Daml contract | four members started with the Rayls CLI, an Enygma coin |
@@ -52,7 +54,7 @@ The Besu chain admits only the four banks. That keeps strangers out and changes 
 
 ### On Canton, the issuer sees what the others do not
 
-Canton's docs state the rule: ["Transaction content is only visible to authorized parties (signatories, observers, controllers)."](https://docs.canton.network/overview/learn/privacy-model) The nodes of banks A, B and C received their own payments and nothing about the rest. Bank D's node received everything, because in my contract the issuer signs every holding. With a separate e-money institution as issuer that may be exactly what you want. If the issuer is one of the competing banks, the others should know it before they sign.
+Canton's docs state the rule: ["Transaction content is only visible to authorized parties (signatories, observers, controllers)."](https://docs.canton.network/overview/learn/privacy-model) The nodes of banks A, B and C received their own payments and nothing about the rest. Bank D's node received everything, because in my contract the issuer signs every holding. By the rule above, a contract with other signatories would show the payments to other parties, so read this row as a result for my contract and not for every coin on Canton. With a separate e-money institution as issuer that may be exactly what you want. If the issuer is one of the competing banks, the others should know it before they sign.
 
 ### On a Rayls Private Network, the operator sees what the banks do not
 
